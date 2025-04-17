@@ -1,0 +1,113 @@
+﻿<Window
+    x:Class="QuanLyTauThuyen.View.Login"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Đăng nhập"
+    Width="800"
+    Height="500"
+    Background="#F0F8FF"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+
+    <Grid>
+        <!--  Logo  -->
+        <Image
+            Width="150"
+            Height="148"
+            Margin="102,198,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Source="/Images/logo.png"
+            Stretch="Fill" />
+
+        <!--  Title  -->
+        <TextBlock
+            Margin="62,140,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            FontSize="28"
+            FontWeight="Bold"
+            Foreground="#2F4F4F"
+            Text="Quản lý tàu thuyền" />
+
+        <!--  Login Form  -->
+        <GroupBox
+            Width="400"
+            Height="250"
+            Margin="350,140,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Background="#FFFFFF"
+            BorderBrush="#2F4F4F"
+            BorderThickness="1"
+            Header="Thông tin đăng nhập">
+            <Grid Margin="10">
+                <Label
+                    Margin="10,20,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Content="Tên đăng nhập"
+                    FontFamily="Calibri"
+                    FontWeight="Bold" />
+                <TextBox
+                    Name="txtUsername"
+                    Width="211"
+                    Margin="150,20,0,0"
+                    Padding="5"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    ToolTip="Nhập tên đăng nhập của bạn" />
+
+                <Label
+                    Margin="10,80,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Content="Mật khẩu"
+                    FontFamily="Calibri"
+                    FontWeight="Bold" />
+                <PasswordBox
+                    Name="txtPassword"
+                    Width="211"
+                    Margin="150,80,0,0"
+                    Padding="5"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    ToolTip="Nhập mật khẩu của bạn" />
+
+                <TextBlock
+                    Margin="274,132,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Cursor="Hand"
+                    Foreground="Blue"
+                    Text="Quên mật khẩu?"
+                    TextDecorations="Underline" />
+
+                <StackPanel
+                    Margin="0,0,10,10"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Orientation="Horizontal">
+                    <Button
+                        Width="100"
+                        Margin="0,0,10,0"
+                        Background="#4682B4"
+                        Click="btnLogin_Click"
+                        Content="Đăng nhập"
+                        FontWeight="Bold"
+                        Foreground="White" />
+                    <Button
+                        Width="100"
+                        Background="#4682B4"
+                        Click="btnRegister_Click"
+                        Content="Đăng ký"
+                        FontWeight="Bold"
+                        Foreground="White" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>

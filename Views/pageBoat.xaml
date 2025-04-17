@@ -1,0 +1,94 @@
+﻿<Window
+    x:Class="QuanLyTauThuyen.Views.pageBoat"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Quản Lý Tàu"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  Header Section  -->
+        <TextBlock
+            Margin="0,0,0,10"
+            HorizontalAlignment="Center"
+            FontSize="20"
+            FontWeight="Bold"
+            Text="Quản Lý Tàu" />
+
+        <!--  Content Section  -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Form Section  -->
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <TextBlock Text="Tên Tàu:" />
+                <TextBox x:Name="txtBoatName" Margin="0,5,0,10" />
+
+                <TextBlock Text="Sức Chứa:" />
+                <TextBox x:Name="txtCapacity" Margin="0,5,0,10" />
+
+                <TextBlock Text="Loại Tàu:" />
+                <TextBox x:Name="txtType" Margin="0,5,0,10" />
+            </StackPanel>
+
+            <Button
+                x:Name="btnAddBoat"
+                Width="80"
+                Margin="0,10,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Content="Thêm" />
+            <Button
+                x:Name="btnUpdateBoat"
+                Width="80"
+                Margin="80,10,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Content="Sửa" />
+            <Button
+                x:Name="btnDeleteBoat"
+                Width="80"
+                Margin="150,10,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Content="Xóa" />
+
+            <!--  DataGrid Section  -->
+            <DataGrid
+                x:Name="dataGridBoats"
+                Grid.Column="1"
+                AutoGenerateColumns="False"
+                IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Name}"
+                        Header="Mã Tàu" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Owner}"
+                        Header="Chủ Tàu" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Capacity}"
+                        Header="Sức Chứa" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Type}"
+                        Header="Loại Tàu" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Window>
