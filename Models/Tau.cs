@@ -1,25 +1,21 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace QuanLyTauThuyen.Modals
+namespace QuanLyTauThuyen.Models
 {
-    public class ConTau
+    public class Tau
     {
         [Key]
         public int IdTau { get; set; }
-
-        [Required, MaxLength(50)]
-        public string MaSoTau { get; set; }
-
-        [MaxLength(100)]
-        public string TenChuTau { get; set; }
-
-        public int? CongSuatMay { get; set; }
-
-        public decimal? ChieuDai { get; set; }
-
-        public DateTime? NgayDangKiem { get; set; }
-
+        [Required]
         [MaxLength(50)]
-        public string Trangthai { get; set; }
+        public string MaSoTau { get; set; }
+        public decimal? CongSuatMay { get; set; }
+        public decimal? ChieuDai { get; set; }
+        public DateTime? NgayDangKiem { get; set; }
+        [MaxLength(50)]
+        public string TrangThai { get; set; }
+        [Required]
+        public int TenantId { get; set; }
     }
 }

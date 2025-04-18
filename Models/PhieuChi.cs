@@ -1,19 +1,20 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace QuanLyTauThuyen.Modals
+namespace QuanLyTauThuyen.Models
 {
     public class PhieuChi
     {
         [Key]
         public int IdPhieuChi { get; set; }
-
-        public int? IdNCC { get; set; }
-
-        public int? IdChuyenDi { get; set; }
-
-        public int? IdPhanLoai { get; set; }
-
         [Required]
-        public DateTime Ngay { get; set; }
+        public int IdNCC { get; set; }
+        [Required]
+        public int ChuyenDiId { get; set; }
+        public DateTime? Ngay { get; set; }
+        [MaxLength(50)]
+        public string TrangThai { get; set; }
+        [Required]
+        public int TenantId { get; set; }
     }
 }

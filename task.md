@@ -72,6 +72,5 @@
 40. Add AI-based predictive maintenance for boats.
 41. Integrate with external APIs for weather and sea condition updates.
 42. Implement advanced analytics for crew performance and operational efficiency.
-43. Add support for exporting data to various formats (e.g., PDF, Excel).
 44. Enable integration with third-party accounting software.
 45. Develop a chatbot for quick assistance and FAQs.

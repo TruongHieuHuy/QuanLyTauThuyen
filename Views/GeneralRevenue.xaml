@@ -1,0 +1,79 @@
+﻿<Window x:Class="QuanLyTauThuyen.Views.GeneralRevenue"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
+        mc:Ignorable="d"
+        Title="Quản Lý Doanh Thu"
+        Width="1000"
+        Height="600"
+        Background="#F5F5F5">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,20,0,20"
+            HorizontalAlignment="Center"
+            FontSize="24"
+            FontWeight="Bold"
+            Text="Danh Sách Doanh Thu" />
+
+        <!-- Revenue List -->
+        <DataGrid
+            x:Name="dataGridRevenue"
+            Grid.Row="1"
+            Margin="10"
+            AutoGenerateColumns="False"
+            IsReadOnly="True"
+            CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Header="Mã Doanh Thu"
+                    Binding="{Binding IdRevenue}"
+                    Width="*" />
+                <DataGridTextColumn
+                    Header="Ngày"
+                    Binding="{Binding Date, StringFormat=d}"
+                    Width="*" />
+                <DataGridTextColumn
+                    Header="Số Tiền"
+                    Binding="{Binding Amount, StringFormat=N0}"
+                    Width="*" />
+                <DataGridTextColumn
+                    Header="Mô Tả"
+                    Binding="{Binding Description}"
+                    Width="2*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- CRUD Buttons -->
+        <StackPanel
+            Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Margin="0,10,0,0">
+            <Button
+                x:Name="btnAdd"
+                Width="80"
+                Margin="5"
+                Content="Thêm" />
+            <Button
+                x:Name="btnEdit"
+                Width="80"
+                Margin="5"
+                Content="Sửa" />
+            <Button
+                x:Name="btnDelete"
+                Width="80"
+                Margin="5"
+                Content="Xóa" />
+        </StackPanel>
+    </Grid>
+</Window>

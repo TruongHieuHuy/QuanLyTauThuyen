@@ -1,27 +1,18 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace QuanLyTauThuyen.Modals
+namespace QuanLyTauThuyen.Models
 {
-    public class ChitietPhieuThu
+    public class ChiTietPhieuThu
     {
         [Key]
         public int IdChiTietPhieuThu { get; set; }
-
         [Required]
-        public int IdPhieuThu { get; set; }
-
+        public int PhieuThuId { get; set; }
         [Required]
-        public int IdThuysan { get; set; }
-
-        [Required]
-        public decimal SLuong { get; set; }
-
-        [Required]
-        public decimal DonGia { get; set; }
-
-        [MaxLength(50)]
-        public string TrangThai { get; set; }
-
+        public int ThuysanId { get; set; }
+        public decimal? SoLuong { get; set; }
+        public decimal? DonGia { get; set; }
+        [MaxLength(500)]
         public string GhiChu { get; set; }
     }
 }

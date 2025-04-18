@@ -5,9 +5,10 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Quản Lý Tàu"
-    Width="800"
-    Height="450"
+    Title="Quản Lý Tàu - Dễ Nhìn Hơn"
+    Width="1000"
+    Height="600"
+    Background="#F5F5F5"
     mc:Ignorable="d">
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -17,17 +18,18 @@
 
         <!--  Header Section  -->
         <TextBlock
-            Margin="0,0,0,10"
+            Grid.RowSpan="2"
+            Margin="0,23,0,509"
             HorizontalAlignment="Center"
-            FontSize="20"
+            FontSize="24"
             FontWeight="Bold"
             Text="Quản Lý Tàu" />
 
         <!--  Content Section  -->
-        <Grid Grid.Row="1">
+        <Grid Grid.Row="1" Margin="16,83,10,49">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="1*" />
-                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="280*" />
+                <ColumnDefinition Width="697*" />
             </Grid.ColumnDefinitions>
 
             <!--  Form Section  -->

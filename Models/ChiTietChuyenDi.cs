@@ -1,19 +1,16 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace QuanLyTauThuyen.Modals
+namespace QuanLyTauThuyen.Models
 {
     public class ChiTietChuyenDi
     {
         [Key]
         public int IdChiTietChuyenDi { get; set; }
-
         [Required]
-        public int IdChuyenDi { get; set; }
-
+        public int ChuyenDiId { get; set; }
         [Required]
-        public int IdThuyenVien { get; set; }
-
-        [MaxLength(100)]
+        public int ThuyenVienId { get; set; }
+        [MaxLength(255)]
         public string ViTri { get; set; }
     }
 }

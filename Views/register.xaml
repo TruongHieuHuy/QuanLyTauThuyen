@@ -5,118 +5,134 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:QuanLyTauThuyen.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Đăng ký tài khoản"
+    Title="Tạo tài khoản"
     Width="800"
     Height="500"
     Background="#F0F8FF"
     mc:Ignorable="d">
 
     <Grid>
-        <!-- Title -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  Title  -->
         <TextBlock
-            Margin="0,20,0,0"
+            Margin="0,50,0,0"
             HorizontalAlignment="Center"
-            VerticalAlignment="Top"
             FontSize="24"
             FontWeight="Bold"
-            Text="Đăng ký tài khoản" />
+            Text="Tạo tài khoản" />
 
-        <!-- Registration Form -->
-        <GroupBox
-            Width="400"
-            Height="350"
+        <!--  Registration Form  -->
+        <StackPanel
+            Grid.Row="1"
+            Width="491"
             HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Header="Thông tin tài khoản">
-            <Grid Margin="10">
-                <!-- Username -->
+            VerticalAlignment="Center">
+
+            <!--  Input Fields  -->
+            <Grid Margin="0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="115" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0" />
+                    <RowDefinition Height="37" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  Username  -->
                 <Label
-                    Margin="10,20,0,0"
-                    HorizontalAlignment="Left"
+                    Grid.Row="1"
+                    Height="26"
+                    Margin="0,4,0,0"
                     VerticalAlignment="Top"
-                    Content="Tên đăng nhập"
-                    FontFamily="Calibri"
-                    FontWeight="Bold" />
+                    Content="Tài khoản:" />
                 <TextBox
-                    Name="txtUsername"
-                    Width="200"
-                    Margin="150,20,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    ToolTip="Nhập tên đăng nhập của bạn" />
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="0,3,0,5"
+                    Padding="5" />
 
-                <!-- Password -->
+                <!--  Full Name  -->
                 <Label
-                    Margin="10,80,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Content="Mật khẩu"
-                    FontFamily="Calibri"
-                    FontWeight="Bold" />
+                    Grid.Row="2"
+                    Height="26"
+                    VerticalAlignment="Center"
+                    Content="Tên đầy đủ:" />
+                <TextBox
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="0,5,0,5"
+                    Padding="5" />
+
+                <!--  Password  -->
+                <Label
+                    Grid.Row="3"
+                    Height="26"
+                    VerticalAlignment="Center"
+                    Content="Mật khẩu:" />
                 <PasswordBox
-                    Name="txtPassword"
-                    Width="200"
-                    Margin="150,80,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    ToolTip="Nhập mật khẩu của bạn" />
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Margin="0,5,0,5"
+                    Padding="5" />
 
-                <!-- Confirm Password -->
+                <!--  Confirm Password  -->
                 <Label
-                    Margin="10,140,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Content="Xác nhận mật khẩu"
-                    FontFamily="Calibri"
-                    FontWeight="Bold" />
+                    Grid.Row="4"
+                    Height="26"
+                    VerticalAlignment="Center"
+                    Content="Xác nhận mật khẩu:" />
                 <PasswordBox
-                    Name="txtConfirmPassword"
-                    Width="200"
-                    Margin="150,140,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    ToolTip="Nhập lại mật khẩu của bạn" />
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="0,5,0,5"
+                    Padding="5" />
 
-                <!-- Role -->
+                <!--  Role  -->
                 <Label
-                    Margin="10,200,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    Content="Vai trò"
-                    FontFamily="Calibri"
-                    FontWeight="Bold" />
+                    Grid.Row="5"
+                    Height="26"
+                    VerticalAlignment="Center"
+                    Content="Chọn vai trò:" />
                 <ComboBox
-                    Name="cboRole"
-                    Width="200"
-                    Margin="150,200,0,0"
-                    HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
-                    ToolTip="Chọn vai trò của bạn">
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    Margin="0,5,0,5"
+                    Padding="5">
                     <ComboBoxItem Content="-- Chọn vai trò --" IsSelected="True" />
                     <ComboBoxItem Content="Quản trị viên" />
-                    <ComboBoxItem Content="Chủ Tàu" />
+                    <ComboBoxItem Content="Quản lý" />
                     <ComboBoxItem Content="Thuyền viên" />
                 </ComboBox>
-
-                <!-- Buttons -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,10">
-                    <Button
-                        Width="100"
-                        Margin="0,0,10,0"
-                        Background="#4682B4"
-                        Click="btnRegister_Click"
-                        Content="Đăng ký"
-                        FontWeight="Bold"
-                        Foreground="White" />
-                    <Button
-                        Width="100"
-                        Background="#4682B4"
-                        Click="btnCancel_Click"
-                        Content="Trở về"
-                        FontWeight="Bold"
-                        Foreground="White" />
-                </StackPanel>
             </Grid>
-        </GroupBox>
+
+            <!--  Buttons  -->
+            <StackPanel
+                Margin="0,20,0,0"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal">
+                <Button
+                    Width="100"
+                    Height="30"
+                    Margin="0,0,10,0"
+                    Background="#4682B4"
+                    Content="Tạo"
+                    Foreground="White" />
+                <Button
+                    Width="100"
+                    Height="30"
+                    Background="#4682B4"
+                    Content="Trở về"
+                    Foreground="White" />
+            </StackPanel>
+        </StackPanel>
     </Grid>
 </Window>
