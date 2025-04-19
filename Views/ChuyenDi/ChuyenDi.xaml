@@ -16,14 +16,30 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <!--  Menu Bar Section  -->
+        <Menu Grid.Row="0">
+            <MenuItem Header="Chức Năng">
+                <MenuItem Click="AddTrip_Click" Header="Thêm Chuyến Đi" />
+                <MenuItem Click="EditTrip_Click" Header="Sửa Chuyến Đi" />
+                <MenuItem Click="DeleteTrip_Click" Header="Xóa Chuyến Đi" />
+                <Separator />
+                <MenuItem Click="Exit_Click" Header="Thoát" />
+            </MenuItem>
+            <MenuItem Header="Trợ Giúp">
+                <MenuItem Click="Help_Click" Header="Hướng Dẫn" />
+                <MenuItem Click="About_Click" Header="Thông Tin" />
+            </MenuItem>
+        </Menu>
+
         <!--  Header Section  -->
         <TextBlock
-            Grid.RowSpan="2"
-            Margin="0,27,0,505"
+            Grid.Row="1"
+            Margin="0,32,0,485"
             HorizontalAlignment="Center"
             FontSize="24"
             FontWeight="Bold"
-            Text="Quản Lý Chuyến Đi" />
+            RenderTransformOrigin="0.492,1.325"
+            Text="Danh Sách Chuyến Đi" />
 
         <!--  Content Section  -->
         <Grid Grid.Row="1" Margin="16,83,10,49">
@@ -33,32 +49,32 @@
             </Grid.ColumnDefinitions>
 
             <!--  Input Form Section  -->
-            <StackPanel Grid.Column="0" Margin="10,0,10,47">
-                <TextBlock Margin="0,0,0,15" Text="Mã Chuyến Đi:" />
-                <TextBox Margin="0,0,0,15" Text="{Binding IdChuyenDi}" />
+            <StackPanel Grid.Column="0" Margin="10,0,10,120">
+                <TextBlock Margin="0,0,0,5" Text="Mã Chuyến Đi:" />
+                <TextBox Margin="0,0,0,10" Text="{Binding IdChuyenDi}" />
 
-                <TextBlock Margin="0,0,0,15" Text="Ngày Đi:" />
-                <DatePicker Margin="0,0,0,15" SelectedDate="{Binding NgayDi}" />
+                <TextBlock Margin="0,0,0,5" Text="Mã Tàu:" />
+                <TextBox Margin="0,0,0,10" Text="{Binding MaTau}" />
 
-                <TextBlock Margin="0,0,0,15" Text="Ngày Về:" />
-                <DatePicker Margin="0,0,0,15" SelectedDate="{Binding NgayVe}" />
+                <TextBlock Margin="0,0,0,5" Text="Ngày Đi:" />
+                <DatePicker Margin="0,0,0,10" SelectedDate="{Binding NgayDi}" />
 
-                <TextBlock Margin="0,0,0,15" Text="Trạng Thái:" />
-                <TextBox Margin="0,0,0,15" Text="{Binding TrangThai}" />
+                <TextBlock Margin="0,0,0,5" Text="Ngày Về:" />
+                <DatePicker Margin="0,0,0,10" SelectedDate="{Binding NgayVe}" />
 
-                <TextBlock Margin="0,0,0,15" Text="Mã Giấy Phép:" />
-                <TextBox Margin="0,0,0,15" Text="{Binding IdGiayPhep}" />
+                <TextBlock Margin="0,0,0,5" Text="Trạng Thái:" />
+                <TextBox Margin="0,0,0,10" Text="{Binding TrangThai}" />
 
-                <TextBlock Margin="0,0,0,15" Text="Mã Tàu:" />
-                <TextBox Margin="0,0,0,15" Text="{Binding IdTau}" />
+                <TextBlock Margin="0,0,0,5" Text="Ghi Chú:" />
+                <TextBox Margin="0,0,0,10" Text="{Binding GhiChu}" />
             </StackPanel>
 
             <!--  CRUD Buttons  -->
             <StackPanel
                 Width="270"
-                Height="30"
-                Margin="0,392,0,0"
-                HorizontalAlignment="Center"
+                Height="34"
+                Margin="0,327,0,0"
+                HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 Orientation="Horizontal">
                 <Button
