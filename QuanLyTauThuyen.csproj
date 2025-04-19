@@ -12,8 +12,6 @@
     <Folder Include="Helpers\" />
     <Folder Include="Images\" />
     <Folder Include="Services\" />
-    <Folder Include="ViewModels\Nha\" />
-    <Folder Include="Views\Nha\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -28,6 +26,12 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="ViewModels\Nha\NhaCungCap.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>
