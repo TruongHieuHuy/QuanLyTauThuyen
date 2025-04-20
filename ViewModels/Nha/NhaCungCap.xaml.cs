@@ -19,9 +19,5 @@ namespace QuanLyTauThuyen.Views
     /// </summary>
     public partial class NhaThuMua : Window
     {
-        public NhaThuMua()
-        {
-            InitializeComponent();
-        }
     }
 }
