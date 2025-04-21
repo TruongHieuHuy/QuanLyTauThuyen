@@ -18,17 +18,8 @@
 
         <!--  Menu Bar Section  -->
         <Menu Grid.Row="0">
-            <MenuItem Header="Chức Năng">
-                <MenuItem Click="AddTrip_Click" Header="Thêm Chuyến Đi" />
-                <MenuItem Click="EditTrip_Click" Header="Sửa Chuyến Đi" />
-                <MenuItem Click="DeleteTrip_Click" Header="Xóa Chuyến Đi" />
-                <Separator />
-                <MenuItem Click="Exit_Click" Header="Thoát" />
-            </MenuItem>
-            <MenuItem Header="Trợ Giúp">
-                <MenuItem Click="Help_Click" Header="Hướng Dẫn" />
-                <MenuItem Click="About_Click" Header="Thông Tin" />
-            </MenuItem>
+            <MenuItem Header="Chức Năng" />
+            <MenuItem Header="Trợ Giúp" />
         </Menu>
 
         <!--  Header Section  -->

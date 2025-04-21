@@ -4,8 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
 using QuanLyTauThuyen.Models;
-using Microsoft.EntityFrameworkCore.Metadata; //Sử dụng namespace chứa các Models đã định nghĩa
 
 namespace QuanLyTauThuyen.Data
 {
@@ -16,11 +16,16 @@ namespace QuanLyTauThuyen.Data
         {
         }
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public class ContextTauCaDbFactory : IDesignTimeDbContextFactory<ContextTauCaDb>
         {
-            if (!optionsBuilder.IsConfigured)
+            public ContextTauCaDb CreateDbContext(string[] args)
             {
-                optionsBuilder.UseSqlServer();
+                var optionsBuilder = new DbContextOptionsBuilder<ContextTauCaDb>();
+                optionsBuilder.UseSqlServer(
+                    "Server=DESKTOP-LBM98AQ\\DINHQUY;Database=QuanLyTauThuyen;Trusted_Connection=True;Encrypt=False"
+                );
+
+                return new ContextTauCaDb(optionsBuilder.Options);
             }
         }
 
@@ -195,17 +200,5 @@ namespace QuanLyTauThuyen.Data
             // gọi base.OnModelCreating để EF Core hoàn tất cấu hình dựa trên conventions và Data Annotations
             base.OnModelCreating(modelBuilder);
         }
-
-        // OnConfiguring - Có thể cấu hình chuỗi kết nối ở đây nếu không dùng DI
-        /*
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            // Ví dụ cấu hình cho SQL Server
-            optionsBuilder.UseSqlServer("Server=your_server;Database=YourDbName;User Id=your_user;Password=your_password;");
-
-            // Ví dụ cấu hình cho SQLite
-            // optionsBuilder.UseSqlite("Data Source=your_local_db.db");
-        }
-        */
     }
 }
