@@ -28,6 +28,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Page Include="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="ViewModels\Nha\NhaCungCap.xaml.cs">
       <SubType>Code</SubType>
     </Compile>

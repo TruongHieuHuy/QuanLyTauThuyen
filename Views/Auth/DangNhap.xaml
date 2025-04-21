@@ -98,14 +98,17 @@
                     VerticalAlignment="Bottom"
                     Orientation="Horizontal">
                     <Button
+                        x:Name="btnLogin"
                         Width="100"
-                        Margin="0,0,10,0"
                         Background="#4682B4"
+                        Click="BtnLogin_Click"
                         Content="Đăng nhập"
                         Foreground="White" />
                     <Button
+                        x:Name="btnRegister"
                         Width="100"
                         Background="#4682B4"
+                        Click="BtnRegister_Click"
                         Content="Đăng ký"
                         Foreground="White" />
                 </StackPanel>

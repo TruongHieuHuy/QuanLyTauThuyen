@@ -55,6 +55,7 @@
                     VerticalAlignment="Top"
                     Content="Tài khoản:" />
                 <TextBox
+                    Name="txtUsername"
                     Grid.Row="1"
                     Grid.Column="1"
                     Margin="0,3,0,5"
@@ -67,6 +68,7 @@
                     VerticalAlignment="Center"
                     Content="Tên đầy đủ:" />
                 <TextBox
+                    Name="txtFullName"
                     Grid.Row="2"
                     Grid.Column="1"
                     Margin="0,5,0,5"
@@ -79,6 +81,7 @@
                     VerticalAlignment="Center"
                     Content="Mật khẩu:" />
                 <PasswordBox
+                    Name="txtPassword"
                     Grid.Row="3"
                     Grid.Column="1"
                     Margin="0,5,0,5"
@@ -91,6 +94,7 @@
                     VerticalAlignment="Center"
                     Content="Xác nhận mật khẩu:" />
                 <PasswordBox
+                    Name="txtConfirmPassword"
                     Grid.Row="4"
                     Grid.Column="1"
                     Margin="0,5,0,5"
@@ -103,15 +107,13 @@
                     VerticalAlignment="Center"
                     Content="Chọn vai trò:" />
                 <ComboBox
+                    x:Name="comboBoxRoles"
                     Grid.Row="5"
                     Grid.Column="1"
                     Margin="0,5,0,5"
-                    Padding="5">
-                    <ComboBoxItem Content="-- Chọn vai trò --" IsSelected="True" />
-                    <ComboBoxItem Content="Quản trị viên" />
-                    <ComboBoxItem Content="Quản lý" />
-                    <ComboBoxItem Content="Thuyền viên" />
-                </ComboBox>
+                    Padding="5"
+                    DisplayMemberPath="TenVaiTro"
+                    SelectedValuePath="IdVaiTro" />
             </Grid>
 
             <!--  Buttons  -->
@@ -120,16 +122,20 @@
                 HorizontalAlignment="Center"
                 Orientation="Horizontal">
                 <Button
+                    Name="btnCreate"
                     Width="100"
                     Height="30"
                     Margin="0,0,10,0"
                     Background="#4682B4"
+                    Click="BtnCreate_Click"
                     Content="Tạo"
                     Foreground="White" />
                 <Button
+                    Name="btnBack"
                     Width="100"
                     Height="30"
                     Background="#4682B4"
+                    Click="BtnBack_Click"
                     Content="Trở về"
                     Foreground="White" />
             </StackPanel>

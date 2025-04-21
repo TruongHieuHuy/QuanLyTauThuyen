@@ -18,7 +18,7 @@ namespace QuanLyTauThuyen
             base.OnStartup(e);
 
             var optionsBuilder = new DbContextOptionsBuilder<ContextTauCaDb>();
-            optionsBuilder.UseSqlServer("Server=DESKTOP-LBM98AQ/DINHQUY;Database=QuanLyTauThuyen;Trusted_Connection=True;");
+            optionsBuilder.UseSqlServer("Server=DESKTOP-LBM98AQ\\DINHQUY;Database=QuanLyTauThuyen;Trusted_Connection=True;TrustServerCertificate=True;");
             DbContext = new ContextTauCaDb(optionsBuilder.Options);
         }
 
