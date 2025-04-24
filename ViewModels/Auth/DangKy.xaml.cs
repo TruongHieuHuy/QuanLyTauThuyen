@@ -35,7 +35,7 @@ namespace QuanLyTauThuyen.View
                 MessageBox.Show("Database context is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            
+
             if (createButton == null)
             {
                 var buttons = FindVisualChildren<Button>(this);
@@ -87,16 +87,13 @@ namespace QuanLyTauThuyen.View
         {
             try
             {
-                // Get form inputs
                 string username = txtUsername.Text.Trim();
                 string fullName = txtFullName.Text.Trim();
                 string password = txtPassword.Password;
                 string confirmPassword = txtConfirmPassword.Password;
 
-                // Retrieve selected role ID
                 int roleId = comboBoxRoles.SelectedValue != null ? (int)comboBoxRoles.SelectedValue : -1;
 
-                // Validate inputs
                 if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(fullName) ||
                     string.IsNullOrEmpty(password) || string.IsNullOrEmpty(confirmPassword))
                 {
@@ -116,7 +113,6 @@ namespace QuanLyTauThuyen.View
                     return;
                 }
 
-                // Check if username already exists
                 if (_dbContext.NguoiDungs.Any(u => u.TaiKhoan == username))
                 {
                     MessageBox.Show("Tên đăng nhập đã tồn tại!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -126,7 +122,6 @@ namespace QuanLyTauThuyen.View
                 // Hash password
                 string hashedPassword = HashPassword(password);
 
-                // Create new user
                 var newUser = new NguoiDung
                 {
                     TaiKhoan = username,
@@ -136,11 +131,9 @@ namespace QuanLyTauThuyen.View
                     LastModifiedAt = DateTime.Now
                 };
 
-                // Add user to database
                 _dbContext.NguoiDungs.Add(newUser);
                 _dbContext.SaveChanges();
 
-                // Add user role
                 var userRole = new VaiTroNguoiDung
                 {
                     IdNguoiDung = newUser.IdNguoiDung,
@@ -152,7 +145,6 @@ namespace QuanLyTauThuyen.View
 
                 MessageBox.Show("Đăng ký tài khoản thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                // Return to login screen
                 Login loginWindow = new Login();
                 loginWindow.Show();
                 this.Close();
@@ -165,7 +157,6 @@ namespace QuanLyTauThuyen.View
 
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
-            // Return to login screen
             Login loginWindow = new Login();
             loginWindow.Show();
             this.Close();
@@ -173,9 +164,6 @@ namespace QuanLyTauThuyen.View
 
         private string HashPassword(string password)
         {
-            // This is a simple implementation. In real applications, use a proper hashing library
-            // such as BCrypt.Net-Next, which handles salting internally.
-
             byte[] salt = new byte[16];
             using (var rng = RandomNumberGenerator.Create())
             {
@@ -186,8 +174,6 @@ namespace QuanLyTauThuyen.View
             {
                 var hashBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(password));
 
-                // Combine salt and hash into a single string
-                // Format: salt:hash
                 return $"{Convert.ToBase64String(salt)}:{Convert.ToBase64String(hashBytes)}";
             }
         }

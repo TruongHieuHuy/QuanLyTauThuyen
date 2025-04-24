@@ -14,8 +14,6 @@ namespace QuanLyTauThuyen.Models
         [MaxLength(50)]
         public string MaSoTau { get; set; }
 
-        // --- Khóa ngoại liên kết đến Người dùng quản lý ---
-        // Đây là Người dùng (vai trò Quản lý) sở hữu/quản lý con tàu này trong hệ thống
         public int IdNguoiQuanLy { get; set; }
 
         [ForeignKey(nameof(IdNguoiQuanLy))]
@@ -48,6 +46,5 @@ namespace QuanLyTauThuyen.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public DateTime LastModifiedAt { get; set; } = DateTime.UtcNow;
-        // public byte[]? RowVersion { get; set; }
     }
 }

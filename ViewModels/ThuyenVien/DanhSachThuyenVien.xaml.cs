@@ -6,7 +6,7 @@ using QuanLyTauThuyen.Models;
 
 namespace QuanLyTauThuyen.Views
 {
-    public partial class pageCrewmember : Window
+    public partial class DanhSachThuyenVien : Window
     {
     }
 }

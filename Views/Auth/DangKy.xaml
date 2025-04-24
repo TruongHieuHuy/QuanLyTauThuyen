@@ -6,8 +6,8 @@
     xmlns:local="clr-namespace:QuanLyTauThuyen.View"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Tạo tài khoản"
-    Width="800"
-    Height="500"
+    Width="700"
+    Height="400"
     Background="#F0F8FF"
     mc:Ignorable="d">
 

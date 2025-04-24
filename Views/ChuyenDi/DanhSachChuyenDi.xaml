@@ -1,13 +1,11 @@
-﻿<Window
-    x:Class="QuanLyTauThuyen.Views.Trip"
+﻿<Page
+    x:Class="QuanLyTauThuyen.Views.ChuyenDi.DanhSachChuyenDi"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ChuyenDi"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Quản Lý Chuyến Đi"
-    Width="1000"
-    Height="600"
     Background="#F5F5F5"
     mc:Ignorable="d">
     <Grid Margin="10">
@@ -42,10 +40,10 @@
             <!--  Input Form Section  -->
             <StackPanel Grid.Column="0" Margin="10,0,10,120">
                 <TextBlock Margin="0,0,0,5" Text="Mã Chuyến Đi:" />
-                <TextBox Margin="0,0,0,10" Text="{Binding IdChuyenDi}" />
+                <TextBox Margin="0,0,0,10" IsReadOnly="True" Text="{Binding IdChuyenDi}" />
 
                 <TextBlock Margin="0,0,0,5" Text="Mã Tàu:" />
-                <TextBox Margin="0,0,0,10" Text="{Binding MaTau}" />
+                <TextBox Margin="0,0,0,10" Text="{Binding IdTau}" />
 
                 <TextBlock Margin="0,0,0,5" Text="Ngày Đi:" />
                 <DatePicker Margin="0,0,0,10" SelectedDate="{Binding NgayDi}" />
@@ -72,17 +70,20 @@
                     x:Name="btnAdd"
                     Width="80"
                     Margin="5"
-                    Content="Thêm" />
+                    Content="Thêm"
+                    Click="btnAdd_Click" />
                 <Button
                     x:Name="btnEdit"
                     Width="80"
                     Margin="5"
-                    Content="Sửa" />
+                    Content="Sửa"
+                    Click="btnEdit_Click" />
                 <Button
                     x:Name="btnDelete"
                     Width="80"
                     Margin="5"
-                    Content="Xóa" />
+                    Content="Xóa"
+                    Click="btnDelete_Click" />
             </StackPanel>
 
             <!--  DataGrid Section  -->
@@ -91,34 +92,35 @@
                 Grid.Column="1"
                 Margin="5,10,5,25"
                 AutoGenerateColumns="False"
-                IsReadOnly="True">
+                IsReadOnly="True"
+                SelectionChanged="dataGridTrips_SelectionChanged">
                 <DataGrid.Columns>
                     <DataGridTextColumn
-                        Width="*"
+                        Width="50"
                         Binding="{Binding IdChuyenDi}"
-                        Header="Mã Chuyến Đi" />
+                        Header="Mã" />
                     <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding NgayDi, StringFormat=d}"
+                        Width="80"
+                        Binding="{Binding ConTau.MaSoTau}"
+                        Header="Mã Tàu" />
+                    <DataGridTextColumn
+                        Width="100"
+                        Binding="{Binding NgayDi, StringFormat=dd/MM/yyyy}"
                         Header="Ngày Đi" />
                     <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding NgayVe, StringFormat=d}"
+                        Width="100"
+                        Binding="{Binding NgayVe, StringFormat=dd/MM/yyyy}"
                         Header="Ngày Về" />
                     <DataGridTextColumn
-                        Width="*"
+                        Width="80"
                         Binding="{Binding TrangThai}"
                         Header="Trạng Thái" />
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding IdGiayPhep}"
-                        Header="Mã Giấy Phép" />
-                    <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding IdTau}"
-                        Header="Mã Tàu" />
+                        Binding="{Binding GhiChu}"
+                        Header="Ghi Chú" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>
     </Grid>
-</Window>
+</Page>

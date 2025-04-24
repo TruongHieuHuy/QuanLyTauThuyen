@@ -91,9 +91,9 @@ namespace QuanLyTauThuyen.View
                     MessageBox.Show($"Đăng nhập thành công!\nXin chào {user.HoTen}\nVai trò: {roleList}",
                         "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    //MainWindow mainWindow = new MainWindow(user);
-                    // mainWindow.Show();
-                    //this.Close();
+                    MainWindow trangChuWindow = new MainWindow();
+                    trangChuWindow.Show();
+                    this.Close();
                 }
                 else
                 {

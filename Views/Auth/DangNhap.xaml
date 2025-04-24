@@ -17,7 +17,7 @@
         <Image
             Width="150"
             Height="148"
-            Margin="76,199,0,0"
+            Margin="76,194,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
             Source="/Images/logo.png"
@@ -25,23 +25,23 @@
 
         <!--  Title  -->
         <TextBlock
-            Margin="25,157,0,0"
+            Margin="25,134,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
             FontSize="28"
             FontWeight="Bold"
-            Foreground="#2F4F4F"
+            Foreground="#3a3ad3"
             Text="Quản lý tàu thuyền" />
 
         <!--  Login Form  -->
         <GroupBox
-            Width="449"
-            Height="251"
-            Margin="301,0,0,0"
+            Width="450"
+            Height="250"
+            Margin="300,0,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Center"
             Background="#FFFFFF"
-            BorderBrush="#2F4F4F"
+            BorderBrush="#3a3ad3"
             BorderThickness="1"
             Header="Thông tin đăng nhập">
             <Grid Margin="10">
@@ -57,7 +57,7 @@
                 <TextBox
                     Name="txtUsername"
                     Width="250"
-                    Height="33"
+                    Height="30"
                     Margin="150,30,0,0"
                     Padding="5"
                     HorizontalAlignment="Left"
@@ -76,7 +76,7 @@
                 <PasswordBox
                     Name="txtPassword"
                     Width="250"
-                    Height="24"
+                    Height="30"
                     Margin="150,88,0,0"
                     Padding="5"
                     HorizontalAlignment="Left"
@@ -100,6 +100,7 @@
                     <Button
                         x:Name="btnLogin"
                         Width="100"
+                        Margin="0,0,10,0"
                         Background="#4682B4"
                         Click="BtnLogin_Click"
                         Content="Đăng nhập"
