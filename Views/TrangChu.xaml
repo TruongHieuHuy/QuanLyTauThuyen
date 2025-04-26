@@ -46,12 +46,30 @@
                             FontSize="16"
                             Text="🔔"
                             ToolTip="Thông báo" />
-                        <TextBlock
-                            x:Name="txtUserName"
+                        <Border
+                            Margin="0,0,10,0"
+                            Padding="8,4"
                             VerticalAlignment="Center"
-                            FontSize="14"
-                            Text="Xin chào" />
-                        <!--  Placeholder for dynamic user name  -->
+                            Background="#F5F5F5"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="1"
+                            CornerRadius="3">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Margin="0,0,5,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="👤" />
+                                <!--  Optional icon  -->
+                                <TextBlock
+                                    x:Name="txtUserNameDisplay"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Text="Tên người dùng" />
+                                <!--  Display "Tên người dùng"  -->
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </Grid>
             </Border>
