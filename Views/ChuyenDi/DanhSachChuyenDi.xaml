@@ -3,124 +3,66 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ChuyenDi"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Quản Lý Chuyến Đi"
-    Background="#F5F5F5"
+    Title="DanhSachChuyenDi"
+    Background="AliceBlue"
     mc:Ignorable="d">
+
     <Grid Margin="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+        <StackPanel Orientation="Vertical">
+            <TextBlock
+                Margin="0,0,0,10"
+                FontSize="20"
+                FontWeight="Bold"
+                Text="Danh Sách Chuyến Đi" />
 
-        <!--  Menu Bar Section  -->
-        <Menu Grid.Row="0">
-            <MenuItem Header="Chức Năng" />
-            <MenuItem Header="Trợ Giúp" />
-        </Menu>
-
-        <!--  Header Section  -->
-        <TextBlock
-            Grid.Row="1"
-            Margin="0,32,0,485"
-            HorizontalAlignment="Center"
-            FontSize="24"
-            FontWeight="Bold"
-            RenderTransformOrigin="0.492,1.325"
-            Text="Danh Sách Chuyến Đi" />
-
-        <!--  Content Section  -->
-        <Grid Grid.Row="1" Margin="16,83,10,49">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="283*" />
-                <ColumnDefinition Width="697*" />
-            </Grid.ColumnDefinitions>
-
-            <!--  Input Form Section  -->
-            <StackPanel Grid.Column="0" Margin="10,0,10,120">
-                <TextBlock Margin="0,0,0,5" Text="Mã Chuyến Đi:" />
-                <TextBox Margin="0,0,0,10" IsReadOnly="True" Text="{Binding IdChuyenDi}" />
-
-                <TextBlock Margin="0,0,0,5" Text="Mã Tàu:" />
-                <TextBox Margin="0,0,0,10" Text="{Binding IdTau}" />
-
-                <TextBlock Margin="0,0,0,5" Text="Ngày Đi:" />
-                <DatePicker Margin="0,0,0,10" SelectedDate="{Binding NgayDi}" />
-
-                <TextBlock Margin="0,0,0,5" Text="Ngày Về:" />
-                <DatePicker Margin="0,0,0,10" SelectedDate="{Binding NgayVe}" />
-
-                <TextBlock Margin="0,0,0,5" Text="Trạng Thái:" />
-                <TextBox Margin="0,0,0,10" Text="{Binding TrangThai}" />
-
-                <TextBlock Margin="0,0,0,5" Text="Ghi Chú:" />
-                <TextBox Margin="0,0,0,10" Text="{Binding GhiChu}" />
-            </StackPanel>
-
-            <!--  CRUD Buttons  -->
-            <StackPanel
-                Width="270"
-                Height="34"
-                Margin="0,327,0,0"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Orientation="Horizontal">
-                <Button
-                    x:Name="btnAdd"
-                    Width="80"
-                    Margin="5"
-                    Content="Thêm"
-                    Click="btnAdd_Click" />
-                <Button
-                    x:Name="btnEdit"
-                    Width="80"
-                    Margin="5"
-                    Content="Sửa"
-                    Click="btnEdit_Click" />
-                <Button
-                    x:Name="btnDelete"
-                    Width="80"
-                    Margin="5"
-                    Content="Xóa"
-                    Click="btnDelete_Click" />
-            </StackPanel>
-
-            <!--  DataGrid Section  -->
             <DataGrid
                 x:Name="dataGridTrips"
-                Grid.Column="1"
-                Margin="5,10,5,25"
+                Margin="0,0,0,10"
                 AutoGenerateColumns="False"
                 IsReadOnly="True"
-                SelectionChanged="dataGridTrips_SelectionChanged">
+                SelectionMode="Single">
                 <DataGrid.Columns>
                     <DataGridTextColumn
                         Width="50"
                         Binding="{Binding IdChuyenDi}"
-                        Header="Mã" />
+                        Header="ID" />
                     <DataGridTextColumn
-                        Width="80"
-                        Binding="{Binding ConTau.MaSoTau}"
-                        Header="Mã Tàu" />
-                    <DataGridTextColumn
-                        Width="100"
+                        Width="150"
                         Binding="{Binding NgayDi, StringFormat=dd/MM/yyyy}"
                         Header="Ngày Đi" />
                     <DataGridTextColumn
-                        Width="100"
+                        Width="150"
                         Binding="{Binding NgayVe, StringFormat=dd/MM/yyyy}"
                         Header="Ngày Về" />
                     <DataGridTextColumn
-                        Width="80"
+                        Width="150"
                         Binding="{Binding TrangThai}"
                         Header="Trạng Thái" />
                     <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding GhiChu}"
-                        Header="Ghi Chú" />
+                        Width="200"
+                        Binding="{Binding ConTau.MaSoTau}"
+                        Header="Tàu" />
                 </DataGrid.Columns>
             </DataGrid>
-        </Grid>
+
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button
+                    x:Name="btnAddTrip"
+                    Width="100"
+                    Margin="5"
+                    Content="Thêm" />
+                <Button
+                    x:Name="btnEditTrip"
+                    Width="100"
+                    Margin="5"
+                    Content="Sửa" />
+                <Button
+                    x:Name="btnDeleteTrip"
+                    Width="100"
+                    Margin="5"
+                    Content="Xóa" />
+            </StackPanel>
+        </StackPanel>
     </Grid>
 </Page>

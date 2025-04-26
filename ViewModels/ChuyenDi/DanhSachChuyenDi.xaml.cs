@@ -10,17 +10,19 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace QuanLyTauThuyen.Views
+namespace QuanLyTauThuyen.Views.ChuyenDi
 {
     /// <summary>
-    /// Interaction logic for Trip.xaml
+    /// Interaction logic for DanhSachChuyenDi.xaml
     /// </summary>
     public partial class DanhSachChuyenDi : Page
     {
         public DanhSachChuyenDi()
         {
+            InitializeComponent();
         }
     }
 }

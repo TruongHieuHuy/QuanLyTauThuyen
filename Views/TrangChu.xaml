@@ -16,6 +16,73 @@
             <ColumnDefinition Width="250" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+        <!--  Right Content Panel  -->
+        <Grid Grid.Column="1">
+            <!--  Header  -->
+            <Border
+                Height="60"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="#EEEEEE"
+                BorderThickness="0,0,0,1">
+                <Grid>
+                    <TextBlock
+                        x:Name="txtPageTitle"
+                        Margin="20,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="Trang Chủ" />
+
+                    <!--  Right-aligned Header Items  -->
+                    <StackPanel
+                        Margin="0,0,20,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Margin="0,0,20,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            Text="🔔"
+                            ToolTip="Thông báo" />
+                        <TextBlock
+                            x:Name="txtUserName"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Text="Xin chào" />
+                        <!--  Placeholder for dynamic user name  -->
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!--  Main Content Area  -->
+            <Frame
+                x:Name="mainContentFrame"
+                Margin="0,60,0,0"
+                Background="#FEFEFE"
+                NavigationUIVisibility="Hidden" />
+
+            <!--  Welcome Screen (shown when no page is loaded)  -->
+            <Grid
+                x:Name="welcomePanel"
+                Margin="0,60,0,0"
+                Background="#FAFAFA">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="28"
+                        FontWeight="Bold"
+                        Text="Hệ Thống Quản Lý Ngư Dân" />
+                    <TextBlock
+                        Margin="0,20,0,0"
+                        HorizontalAlignment="Center"
+                        FontSize="16"
+                        Foreground="#666666"
+                        Text="Chọn một chức năng từ menu bên trái để bắt đầu" />
+                </StackPanel>
+            </Grid>
+        </Grid>
 
         <!--  Left Navigation Panel  -->
         <Border
@@ -62,30 +129,12 @@
                         Foreground="White"
                         Style="{StaticResource {x:Type Button}}">
                         <StackPanel Orientation="Horizontal">
+
                             <TextBlock
                                 Margin="0,0,10,0"
                                 FontSize="16"
                                 Text="🏠" />
                             <TextBlock FontSize="14" Text="Trang Chủ" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        x:Name="btnQuanLyChuyenDi"
-                        Margin="0,5,0,5"
-                        Padding="10,8"
-                        HorizontalContentAlignment="Left"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="BtnManageTrips_Click"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,10,0"
-                                FontSize="16"
-                                Text="🗺️" />
-                            <TextBlock FontSize="14" Text="Quản Lý Chuyến Đi" />
                         </StackPanel>
                     </Button>
 
@@ -105,6 +154,25 @@
                                 FontSize="16"
                                 Text="🚢" />
                             <TextBlock FontSize="14" Text="Quản Lý Tàu" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
+                        x:Name="btnQuanLyChuyenDi"
+                        Margin="0,5,0,5"
+                        Padding="10,8"
+                        HorizontalContentAlignment="Left"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="BtnManageTrips_Click"
+                        Foreground="White"
+                        Style="{StaticResource {x:Type Button}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,10,0"
+                                FontSize="16"
+                                Text="🗺️" />
+                            <TextBlock FontSize="14" Text="Quản Lý Chuyến Đi" />
                         </StackPanel>
                     </Button>
 
@@ -165,11 +233,31 @@
                             <TextBlock FontSize="14" Text="Thống Kê" />
                         </StackPanel>
                     </Button>
+
+                    <!--  Vị trí  -->
+                    <Button
+                        x:Name="btnViTri"
+                        Margin="0,5,0,5"
+                        Padding="10,8"
+                        HorizontalContentAlignment="Left"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="BtnViTri_Click"
+                        Foreground="White"
+                        Style="{StaticResource {x:Type Button}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,10,0"
+                                FontSize="16"
+                                Text="📍" />
+                            <TextBlock FontSize="14" Text="Vị Trí" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
 
-                <!--  Logout Button at Bottom  -->
+                <!--  Settings Panel Button  -->
                 <Button
-                    x:Name="btnDangXuat"
+                    x:Name="btnToggleSettings"
                     Height="53"
                     Margin="15,0,0,15"
                     Padding="10,8"
@@ -178,83 +266,119 @@
                     HorizontalContentAlignment="Left"
                     Background="Transparent"
                     BorderThickness="0"
-                    Click="BtnLogout_Click"
-                    Foreground="#e2613c"
+                    Click="BtnToggleSettings_Click"
+                    Foreground="White"
                     Style="{StaticResource {x:Type Button}}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock
                             Margin="0,0,10,0"
                             FontSize="16"
-                            Text="🚪" />
-                        <TextBlock FontSize="14" Text="Đăng Xuất" />
+                            Text="⚙️" />
+                        <TextBlock FontSize="14" Text="Cài Đặt" />
                     </StackPanel>
                 </Button>
+                
+                <!--  Settings Panel Popup  -->
+                <Popup 
+                    x:Name="settingsPane"
+                    PlacementTarget="{Binding ElementName=btnToggleSettings}"
+                    Placement="Top" 
+                    StaysOpen="False"
+                    AllowsTransparency="True">
+                    <Border
+                        Width="220"
+                        Background="#34495E"
+                        BorderBrush="#2C3E50"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10" Direction="-90" ShadowDepth="2" Opacity="0.5"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock
+                                Margin="15,15,0,10"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Text="Cài Đặt Hệ Thống" />
+                                
+                            <Separator Background="#3D5266" Margin="5,0,5,5"/>
+                            
+                            <!-- Notification Button -->
+                            <Button
+                                Margin="5,5,5,5"
+                                Padding="10,8"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="White">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,10,0"
+                                        FontSize="16"
+                                        Text="🔔" />
+                                    <TextBlock FontSize="14" Text="Thông Báo" />
+                                </StackPanel>
+                            </Button>
+                            
+                            <!-- Help Button -->
+                            <Button
+                                Margin="5,0,5,5"
+                                Padding="10,8"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="White">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,10,0"
+                                        FontSize="16"
+                                        Text="❔" />
+                                    <TextBlock FontSize="14" Text="Trợ Giúp" />
+                                </StackPanel>
+                            </Button>
+                            
+                            <!-- Settings Button -->
+                            <Button
+                                Margin="5,0,5,5"
+                                Padding="10,8"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="White">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,10,0"
+                                        FontSize="16"
+                                        Text="⚙️" />
+                                    <TextBlock FontSize="14" Text="Tùy Chỉnh" />
+                                </StackPanel>
+                            </Button>
+                            
+                            <Separator Background="#3D5266" Margin="5,5,5,5"/>
+                            
+                            <!-- Logout Button -->
+                            <Button
+                                x:Name="btnDangXuat"
+                                Margin="5,0,5,15"
+                                Padding="10,8"
+                                HorizontalContentAlignment="Left"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Click="BtnLogout_Click"
+                                Foreground="#e2613c">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="0,0,10,0"
+                                        FontSize="16"
+                                        Text="🚪" />
+                                    <TextBlock FontSize="14" Text="Đăng Xuất" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Popup>
             </DockPanel>
         </Border>
-
-        <!--  Right Content Panel  -->
-        <Grid Grid.Column="1">
-            <!--  Header  -->
-            <Border
-                Height="60"
-                VerticalAlignment="Top"
-                Background="White"
-                BorderBrush="#EEEEEE"
-                BorderThickness="0,0,0,1">
-                <Grid>
-                    <TextBlock
-                        x:Name="txtPageTitle"
-                        Margin="20,0,0,0"
-                        VerticalAlignment="Center"
-                        FontSize="20"
-                        FontWeight="SemiBold"
-                        Text="Trang Chủ" />
-
-                    <StackPanel
-                        Margin="0,0,20,0"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal">
-                        <TextBlock
-                            x:Name="txtUserName"
-                            Margin="0,0,10,0"
-                            VerticalAlignment="Center"
-                            Text="Xin chào, Admin" />
-                    </StackPanel>
-                </Grid>
-            </Border>
-
-            <!--  Main Content Area  -->
-            <Frame
-                x:Name="mainContentFrame"
-                Margin="0,60,0,0"
-                Background="#FAFAFA"
-                NavigationUIVisibility="Hidden" />
-
-            <!--  Welcome Screen (shown when no page is loaded)  -->
-            <Grid
-                x:Name="welcomePanel"
-                Margin="0,60,0,0"
-                Background="#FAFAFA">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image
-                        Width="150"
-                        Height="150"
-                        Margin="0,0,0,30"
-                        Source="/Images/logo.png" />
-                    <TextBlock
-                        HorizontalAlignment="Center"
-                        FontSize="28"
-                        FontWeight="Bold"
-                        Text="Hệ Thống Quản Lý Ngư Dân" />
-                    <TextBlock
-                        Margin="0,20,0,0"
-                        HorizontalAlignment="Center"
-                        FontSize="16"
-                        Foreground="#666666"
-                        Text="Chọn một chức năng từ menu bên trái để bắt đầu" />
-                </StackPanel>
-            </Grid>
-        </Grid>
     </Grid>
 </Window>

@@ -11,7 +11,6 @@ namespace QuanLyTauThuyen.Data
 {
     public class ContextTauCaDb : DbContext
     {
-        // Constructor để sử dụng Dependency Injection cho DbContextOptions
         public ContextTauCaDb(DbContextOptions<ContextTauCaDb> options) : base(options)
         {
         }
@@ -29,15 +28,12 @@ namespace QuanLyTauThuyen.Data
             }
         }
 
-        // Định nghĩa các DbSet cho từng Model
-        public DbSet<NguoiDung> NguoiDungs { get; set; } = null!; // null! để tránh warning CS8618
+        public DbSet<NguoiDung> NguoiDungs { get; set; } = null!;
 
         public DbSet<VaiTro> VaiTros { get; set; } = null!;
 
-        // Sử dụng tên Model VaiTroNguoiDung thay vì NguoiDungVaiTro
         public DbSet<VaiTroNguoiDung> VaiTroNguoiDungs { get; set; } = null!;
 
-        // Sử dụng tên Model ConTau thay vì Tau, DbSet là ConTaus (số nhiều)
         public DbSet<ConTau> ConTaus { get; set; } = null!;
 
         // Sử dụng tên Model PhanQuyenThuyenVien thay vì PhanBoThuyenVien, DbSet là PhanQuyenThuyenViens
