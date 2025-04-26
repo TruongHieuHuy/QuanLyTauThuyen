@@ -12,6 +12,8 @@
     <Folder Include="Helpers\" />
     <Folder Include="Images\" />
     <Folder Include="Services\" />
+    <Folder Include="ViewModels\System\" />
+    <Folder Include="Views\System\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -89,5 +89,48 @@ namespace QuanLyTauThuyen
                 settingsPane.IsOpen = !settingsPane.IsOpen;
             }
         }
+        
+        private void BtnUserProfile_Click(object sender, RoutedEventArgs e)
+        {
+            // Close the settings popup
+            var settingsPane = FindName("settingsPane") as Popup;
+            if (settingsPane != null)
+            {
+                settingsPane.IsOpen = false;
+            }
+            
+            // Navigate to user profile page or show dialog
+            MessageBox.Show("Chức năng hồ sơ người dùng đang được phát triển.", 
+                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void BtnSystemSettings_Click(object sender, RoutedEventArgs e)
+        {
+            // Close the settings popup
+            var settingsPane = FindName("settingsPane") as Popup;
+            if (settingsPane != null)
+            {
+                settingsPane.IsOpen = false;
+            }
+            
+            // Navigate to system settings page or show dialog
+            MessageBox.Show("Chức năng tùy chỉnh hệ thống đang được phát triển.", 
+                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void BtnHelpCenter_Click(object sender, RoutedEventArgs e)
+        {
+            // Close the settings popup
+            var settingsPane = FindName("settingsPane") as Popup;
+            if (settingsPane != null)
+            {
+                settingsPane.IsOpen = false;
+            }
+            
+            // Navigate to help center page or show dialog
+            MessageBox.Show("Chức năng trung tâm trợ giúp đang được phát triển.", 
+                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
     }
+    
 }
