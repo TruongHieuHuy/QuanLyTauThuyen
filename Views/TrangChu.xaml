@@ -7,7 +7,7 @@
     Title="Quản lý ngư dân"
     Width="1200"
     Height="700"
-    Background="#F0F8FF"
+    Background="AntiqueWhite"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
@@ -78,7 +78,7 @@
             <Frame
                 x:Name="mainContentFrame"
                 Margin="0,60,0,0"
-                Background="#FEFEFE"
+                Background="#e6e6e6"
                 NavigationUIVisibility="Hidden" />
 
             <!--  Welcome Screen (shown when no page is loaded)  -->
@@ -105,8 +105,7 @@
         <!--  Left Navigation Panel  -->
         <Border
             Grid.Column="0"
-            Background="#2C3E50"
-            BorderBrush="#1B2631"
+            Background="#002d75"
             BorderThickness="0,0,1,0">
 
             <DockPanel>
@@ -128,7 +127,7 @@
                         Margin="0,5,0,0"
                         FontSize="16"
                         FontWeight="DemiBold"
-                        Foreground="White"
+                        Foreground="#f9fff3"
                         Text="NGƯ DÂN"
                         TextAlignment="Center" />
                 </StackPanel>
@@ -316,24 +315,6 @@
                                 ShadowDepth="2" />
                         </Border.Effect>
                         <StackPanel>
-                            <!--  User Profile Button  -->
-                            <Button
-                                x:Name="btnUserProfile"
-                                Margin="5,10,5,5"
-                                Padding="10,8"
-                                HorizontalContentAlignment="Left"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                Click="BtnUserProfile_Click"
-                                Foreground="White">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock
-                                        Margin="0,0,10,0"
-                                        FontSize="16"
-                                        Text="👤" />
-                                    <TextBlock FontSize="14" Text="Hồ sơ người dùng" />
-                                </StackPanel>
-                            </Button>
 
                             <!--  System Settings Button  -->
                             <Button
@@ -375,7 +356,7 @@
 
                             <Separator Margin="5,5,5,5" Background="#3D5266" />
 
-                            <!--  Logout Button - Essential for any system  -->
+                            <!--  Logout Button  -->
                             <Button
                                 x:Name="btnDangXuat"
                                 Margin="5,0,5,10"
