@@ -417,57 +417,6 @@ namespace QuanLyTauThuyen.Migrations
                     b.ToTable("NhaThuMuas");
                 });
 
-            modelBuilder.Entity("QuanLyTauThuyen.Models.PhanQuyenThuyenVien", b =>
-                {
-                    b.Property<int>("IdPhanQuyen")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdPhanQuyen"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<int>("IdChuTau")
-                        .HasColumnType("int");
-
-                    b.Property<int>("IdThuyenVien")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("LoaiDuLieu")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<bool>("QuyenPheDuyet")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("QuyenSua")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("QuyenThem")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("QuyenXem")
-                        .HasColumnType("bit");
-
-                    b.HasKey("IdPhanQuyen");
-
-                    b.HasIndex("IdThuyenVien");
-
-                    b.HasIndex("IdChuTau", "IdThuyenVien", "LoaiDuLieu")
-                        .IsUnique();
-
-                    b.ToTable("PhanQuyenThuyenViens");
-                });
-
             modelBuilder.Entity("QuanLyTauThuyen.Models.PhieuChi", b =>
                 {
                     b.Property<int>("IdPhieuChi")
@@ -791,25 +740,6 @@ namespace QuanLyTauThuyen.Migrations
                     b.Navigation("ConTau");
                 });
 
-            modelBuilder.Entity("QuanLyTauThuyen.Models.PhanQuyenThuyenVien", b =>
-                {
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiDungChuTau")
-                        .WithMany("QuyenDaCap")
-                        .HasForeignKey("IdChuTau")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("QuanLyTauThuyen.Models.ThuyenVien", "ThuyenVien")
-                        .WithMany("QuyenDuocCap")
-                        .HasForeignKey("IdThuyenVien")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("NguoiDungChuTau");
-
-                    b.Navigation("ThuyenVien");
-                });
-
             modelBuilder.Entity("QuanLyTauThuyen.Models.PhieuChi", b =>
                 {
                     b.HasOne("QuanLyTauThuyen.Models.ChuyenDi", "ChuyenDi")
@@ -914,8 +844,6 @@ namespace QuanLyTauThuyen.Migrations
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.NguoiDung", b =>
                 {
-                    b.Navigation("QuyenDaCap");
-
                     b.Navigation("TauQuanLy");
 
                     b.Navigation("ThuyenVienInfo");
@@ -953,8 +881,6 @@ namespace QuanLyTauThuyen.Migrations
             modelBuilder.Entity("QuanLyTauThuyen.Models.ThuyenVien", b =>
                 {
                     b.Navigation("ChiTietChuyenDis");
-
-                    b.Navigation("QuyenDuocCap");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.Thuysan", b =>

@@ -10,10 +10,10 @@ namespace QuanLyTauThuyen.Models
         public int IdVaiTro { get; set; }
 
         [Required]
-        [MaxLength(50)]
-        public string TenVaiTro { get; set; }
+        [MaxLength(100)]
+        public string TenVaiTro { get; set; } = null!;
 
-        [MaxLength(250)]
+        [MaxLength(255)]
         public string? MoTa { get; set; }
 
         // Navigation Properties

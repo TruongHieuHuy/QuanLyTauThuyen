@@ -29,16 +29,9 @@ namespace QuanLyTauThuyen.Data
         }
 
         public DbSet<NguoiDung> NguoiDungs { get; set; } = null!;
-
         public DbSet<VaiTro> VaiTros { get; set; } = null!;
-
         public DbSet<VaiTroNguoiDung> VaiTroNguoiDungs { get; set; } = null!;
-
         public DbSet<ConTau> ConTaus { get; set; } = null!;
-
-        // Sử dụng tên Model PhanQuyenThuyenVien thay vì PhanBoThuyenVien, DbSet là PhanQuyenThuyenViens
-        public DbSet<PhanQuyenThuyenVien> PhanQuyenThuyenViens { get; set; } = null!;
-
         public DbSet<GiayPhep> GiayPheps { get; set; } = null!;
         public DbSet<ChuyenDi> ChuyenDis { get; set; } = null!;
         public DbSet<ChiTietChuyenDi> ChiTietChuyenDis { get; set; } = null!;
@@ -47,123 +40,180 @@ namespace QuanLyTauThuyen.Data
         public DbSet<NhaCungCap> NhaCungCaps { get; set; } = null!;
         public DbSet<PhieuChi> PhieuChis { get; set; } = null!;
         public DbSet<ChiTietPhieuChi> ChiTietPhieuChis { get; set; } = null!;
-        // DbSet ChiTietPhieuThu đã có ở trên, không cần lặp lại
-        // public DbSet<ChiTietPhieuThu> ChiTietPhieuThus { get; set; }
-
         public DbSet<ThuySan> Thuysans { get; set; } = null!;
         public DbSet<SanPham> SanPhams { get; set; } = null!;
-        public DbSet<ThuyenVien> ThuyenViens { get; set; } = null!; // Thiếu DbSet cho ThuyenVien trong code cũ
-        public DbSet<ChucVu> ChucVus { get; set; } = null!; // Thiếu DbSet cho ChucVu trong code cũ
+        public DbSet<ThuyenVien> ThuyenViens { get; set; } = null!;
+        public DbSet<ChucVu> ChucVus { get; set; } = null!;
         public DbSet<ChiTietNhatKyKhaiThac> ChiTietNhatKyKhaiThacs { get; set; } = null!;
         public DbSet<ChungChi> ChungChis { get; set; } = null!;
-        public DbSet<LoaiSanPham> LoaiSanPhams { get; set; } = null!;
 
-        // Phương thức cấu hình Model và mối quan hệ
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Cấu hình Khóa kết hợp cho bảng VaiTroNguoiDung (UserRole)
-            modelBuilder.Entity<VaiTroNguoiDung>()
-                .HasKey(ndvt => new { ndvt.IdNguoiDung, ndvt.IdVaiTro });
-
-            // Cấu hình mối quan hệ M:N giữa NguoiDung và VaiTro
-            modelBuilder.Entity<VaiTroNguoiDung>()
-                .HasOne(ndvt => ndvt.NguoiDung) // VaiTroNguoiDung có 1 NguoiDung
-                .WithMany(nd => nd.VaiTroNguoiDungs) // NguoiDung có nhiều VaiTroNguoiDung
-                .HasForeignKey(ndvt => ndvt.IdNguoiDung); // FK trong VaiTroNguoiDung trỏ về NguoiDung
-
-            modelBuilder.Entity<VaiTroNguoiDung>()
-                .HasOne(ndvt => ndvt.VaiTro) // VaiTroNguoiDung có 1 VaiTro
-                .WithMany(v => v.VaiTroNguoiDungs) // VaiTro có nhiều VaiTroNguoiDung
-                .HasForeignKey(ndvt => ndvt.IdVaiTro); // FK trong VaiTroNguoiDung trỏ về VaiTro
-
-            // --- Cấu hình Unique Constraints ---
+            // --- Unique Constraints ---
             modelBuilder.Entity<NguoiDung>()
-                .HasIndex(nd => nd.TaiKhoan) // Index cho TaiKhoan
-                .IsUnique(); // Đảm bảo TaiKhoan là duy nhất
-
+                .HasIndex(nd => nd.TaiKhoan).IsUnique();
             modelBuilder.Entity<NguoiDung>()
-                .HasIndex(nd => nd.Email) // Index cho Email
-                .IsUnique(); // Đảm bảo Email là duy nhất
-
+                .HasIndex(nd => nd.Email).IsUnique().HasFilter("[Email] IS NOT NULL");
+            modelBuilder.Entity<VaiTro>()
+                .HasIndex(vt => vt.TenVaiTro).IsUnique();
             modelBuilder.Entity<ConTau>()
-               .HasIndex(ct => ct.SoDangKy) // Index cho MaSoTau
-               .IsUnique(); // Đảm bảo MaSoTau là duy nhất
-
+                .HasIndex(ct => ct.SoDangKy).IsUnique();
             modelBuilder.Entity<ThuyenVien>()
-                .HasIndex(tv => tv.CCCD) // Index cho CCCD
-                .IsUnique(); // Đảm bảo CCCD là duy nhất
-
+                .HasIndex(tv => tv.CCCD).IsUnique().HasFilter("[CCCD] IS NOT NULL");
+            modelBuilder.Entity<ThuyenVien>()
+                .HasIndex(tv => tv.IdNguoiDung_ThuyenVien).IsUnique().HasFilter("[IdNguoiDung_ThuyenVien] IS NOT NULL");
             modelBuilder.Entity<ChucVu>()
-                .HasIndex(cv => cv.TenChucVu) // Index cho TenChucVu
-                .IsUnique(); // Đảm bảo TenChucVu là duy nhất
-
+                .HasIndex(cv => cv.TenChucVu).IsUnique();
             modelBuilder.Entity<NhaThuMua>()
-                .HasIndex(ntm => ntm.TenNTM) // Index cho TenNTM
-                .IsUnique(); // Đảm bảo TenNTM là duy nhất
-
+                .HasIndex(ntm => ntm.TenNTM).IsUnique();
             modelBuilder.Entity<NhaCungCap>()
-                .HasIndex(ncc => ncc.TenNCC) // Index cho TenNCC
-                .IsUnique(); // Đảm bảo TenNCC là duy nhất
-
+                .HasIndex(ncc => ncc.TenNCC).IsUnique();
             modelBuilder.Entity<ThuySan>()
-                .HasIndex(ts => ts.TenThuySan) // Index cho TenThuysan
-                .IsUnique(); // Đảm bảo TenThuysan là duy nhất
-
+                .HasIndex(ts => ts.TenThuySan).IsUnique();
             modelBuilder.Entity<SanPham>()
-                .HasIndex(sp => sp.TenSanPham) // Index cho TenSanPham
-                .IsUnique(); // Đảm bảo TenSanPham là duy nhất
+                .HasIndex(sp => sp.TenSanPham).IsUnique();
+            modelBuilder.Entity<VaiTroNguoiDung>()
+                .HasKey(vtnd => new { vtnd.IdNguoiDung, vtnd.IdVaiTro });
+            modelBuilder.Entity<ChiTietChuyenDi>()
+                .HasIndex(ctcd => new { ctcd.IdChuyenDi, ctcd.IdThuyenVien }).IsUnique();
+            modelBuilder.Entity<ChiTietNhatKyKhaiThac>()
+                .HasIndex(ctnkt => new { ctnkt.IdNhatKyKhaiThac, ctnkt.IdThuySan }).IsUnique();
+            modelBuilder.Entity<ChiTietPhieuThu>()
+                .HasIndex(ctpt => new { ctpt.IdPhieuThu, ctpt.IdThuySan }).IsUnique();
+            modelBuilder.Entity<ChiTietPhieuChi>()
+                .HasIndex(ctpc => new { ctpc.IdPhieuChi, ctpc.IdSanPham }).IsUnique().HasFilter("[IdSanPham] IS NOT NULL");
+            modelBuilder.Entity<ChiTietPhieuChi>()
+                .HasIndex(ctpc => new { ctpc.IdPhieuChi, ctpc.TenHangMucChi }).IsUnique();
+            modelBuilder.Entity<GiayPhep>()
+                .HasIndex(gp => new { gp.IdTau, gp.TenGiayPhep, gp.SoGiayPhep }).IsUnique();
+            modelBuilder.Entity<ChungChi>()
+                .HasIndex(cc => new { cc.IdThuyenVien, cc.SoChungChi }).IsUnique();
+            modelBuilder.Entity<PhieuThu>()
+                .HasIndex(pt => pt.SoHoaDonThu).IsUnique().HasFilter("[SoHoaDonThu] IS NOT NULL");
+            modelBuilder.Entity<PhieuChi>()
+                .HasIndex(pc => pc.SoHoaDonChi).IsUnique().HasFilter("[SoHoaDonChi] IS NOT NULL");
 
-            modelBuilder.Entity<LoaiSanPham>()
-                .HasIndex(lsp => lsp.TenLoaiSanPham)
-                .IsUnique();
-
-            // --- Cấu hình các mối quan hệ sử dụng IdNguoiQuanLy và IdTaiKhoanNguoiDung ---
-
-
-            // Mối quan hệ 1:0..1 giữa NguoiDung (là tài khoản đăng nhập) và ThuyenVien (thông tin chi tiết)
-            // Một NguoiDung CÓ THỂ là tài khoản của 1 ThuyenVien (hoặc không)
-
-            // Mối quan hệ M:N giữa NguoiDung (là Chủ tàu cấp quyền) và ThuyenVien (được cấp quyền)
-            // thông qua bảng PhanQuyenThuyenVien
-            // PhanQuyenThuyenVien có Khóa tự nhiên (IdChuTau, IdThuyenVien, LoaiDuLieu) - Cần Unique Constraint
-            modelBuilder.Entity<PhanQuyenThuyenVien>()
-                .HasIndex(pqtv => new { pqtv.IdChuTau, pqtv.IdThuyenVien, pqtv.LoaiDuLieu })
-                .IsUnique();
-
-            modelBuilder.Entity<PhanQuyenThuyenVien>()
-                .HasOne(pqtv => pqtv.NguoiDungChuTau) // Mỗi PhanQuyenThuyenVien được cấp bởi 1 NguoiDung (Chủ tàu)
-                .WithMany(nd => nd.QuyenDaCap) // Mỗi NguoiDung (Chủ tàu) cấp nhiều PhanQuyenThuyenVien
-                .HasForeignKey(pqtv => pqtv.IdChuTau) // FK trong PhanQuyenThuyenVien trỏ về NguoiDung
-                .OnDelete(DeleteBehavior.Cascade); // Khi xóa Chủ tàu, xóa luôn các quyền họ đã cấp (hoặc SetNull nếu FK nullable)
-
-            modelBuilder.Entity<PhanQuyenThuyenVien>()
-                .HasOne(pqtv => pqtv.ThuyenVien) // Mỗi PhanQuyenThuyenVien là cho 1 ThuyenVien
-                .WithMany(tv => tv.QuyenDuocCap) // Mỗi ThuyenVien được cấp nhiều PhanQuyenThuyenVien
-                .HasForeignKey(pqtv => pqtv.IdThuyenVien) // FK trong PhanQuyenThuyenVien trỏ về ThuyenVien
-                .OnDelete(DeleteBehavior.Cascade); // Khi xóa Thuyền viên, xóa luôn các quyền của họ
-
-            // --- Cấu hình hành vi xóa mặc định cho các mối quan hệ khác ---
-            // EF Core mặc định là Cascade Delete. Điều này có nghĩa là khi bạn xóa một entity cha,
-            // các entity con liên quan sẽ tự động bị xóa.
-            // Ví dụ: Xóa ChuyenDi sẽ xóa tất cả ChiTietChuyenDi liên quan.
-            // Xóa PhieuThu sẽ xóa tất cả ChiTietPhieuThu liên quan.
-            // Xóa PhieuChi sẽ xóa tất cả ChiTietPhieuChi liên quan.
-            // Xóa Tàu sẽ xóa tất cả GiayPhep và ChuyenDi liên quan.
-            // Xóa ChuyenDi sẽ xóa tất cả PhieuThu và PhieuChi liên quan.
-            // HÀNH VI NÀY CẦN ĐƯỢC KIỂM TRA KỸ LƯỠNG ĐỂ ĐẢM BẢO PHÙ HỢP VỚI NGHIỆP VỤ THỰC TẾ.
-            // Nếu muốn thay đổi, dùng .OnDelete(...) cho từng mối quan hệ.
-            // Ví dụ: modelBuilder.Entity<ChuyenDi>().HasMany(cd => cd.PhieuThus).WithOne(...).OnDelete(DeleteBehavior.Restrict);
-
-            // Vô hiệu hóa hành vi xóa CASCADE trên tất cả mối quan hệ theo mặc định
-            // (Trừ những cái đã cấu hình rõ ràng ở trên như PhanQuyenThuyenVien)
-            foreach (var relationship in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
-            {
-                relationship.DeleteBehavior = DeleteBehavior.Restrict;
-            }
-
-            // Sau khi cấu hình tất cả các mối quan hệ và ràng buộc tùy chỉnh,
-            // gọi base.OnModelCreating để EF Core hoàn tất cấu hình dựa trên conventions và Data Annotations
-            base.OnModelCreating(modelBuilder);
+            // --- Relationships ---
+            modelBuilder.Entity<VaiTroNguoiDung>()
+                .HasOne(vtnd => vtnd.NguoiDung)
+                .WithMany(nd => nd.VaiTroNguoiDungs)
+                .HasForeignKey(vtnd => vtnd.IdNguoiDung);
+            modelBuilder.Entity<VaiTroNguoiDung>()
+                .HasOne(vtnd => vtnd.VaiTro)
+                .WithMany(vt => vt.VaiTroNguoiDungs)
+                .HasForeignKey(vtnd => vtnd.IdVaiTro);
+            modelBuilder.Entity<ConTau>()
+                .HasOne(ct => ct.ChuTau)
+                .WithMany(nd => nd.TauChuTau)
+                .HasForeignKey(ct => ct.IdNguoiDung_ChuTau)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<GiayPhep>()
+                .HasOne(gp => gp.ConTau)
+                .WithMany(ct => ct.GiayPheps)
+                .HasForeignKey(gp => gp.IdTau)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ThuyenVien>()
+                .HasOne(tv => tv.ChucVu)
+                .WithMany(cv => cv.ThuyenViens)
+                .HasForeignKey(tv => tv.IdChucVu)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ThuyenVien>()
+                .HasOne(tv => tv.TaiKhoanNguoiDung)
+                .WithOne(nd => nd.ThuyenVienInfo)
+                .HasForeignKey<ThuyenVien>(tv => tv.IdNguoiDung_ThuyenVien)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChungChi>()
+                .HasOne(cc => cc.ThuyenVien)
+                .WithMany(tv => tv.ChungChis)
+                .HasForeignKey(cc => cc.IdThuyenVien)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChuyenDi>()
+                .HasOne(cd => cd.ConTau)
+                .WithMany(ct => ct.ChuyenDis)
+                .HasForeignKey(cd => cd.IdTau)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChuyenDi>()
+                .HasOne(cd => cd.ThuyenTruong)
+                .WithMany()
+                .HasForeignKey(cd => cd.IdThuyenTruong)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietChuyenDi>()
+                .HasOne(ctcd => ctcd.ChuyenDi)
+                .WithMany(cd => cd.ChiTietChuyenDis)
+                .HasForeignKey(ctcd => ctcd.IdChuyenDi)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietChuyenDi>()
+                .HasOne(ctcd => ctcd.ThuyenVien)
+                .WithMany(tv => tv.ChiTietChuyenDis)
+                .HasForeignKey(ctcd => ctcd.IdThuyenVien)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<NhatKyKhaiThac>()
+                .HasOne(nkkt => nkkt.ChuyenDi)
+                .WithMany(cd => cd.NhatKyKhaiThacs)
+                .HasForeignKey(nkkt => nkkt.IdChuyenDi)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<NhatKyKhaiThac>()
+                .HasOne(nkkt => nkkt.NguoiGhiNhatKy)
+                .WithMany()
+                .HasForeignKey(nkkt => nkkt.IdNguoiGhiNhatKy)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietNhatKyKhaiThac>()
+                .HasOne(ctnkt => ctnkt.NhatKyKhaiThac)
+                .WithMany(nkkt => nkkt.ChiTietNhatKyKhaiThacs)
+                .HasForeignKey(ctnkt => ctnkt.IdNhatKyKhaiThac)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietNhatKyKhaiThac>()
+                .HasOne(ctnkt => ctnkt.ThuySan)
+                .WithMany(ts => ts.ChiTietNhatKyKhaiThacs)
+                .HasForeignKey(ctnkt => ctnkt.IdThuySan)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<PhieuThu>()
+                .HasOne(pt => pt.ChuyenDi)
+                .WithMany(cd => cd.PhieuThus)
+                .HasForeignKey(pt => pt.IdChuyenDi)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<PhieuThu>()
+                .HasOne(pt => pt.NhaThuMua)
+                .WithMany(ntm => ntm.PhieuThus)
+                .HasForeignKey(pt => pt.IdNTM)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietPhieuThu>()
+                .HasOne(ctpt => ctpt.PhieuThu)
+                .WithMany(pt => pt.ChiTietPhieuThus)
+                .HasForeignKey(ctpt => ctpt.IdPhieuThu)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietPhieuThu>()
+                .HasOne(ctpt => ctpt.ThuySan)
+                .WithMany(ts => ts.ChiTietPhieuThus)
+                .HasForeignKey(ctpt => ctpt.IdThuySan)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<PhieuChi>()
+                .HasOne(pc => pc.ChuyenDi)
+                .WithMany(cd => cd.PhieuChis)
+                .HasForeignKey(pc => pc.IdChuyenDi)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<PhieuChi>()
+                .HasOne(pc => pc.NhaCungCap)
+                .WithMany(ncc => ncc.PhieuChis)
+                .HasForeignKey(pc => pc.IdNCC)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietPhieuChi>()
+                .HasOne(ctpc => ctpc.PhieuChi)
+                .WithMany(pc => pc.ChiTietPhieuChis)
+                .HasForeignKey(ctpc => ctpc.IdPhieuChi)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ChiTietPhieuChi>()
+                .HasOne(ctpc => ctpc.SanPham)
+                .WithMany(sp => sp.ChiTietPhieuChis)
+                .HasForeignKey(ctpc => ctpc.IdSanPham)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

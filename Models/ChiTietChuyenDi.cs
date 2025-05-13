@@ -9,11 +9,13 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdChiTietChuyenDi { get; set; }
 
+        [Required]
         public int IdChuyenDi { get; set; }
 
         [ForeignKey(nameof(IdChuyenDi))]
         public virtual ChuyenDi ChuyenDi { get; set; } = null!;
 
+        [Required]
         public int IdThuyenVien { get; set; }
 
         [ForeignKey(nameof(IdThuyenVien))]

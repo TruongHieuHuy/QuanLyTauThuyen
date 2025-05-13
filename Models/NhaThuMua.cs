@@ -11,23 +11,22 @@ namespace QuanLyTauThuyen.Models
         public int IdNTM { get; set; }
 
         [Required]
-        [MaxLength(150)]
-        // Thêm Unique Constraint trong DbContext
-        public string TenNTM { get; set; }
+        [MaxLength(200)]
+        public string TenNTM { get; set; } = null!;
 
-        [MaxLength(20)]
+        [MaxLength(15)]
         public string? SDTNTM { get; set; }
 
-        [MaxLength(250)]
+        [MaxLength(255)]
         public string? DiaChiNTM { get; set; }
 
-        [MaxLength(100)]
+        [MaxLength(150)]
         public string? EmailNTM { get; set; }
 
-        [MaxLength(500)]
+        [Column(TypeName = "ntext")]
         public string? GhiChuNTM { get; set; }
 
-        // --- Navigation Properties ---
+        // Navigation Properties
         public virtual ICollection<PhieuThu> PhieuThus { get; set; } = new List<PhieuThu>();
     }
 }

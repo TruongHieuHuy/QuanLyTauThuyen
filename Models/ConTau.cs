@@ -11,19 +11,21 @@ namespace QuanLyTauThuyen.Models
         public int IdTau { get; set; }
 
         [Required]
-        [MaxLength(50)]
-        public string SoDangKy { get; set; } // Changed from MaSoTau
+        [MaxLength(20)]
+        public string SoDangKy { get; set; } = null!;
 
+        [Required]
         public int IdNguoiDung_ChuTau { get; set; }
         [ForeignKey(nameof(IdNguoiDung_ChuTau))]
         public virtual NguoiDung ChuTau { get; set; } = null!;
 
-        [MaxLength(100)]
+        [MaxLength(255)]
         public string? Nghe { get; set; }
 
         [MaxLength(50)]
         public string? CongSuatMay { get; set; }
 
+        [Column(TypeName = "decimal(5,2)")]
         public decimal? ChieuDai { get; set; }
 
         public int? NamDong { get; set; }
@@ -31,22 +33,21 @@ namespace QuanLyTauThuyen.Models
         public DateTime? NgayDangKiem { get; set; }
         public DateTime? NgayHetHanDangKiem { get; set; }
 
-        public byte[]? HinhAnhTau { get; set; }
+        [Column(TypeName = "varchar(max)")]
+        public string? HinhAnhTau { get; set; }
 
+        [Required]
         [MaxLength(50)]
-        public string? TrangThaiTau { get; set; }
+        public string TrangThaiTau { get; set; } = "Đang hoạt động";
 
-        [MaxLength(100)]
+        [MaxLength(255)]
         public string? VungHoatDong { get; set; }
 
-        [MaxLength(500)]
+        [MaxLength(255)]
         public string? GhiChuTau { get; set; }
 
         // Navigation Properties
         public virtual ICollection<ChuyenDi> ChuyenDis { get; set; } = new List<ChuyenDi>();
         public virtual ICollection<GiayPhep> GiayPheps { get; set; } = new List<GiayPhep>();
-
-        // Navigation cho quản lý tàu
-        public virtual NguoiDung? NguoiDungQuanLy { get; set; }
     }
 }

@@ -11,7 +11,8 @@ namespace QuanLyTauThuyen.Models
         [Key, Column(Order = 1)]
         public int IdVaiTro { get; set; }
 
-        public DateTime NgayGan { get; set; } = DateTime.UtcNow;
+        [Required]
+        public DateTime NgayGan { get; set; } = DateTime.Now;
 
         [ForeignKey(nameof(IdNguoiDung))]
         public virtual NguoiDung NguoiDung { get; set; } = null!;

@@ -13,34 +13,38 @@ namespace QuanLyTauThuyen.Models
 
         [Required]
         [MaxLength(150)]
-        public string HoTenThuyenVien { get; set; }
+        public string HoTenThuyenVien { get; set; } = null!;
 
+        [Required]
         public int IdChucVu { get; set; }
         [ForeignKey(nameof(IdChucVu))]
         public virtual ChucVu ChucVu { get; set; } = null!;
 
         [MaxLength(20)]
-        public string? CCCD { get; set; }
+        public string? CCCD { get; set; } // Unique if not null
 
         public DateTime? NgaySinh { get; set; }
 
-        [MaxLength(20)]
+        [MaxLength(15)]
         public string? SDT { get; set; }
 
-        [MaxLength(250)]
+        [MaxLength(255)]
         public string? DiaChi { get; set; }
 
-        public byte[]? HinhAnhThuyenVien { get; set; }
+        [Column(TypeName = "varchar(max)")]
+        public string? HinhAnhThuyenVien { get; set; }
 
-        public int? IdNguoiDung_ThuyenVien { get; set; }
+        public int? IdNguoiDung_ThuyenVien { get; set; } 
         [ForeignKey(nameof(IdNguoiDung_ThuyenVien))]
         public virtual NguoiDung? TaiKhoanNguoiDung { get; set; }
 
-        [MaxLength(500)]
+        [Column(TypeName = "ntext")]
         public string? GhiChuThuyenVien { get; set; }
 
         // Navigation Properties
         public virtual ICollection<ChiTietChuyenDi> ChiTietChuyenDis { get; set; } = new List<ChiTietChuyenDi>();
-        public virtual ICollection<PhanQuyenThuyenVien> QuyenDuocCap { get; set; } = new List<PhanQuyenThuyenVien>();
+
+        // Add missing navigation property for ChungChi
+        public virtual ICollection<ChungChi> ChungChis { get; set; } = new List<ChungChi>();
     }
 }

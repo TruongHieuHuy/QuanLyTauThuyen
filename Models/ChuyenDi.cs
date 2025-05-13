@@ -12,44 +12,33 @@ namespace QuanLyTauThuyen.Models
         public int IdChuyenDi { get; set; }
 
         [Required]
-        public DateTime? NgayDi { get; set; }
-
-        public DateTime? NgayVe { get; set; }
-
-        [Required]
-        [MaxLength(50)]
-        public string TrangThai { get; set; }
-
-        // --- Khóa ngoại liên kết đến Tàu ---
         public int IdTau { get; set; }
 
         [ForeignKey(nameof(IdTau))]
         public virtual ConTau ConTau { get; set; } = null!;
 
-        [MaxLength(500)]
-        public string? GhiChu { get; set; }
-
-        public int IdThuyenTruong { get; set; }
+        public int? IdThuyenTruong { get; set; }
 
         [ForeignKey(nameof(IdThuyenTruong))]
-        public virtual ThuyenVien ThuyenTruong { get; set; } = null!;
+        public virtual ThuyenVien? ThuyenTruong { get; set; }
 
         public int? SoChuyenDiTrongNam { get; set; }
 
-        [MaxLength(100)]
+        [MaxLength(255)]
         public string? CangXuatBen { get; set; }
 
-        [MaxLength(100)]
+        [MaxLength(255)]
         public string? CangCapBen { get; set; }
 
         public DateTime? NgayXuatBen { get; set; }
 
         public DateTime? NgayCapBen { get; set; }
 
+        [Required]
         [MaxLength(50)]
-        public string? TrangThaiChuyenDi { get; set; }
+        public string TrangThaiChuyenDi { get; set; } = "Chưa bắt đầu";
 
-        [MaxLength(500)]
+        [Column(TypeName = "ntext")]
         public string? GhiChuChuyenDi { get; set; }
 
         // --- Navigation Properties ---
@@ -61,6 +50,9 @@ namespace QuanLyTauThuyen.Models
 
         // Mối quan hệ 1:N - Chuyến đi này có nhiều Phiếu chi
         public virtual ICollection<PhieuChi> PhieuChis { get; set; } = new List<PhieuChi>();
+
+        // Mối quan hệ 1:N - Chuyến đi này có nhiều Nhật ký khai thác
+        public virtual ICollection<NhatKyKhaiThac> NhatKyKhaiThacs { get; set; } = new List<NhatKyKhaiThac>();
 
         // --- Thuộc tính Chung (for Sync/Audit) ---
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

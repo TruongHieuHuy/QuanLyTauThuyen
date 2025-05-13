@@ -9,26 +9,30 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdGiayPhep { get; set; }
 
+        [Required]
         public int IdTau { get; set; }
         [ForeignKey(nameof(IdTau))]
         public virtual ConTau ConTau { get; set; } = null!;
 
         [Required]
-        [MaxLength(100)]
-        public string TenGiayPhep { get; set; }
+        [MaxLength(200)]
+        public string TenGiayPhep { get; set; } = null!;
 
-        [MaxLength(50)]
-        public string? SoGiayPhep { get; set; }
-
+        [Required]
         [MaxLength(100)]
+        public string SoGiayPhep { get; set; } = null!;
+
+        [MaxLength(255)]
         public string? NoiCap { get; set; }
 
-        public DateTime? NgayCap { get; set; }
+        [Required]
+        public DateTime NgayCap { get; set; }
         public DateTime? NgayHetHan { get; set; }
 
-        public byte[]? HinhAnh { get; set; }
+        [Column(TypeName = "varchar(max)")]
+        public string? HinhAnh { get; set; }
 
-        [MaxLength(500)]
+        [Column(TypeName = "ntext")]
         public string? MoTaGiayPhep { get; set; }
     }
 }

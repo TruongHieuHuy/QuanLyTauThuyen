@@ -30,30 +30,54 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChiTietChuyenDi"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
                     b.Property<int>("IdChuyenDi")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdThuyenvien")
+                    b.Property<int>("IdThuyenVien")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ViTri")
+                    b.Property<string>("VaiTroTrongChuyen")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.HasKey("IdChiTietChuyenDi");
 
-                    b.HasIndex("IdThuyenvien");
+                    b.HasIndex("IdThuyenVien");
 
-                    b.HasIndex("IdChuyenDi", "IdThuyenvien")
+                    b.HasIndex("IdChuyenDi", "IdThuyenVien")
                         .IsUnique();
 
                     b.ToTable("ChiTietChuyenDis");
+                });
+
+            modelBuilder.Entity("QuanLyTauThuyen.Models.ChiTietNhatKyKhaiThac", b =>
+                {
+                    b.Property<int>("IdChiTietNhatKyKT")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChiTietNhatKyKT"));
+
+                    b.Property<string>("GhiChuChiTietSanLuong")
+                        .HasColumnType("ntext");
+
+                    b.Property<int>("IdNhatKyKhaiThac")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdThuySan")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SoLuongUocTinh")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("IdChiTietNhatKyKT");
+
+                    b.HasIndex("IdThuySan");
+
+                    b.HasIndex("IdNhatKyKhaiThac", "IdThuySan")
+                        .IsUnique();
+
+                    b.ToTable("ChiTietNhatKyKhaiThacs");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ChiTietPhieuChi", b =>
@@ -64,33 +88,39 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChiTietPhieuChi"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<decimal>("DonGia")
+                    b.Property<decimal>("DonGiaMua")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("GhiChuChiTietChi")
+                        .HasColumnType("ntext");
 
                     b.Property<int>("IdPhieuChi")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdSanPham")
+                    b.Property<int?>("IdSanPham")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<decimal?>("SoLuongMua")
+                        .HasColumnType("decimal(10,2)");
 
-                    b.Property<decimal>("SoLuong")
+                    b.Property<string>("TenHangMucChi")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<decimal?>("ThanhTienChi")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("IdChiTietPhieuChi");
 
-                    b.HasIndex("IdPhieuChi");
-
                     b.HasIndex("IdSanPham");
+
+                    b.HasIndex("IdPhieuChi", "IdSanPham")
+                        .IsUnique()
+                        .HasFilter("[IdSanPham] IS NOT NULL");
+
+                    b.HasIndex("IdPhieuChi", "TenHangMucChi")
+                        .IsUnique();
 
                     b.ToTable("ChiTietPhieuChis");
                 });
@@ -103,33 +133,30 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChiTietPhieuThu"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<decimal>("DonGia")
+                    b.Property<decimal>("DonGiaBan")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("GhiChuChiTietThu")
+                        .HasColumnType("ntext");
 
                     b.Property<int>("IdPhieuThu")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdThuysan")
+                    b.Property<int>("IdThuySan")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<decimal>("SoLuongBan")
+                        .HasColumnType("decimal(10,2)");
 
-                    b.Property<decimal>("SoLuong")
+                    b.Property<decimal?>("ThanhTienThu")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("IdChiTietPhieuThu");
 
-                    b.HasIndex("IdPhieuThu");
+                    b.HasIndex("IdThuySan");
 
-                    b.HasIndex("IdThuysan");
+                    b.HasIndex("IdPhieuThu", "IdThuySan")
+                        .IsUnique();
 
                     b.ToTable("ChiTietPhieuThu");
                 });
@@ -142,14 +169,13 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChucVu"));
 
-                    b.Property<string>("Mota")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                    b.Property<string>("MoTaChucVu")
+                        .HasColumnType("ntext");
 
                     b.Property<string>("TenChucVu")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("IdChucVu");
 
@@ -157,6 +183,48 @@ namespace QuanLyTauThuyen.Migrations
                         .IsUnique();
 
                     b.ToTable("ChucVus");
+                });
+
+            modelBuilder.Entity("QuanLyTauThuyen.Models.ChungChi", b =>
+                {
+                    b.Property<int>("IdChungChiTV")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChungChiTV"));
+
+                    b.Property<string>("HinhAnhScanChungChi")
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<int>("IdThuyenVien")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("NgayCapChungChi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NgayHetHanChungChi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NoiCapChungChi")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("SoChungChi")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TenChungChi")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("IdChungChiTV");
+
+                    b.HasIndex("IdThuyenVien", "SoChungChi")
+                        .IsUnique();
+
+                    b.ToTable("ChungChis");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ChuyenDi", b =>
@@ -167,26 +235,39 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdChuyenDi"));
 
+                    b.Property<string>("CangCapBen")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("CangXuatBen")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("GhiChuChuyenDi")
+                        .HasColumnType("ntext");
 
                     b.Property<int>("IdTau")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("IdThuyenTruong")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("LastModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("NgayDi")
+                    b.Property<DateTime?>("NgayCapBen")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("NgayVe")
+                    b.Property<DateTime?>("NgayXuatBen")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("TrangThai")
+                    b.Property<int?>("SoChuyenDiTrongNam")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TrangThaiChuyenDi")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -194,6 +275,8 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasKey("IdChuyenDi");
 
                     b.HasIndex("IdTau");
+
+                    b.HasIndex("IdThuyenTruong");
 
                     b.ToTable("ChuyenDis");
                 });
@@ -207,43 +290,59 @@ namespace QuanLyTauThuyen.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdTau"));
 
                     b.Property<decimal?>("ChieuDai")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<string>("CongSuatMay")
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("GhiChuTau")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<int>("IdNguoiQuanLy")
+                    b.Property<string>("HinhAnhTau")
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<int>("IdNguoiDung_ChuTau")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("MaSoTau")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                    b.Property<int?>("NamDong")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("NgayDangKiem")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("TenChuTau")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                    b.Property<DateTime?>("NgayHetHanDangKiem")
+                        .HasColumnType("datetime2");
 
-                    b.Property<string>("Trangthai")
+                    b.Property<string>("Nghe")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int?>("NguoiDungIdNguoiDung")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SoDangKy")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TrangThaiTau")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("VungHoatDong")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.HasKey("IdTau");
 
-                    b.HasIndex("IdNguoiQuanLy");
+                    b.HasIndex("IdNguoiDung_ChuTau");
 
-                    b.HasIndex("MaSoTau")
+                    b.HasIndex("NguoiDungIdNguoiDung");
+
+                    b.HasIndex("SoDangKy")
                         .IsUnique();
 
                     b.ToTable("ConTaus");
@@ -257,30 +356,39 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdGiayPhep"));
 
-                    b.Property<byte[]>("HinhAnh")
-                        .HasColumnType("varbinary(max)");
+                    b.Property<string>("HinhAnh")
+                        .HasColumnType("varchar(max)");
 
                     b.Property<int>("IdTau")
                         .HasColumnType("int");
 
-                    b.Property<string>("MoTa")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("MoTaGiayPhep")
+                        .HasColumnType("ntext");
 
-                    b.Property<DateTime?>("NgayCap")
+                    b.Property<DateTime>("NgayCap")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("NgayHetHan")
+                    b.Property<DateTime?>("NgayHetHan")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("TenGiayPhep")
+                    b.Property<string>("NoiCap")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("SoGiayPhep")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<string>("TenGiayPhep")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.HasKey("IdGiayPhep");
 
-                    b.HasIndex("IdTau");
+                    b.HasIndex("IdTau", "TenGiayPhep", "SoGiayPhep")
+                        .IsUnique();
 
                     b.ToTable("GiayPheps");
                 });
@@ -293,26 +401,21 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdNguoiDung"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("Email")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("HoTen")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("MatKhau")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<DateTime?>("NgayThangNamSinh")
+                    b.Property<DateTime>("NgayTao")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("SDT")
@@ -323,6 +426,9 @@ namespace QuanLyTauThuyen.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("TrangThai")
+                        .HasColumnType("bit");
 
                     b.HasKey("IdNguoiDung");
 
@@ -347,25 +453,28 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("DiaChi")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                    b.Property<string>("DiaChiNCC")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("EmailNCC")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("GhiChuNCC")
+                        .HasColumnType("ntext");
 
                     b.Property<DateTime>("LastModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("SDT")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                    b.Property<string>("SDTNCC")
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
 
                     b.Property<string>("TenNCC")
                         .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("IdNCC");
 
@@ -383,28 +492,25 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdNTM"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("DiaChiNTM")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<string>("DiaChi")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                    b.Property<string>("EmailNTM")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
-                    b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                    b.Property<string>("GhiChuNTM")
+                        .HasColumnType("ntext");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("SDT")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                    b.Property<string>("SDTNTM")
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
 
                     b.Property<string>("TenNTM")
                         .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("IdNTM");
 
@@ -414,55 +520,73 @@ namespace QuanLyTauThuyen.Migrations
                     b.ToTable("NhaThuMuas");
                 });
 
-            modelBuilder.Entity("QuanLyTauThuyen.Models.PhanQuyenThuyenVien", b =>
+            modelBuilder.Entity("QuanLyTauThuyen.Models.NhatKyKhaiThac", b =>
                 {
-                    b.Property<int>("IdPhanQuyen")
+                    b.Property<int>("IdNhatKyKhaiThac")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdPhanQuyen"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdNhatKyKhaiThac"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("DieuKienThoiTiet")
+                        .HasColumnType("ntext");
+
+                    b.Property<string>("DoDaiNguCu")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("DoSauNguCu")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("GhiChu")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasColumnType("ntext");
 
-                    b.Property<int>("IdChuTau")
+                    b.Property<int>("IdChuyenDi")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdThuyenVien")
+                    b.Property<int?>("IdNguoiGhiNhatKy")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("KinhDo")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("LoaiDuLieu")
+                    b.Property<string>("MaSoTauGhiNhan")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<bool>("QuyenPheDuyet")
-                        .HasColumnType("bit");
+                    b.Property<string>("MoTaViTriKhaiThac")
+                        .HasColumnType("ntext");
 
-                    b.Property<bool>("QuyenSua")
-                        .HasColumnType("bit");
+                    b.Property<DateTime>("NgayGioGhiNhatKy")
+                        .HasColumnType("datetime2");
 
-                    b.Property<bool>("QuyenThem")
-                        .HasColumnType("bit");
+                    b.Property<string>("NguCu")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<bool>("QuyenXem")
-                        .HasColumnType("bit");
+                    b.Property<int?>("SoLuongNguCuSuDung")
+                        .HasColumnType("int");
 
-                    b.HasKey("IdPhanQuyen");
+                    b.Property<DateTime>("ThoiGianBatDauKT")
+                        .HasColumnType("datetime2");
 
-                    b.HasIndex("IdThuyenVien");
+                    b.Property<DateTime>("ThoiGianKetThucKT")
+                        .HasColumnType("datetime2");
 
-                    b.HasIndex("IdChuTau", "IdThuyenVien", "LoaiDuLieu")
-                        .IsUnique();
+                    b.Property<string>("ViDo")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.ToTable("PhanQuyenThuyenViens");
+                    b.HasKey("IdNhatKyKhaiThac");
+
+                    b.HasIndex("IdChuyenDi");
+
+                    b.HasIndex("IdNguoiGhiNhatKy");
+
+                    b.ToTable("NhatKyKhaiThac");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.PhieuChi", b =>
@@ -473,22 +597,34 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdPhieuChi"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("GhiChuPhieuChi")
+                        .HasColumnType("ntext");
 
-                    b.Property<int>("IdChuyenDi")
+                    b.Property<string>("HinhThucThanhToanChi")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("IdChuyenDi")
                         .HasColumnType("int");
 
                     b.Property<int?>("IdNCC")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
+                    b.Property<string>("LyDoChi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<DateTime>("NgayLapPhieuChi")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("Ngay")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("SoHoaDonChi")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("TrangThai")
+                    b.Property<decimal>("TongTienChi")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("TrangThaiPhieuChi")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -498,6 +634,10 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasIndex("IdChuyenDi");
 
                     b.HasIndex("IdNCC");
+
+                    b.HasIndex("SoHoaDonChi")
+                        .IsUnique()
+                        .HasFilter("[SoHoaDonChi] IS NOT NULL");
 
                     b.ToTable("PhieuChis");
                 });
@@ -510,8 +650,12 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdPhieuThu"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("GhiChuPhieuThu")
+                        .HasColumnType("ntext");
+
+                    b.Property<string>("HinhThucThanhToanThu")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("IdChuyenDi")
                         .HasColumnType("int");
@@ -519,13 +663,17 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<int?>("IdNTM")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("LastModifiedAt")
+                    b.Property<DateTime>("NgayLapPhieuThu")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("Ngay")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("SoHoaDonThu")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("TrangThai")
+                    b.Property<decimal>("TongTienThu")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("TrangThaiPhieuThu")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
@@ -535,6 +683,10 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasIndex("IdChuyenDi");
 
                     b.HasIndex("IdNTM");
+
+                    b.HasIndex("SoHoaDonThu")
+                        .IsUnique()
+                        .HasFilter("[SoHoaDonThu] IS NOT NULL");
 
                     b.ToTable("PhieuThus");
                 });
@@ -547,20 +699,22 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdSanPham"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("DonViTinhSP")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("LoaiSanPham")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("Mota")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                    b.Property<string>("MoTaSanPham")
+                        .HasColumnType("ntext");
 
                     b.Property<string>("TenSanPham")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("IdSanPham");
 
@@ -568,6 +722,30 @@ namespace QuanLyTauThuyen.Migrations
                         .IsUnique();
 
                     b.ToTable("SanPhams");
+                });
+
+            modelBuilder.Entity("QuanLyTauThuyen.Models.ThuySan", b =>
+                {
+                    b.Property<int>("IdThuySan")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdThuySan"));
+
+                    b.Property<string>("MoTaThuySan")
+                        .HasColumnType("ntext");
+
+                    b.Property<string>("TenThuySan")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("IdThuySan");
+
+                    b.HasIndex("TenThuySan")
+                        .IsUnique();
+
+                    b.ToTable("Thuysans");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ThuyenVien", b =>
@@ -582,36 +760,39 @@ namespace QuanLyTauThuyen.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("DiaChi")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<byte[]>("HinhAnh")
-                        .HasColumnType("varbinary(max)");
+                    b.Property<string>("GhiChuThuyenVien")
+                        .HasColumnType("ntext");
+
+                    b.Property<string>("HinhAnhThuyenVien")
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<string>("HoTenThuyenVien")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<int>("IdChucVu")
                         .HasColumnType("int");
 
-                    b.Property<int>("IdNguoiQuanLy")
+                    b.Property<int?>("IdNguoiDung_ThuyenVien")
                         .HasColumnType("int");
 
-                    b.Property<int?>("IdTaiKhoanNguoiDung")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("LastModifiedAt")
+                    b.Property<DateTime?>("NgaySinh")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("SDT")
-                        .HasMaxLength(11)
-                        .HasColumnType("nvarchar(11)");
+                    b.Property<int?>("NguoiDungIdNguoiDung")
+                        .HasColumnType("int");
 
-                    b.Property<string>("TenThuyenVien")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                    b.Property<int?>("NguoiDungIdNguoiDung1")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SDT")
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
 
                     b.HasKey("IdThuyenVien");
 
@@ -621,44 +802,15 @@ namespace QuanLyTauThuyen.Migrations
 
                     b.HasIndex("IdChucVu");
 
-                    b.HasIndex("IdNguoiQuanLy");
-
-                    b.HasIndex("IdTaiKhoanNguoiDung")
+                    b.HasIndex("IdNguoiDung_ThuyenVien")
                         .IsUnique()
-                        .HasFilter("[IdTaiKhoanNguoiDung] IS NOT NULL");
+                        .HasFilter("[IdNguoiDung_ThuyenVien] IS NOT NULL");
+
+                    b.HasIndex("NguoiDungIdNguoiDung");
+
+                    b.HasIndex("NguoiDungIdNguoiDung1");
 
                     b.ToTable("ThuyenViens");
-                });
-
-            modelBuilder.Entity("QuanLyTauThuyen.Models.Thuysan", b =>
-                {
-                    b.Property<int>("IdThuysan")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdThuysan"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Mota")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
-
-                    b.Property<string>("TenThuysan")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("IdThuysan");
-
-                    b.HasIndex("TenThuysan")
-                        .IsUnique();
-
-                    b.ToTable("Thuysans");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.VaiTro", b =>
@@ -669,16 +821,19 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdVaiTro"));
 
-                    b.Property<string>("Mota")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                    b.Property<string>("MoTa")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<string>("TenVaiTro")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("IdVaiTro");
+
+                    b.HasIndex("TenVaiTro")
+                        .IsUnique();
 
                     b.ToTable("VaiTros");
                 });
@@ -686,10 +841,15 @@ namespace QuanLyTauThuyen.Migrations
             modelBuilder.Entity("QuanLyTauThuyen.Models.VaiTroNguoiDung", b =>
                 {
                     b.Property<int>("IdNguoiDung")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnOrder(0);
 
                     b.Property<int>("IdVaiTro")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnOrder(1);
+
+                    b.Property<DateTime>("NgayGan")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("IdNguoiDung", "IdVaiTro");
 
@@ -708,13 +868,32 @@ namespace QuanLyTauThuyen.Migrations
 
                     b.HasOne("QuanLyTauThuyen.Models.ThuyenVien", "ThuyenVien")
                         .WithMany("ChiTietChuyenDis")
-                        .HasForeignKey("IdThuyenvien")
+                        .HasForeignKey("IdThuyenVien")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ChuyenDi");
 
                     b.Navigation("ThuyenVien");
+                });
+
+            modelBuilder.Entity("QuanLyTauThuyen.Models.ChiTietNhatKyKhaiThac", b =>
+                {
+                    b.HasOne("QuanLyTauThuyen.Models.NhatKyKhaiThac", "NhatKyKhaiThac")
+                        .WithMany("ChiTietNhatKyKhaiThacs")
+                        .HasForeignKey("IdNhatKyKhaiThac")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyTauThuyen.Models.ThuySan", "ThuySan")
+                        .WithMany("ChiTietNhatKyKhaiThacs")
+                        .HasForeignKey("IdThuySan")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("NhatKyKhaiThac");
+
+                    b.Navigation("ThuySan");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ChiTietPhieuChi", b =>
@@ -728,8 +907,7 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasOne("QuanLyTauThuyen.Models.SanPham", "SanPham")
                         .WithMany("ChiTietPhieuChis")
                         .HasForeignKey("IdSanPham")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("PhieuChi");
 
@@ -744,15 +922,26 @@ namespace QuanLyTauThuyen.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("QuanLyTauThuyen.Models.Thuysan", "Thuysan")
+                    b.HasOne("QuanLyTauThuyen.Models.ThuySan", "ThuySan")
                         .WithMany("ChiTietPhieuThus")
-                        .HasForeignKey("IdThuysan")
+                        .HasForeignKey("IdThuySan")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("PhieuThu");
 
-                    b.Navigation("Thuysan");
+                    b.Navigation("ThuySan");
+                });
+
+            modelBuilder.Entity("QuanLyTauThuyen.Models.ChungChi", b =>
+                {
+                    b.HasOne("QuanLyTauThuyen.Models.ThuyenVien", "ThuyenVien")
+                        .WithMany("ChungChis")
+                        .HasForeignKey("IdThuyenVien")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ThuyenVien");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ChuyenDi", b =>
@@ -763,18 +952,29 @@ namespace QuanLyTauThuyen.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("QuanLyTauThuyen.Models.ThuyenVien", "ThuyenTruong")
+                        .WithMany()
+                        .HasForeignKey("IdThuyenTruong")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ConTau");
+
+                    b.Navigation("ThuyenTruong");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ConTau", b =>
                 {
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiDungQuanLy")
-                        .WithMany("TauQuanLy")
-                        .HasForeignKey("IdNguoiQuanLy")
+                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "ChuTau")
+                        .WithMany("TauChuTau")
+                        .HasForeignKey("IdNguoiDung_ChuTau")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("NguoiDungQuanLy");
+                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", null)
+                        .WithMany("TauQuanLy")
+                        .HasForeignKey("NguoiDungIdNguoiDung");
+
+                    b.Navigation("ChuTau");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.GiayPhep", b =>
@@ -788,23 +988,22 @@ namespace QuanLyTauThuyen.Migrations
                     b.Navigation("ConTau");
                 });
 
-            modelBuilder.Entity("QuanLyTauThuyen.Models.PhanQuyenThuyenVien", b =>
+            modelBuilder.Entity("QuanLyTauThuyen.Models.NhatKyKhaiThac", b =>
                 {
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiDungChuTau")
-                        .WithMany("QuyenDaCap")
-                        .HasForeignKey("IdChuTau")
+                    b.HasOne("QuanLyTauThuyen.Models.ChuyenDi", "ChuyenDi")
+                        .WithMany("NhatKyKhaiThacs")
+                        .HasForeignKey("IdChuyenDi")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("QuanLyTauThuyen.Models.ThuyenVien", "ThuyenVien")
-                        .WithMany("QuyenDuocCap")
-                        .HasForeignKey("IdThuyenVien")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiGhiNhatKy")
+                        .WithMany()
+                        .HasForeignKey("IdNguoiGhiNhatKy")
+                        .OnDelete(DeleteBehavior.Restrict);
 
-                    b.Navigation("NguoiDungChuTau");
+                    b.Navigation("ChuyenDi");
 
-                    b.Navigation("ThuyenVien");
+                    b.Navigation("NguoiGhiNhatKy");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.PhieuChi", b =>
@@ -812,8 +1011,7 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasOne("QuanLyTauThuyen.Models.ChuyenDi", "ChuyenDi")
                         .WithMany("PhieuChis")
                         .HasForeignKey("IdChuyenDi")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("QuanLyTauThuyen.Models.NhaCungCap", "NhaCungCap")
                         .WithMany("PhieuChis")
@@ -851,20 +1049,20 @@ namespace QuanLyTauThuyen.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiDungQuanLy")
-                        .WithMany("ThuyenVienQuanLy")
-                        .HasForeignKey("IdNguoiQuanLy")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "TaiKhoanNguoiDung")
                         .WithOne("ThuyenVienInfo")
-                        .HasForeignKey("QuanLyTauThuyen.Models.ThuyenVien", "IdTaiKhoanNguoiDung")
+                        .HasForeignKey("QuanLyTauThuyen.Models.ThuyenVien", "IdNguoiDung_ThuyenVien")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.Navigation("ChucVu");
+                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", null)
+                        .WithMany("ThuyenVienQuanLy")
+                        .HasForeignKey("NguoiDungIdNguoiDung");
 
-                    b.Navigation("NguoiDungQuanLy");
+                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", null)
+                        .WithMany("ThuyenViens")
+                        .HasForeignKey("NguoiDungIdNguoiDung1");
+
+                    b.Navigation("ChucVu");
 
                     b.Navigation("TaiKhoanNguoiDung");
                 });
@@ -874,13 +1072,13 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiDung")
                         .WithMany("VaiTroNguoiDungs")
                         .HasForeignKey("IdNguoiDung")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("QuanLyTauThuyen.Models.VaiTro", "VaiTro")
                         .WithMany("VaiTroNguoiDungs")
                         .HasForeignKey("IdVaiTro")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("NguoiDung");
@@ -897,6 +1095,8 @@ namespace QuanLyTauThuyen.Migrations
                 {
                     b.Navigation("ChiTietChuyenDis");
 
+                    b.Navigation("NhatKyKhaiThacs");
+
                     b.Navigation("PhieuChis");
 
                     b.Navigation("PhieuThus");
@@ -911,13 +1111,15 @@ namespace QuanLyTauThuyen.Migrations
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.NguoiDung", b =>
                 {
-                    b.Navigation("QuyenDaCap");
+                    b.Navigation("TauChuTau");
 
                     b.Navigation("TauQuanLy");
 
                     b.Navigation("ThuyenVienInfo");
 
                     b.Navigation("ThuyenVienQuanLy");
+
+                    b.Navigation("ThuyenViens");
 
                     b.Navigation("VaiTroNguoiDungs");
                 });
@@ -930,6 +1132,11 @@ namespace QuanLyTauThuyen.Migrations
             modelBuilder.Entity("QuanLyTauThuyen.Models.NhaThuMua", b =>
                 {
                     b.Navigation("PhieuThus");
+                });
+
+            modelBuilder.Entity("QuanLyTauThuyen.Models.NhatKyKhaiThac", b =>
+                {
+                    b.Navigation("ChiTietNhatKyKhaiThacs");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.PhieuChi", b =>
@@ -947,16 +1154,18 @@ namespace QuanLyTauThuyen.Migrations
                     b.Navigation("ChiTietPhieuChis");
                 });
 
+            modelBuilder.Entity("QuanLyTauThuyen.Models.ThuySan", b =>
+                {
+                    b.Navigation("ChiTietNhatKyKhaiThacs");
+
+                    b.Navigation("ChiTietPhieuThus");
+                });
+
             modelBuilder.Entity("QuanLyTauThuyen.Models.ThuyenVien", b =>
                 {
                     b.Navigation("ChiTietChuyenDis");
 
-                    b.Navigation("QuyenDuocCap");
-                });
-
-            modelBuilder.Entity("QuanLyTauThuyen.Models.Thuysan", b =>
-                {
-                    b.Navigation("ChiTietPhieuThus");
+                    b.Navigation("ChungChis");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.VaiTro", b =>

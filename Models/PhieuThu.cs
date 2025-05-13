@@ -10,6 +10,7 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdPhieuThu { get; set; }
 
+        [Required]
         public int IdChuyenDi { get; set; }
         [ForeignKey(nameof(IdChuyenDi))]
         public virtual ChuyenDi ChuyenDi { get; set; } = null!;
@@ -18,20 +19,24 @@ namespace QuanLyTauThuyen.Models
         [ForeignKey(nameof(IdNTM))]
         public virtual NhaThuMua? NhaThuMua { get; set; }
 
-        public DateTime? NgayLapPhieuThu { get; set; }
+        [Required]
+        public DateTime NgayLapPhieuThu { get; set; } = DateTime.Now;
 
         [MaxLength(50)]
-        public string? SoHoaDonThu { get; set; }
+        public string? SoHoaDonThu { get; set; } // Unique if not null
 
-        public decimal? TongTienThu { get; set; }
+        [Required]
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal TongTienThu { get; set; } = 0;
 
-        [MaxLength(50)]
+        [MaxLength(100)]
         public string? HinhThucThanhToanThu { get; set; }
 
+        [Required]
         [MaxLength(50)]
-        public string? TrangThaiPhieuThu { get; set; }
+        public string TrangThaiPhieuThu { get; set; } = "Chưa thanh toán";
 
-        [MaxLength(500)]
+        [Column(TypeName = "ntext")]
         public string? GhiChuPhieuThu { get; set; }
 
         // Navigation

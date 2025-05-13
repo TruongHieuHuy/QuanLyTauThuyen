@@ -10,42 +10,48 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdNhatKyKhaiThac { get; set; }
 
+        [Required]
         public int IdChuyenDi { get; set; }
         [ForeignKey(nameof(IdChuyenDi))]
         public virtual ChuyenDi ChuyenDi { get; set; } = null!;
 
+        [Required]
         [MaxLength(50)]
-        public string? MaSoTauGhiNhan { get; set; }
+        public string MaSoTauGhiNhan { get; set; } = null!;
 
-        public DateTime? ThoiGianBatDauKT { get; set; }
-        public DateTime? ThoiGianKetThucKT { get; set; }
+        [Required]
+        public DateTime ThoiGianBatDauKT { get; set; }
+        [Required]
+        public DateTime ThoiGianKetThucKT { get; set; }
 
         [MaxLength(50)]
         public string? KinhDo { get; set; }
         [MaxLength(50)]
         public string? ViDo { get; set; }
 
-        [MaxLength(250)]
+        [Column(TypeName = "ntext")]
         public string? MoTaViTriKhaiThac { get; set; }
 
-        [MaxLength(100)]
+        [MaxLength(255)]
         public string? NguCu { get; set; }
+        public int? SoLuongNguCuSuDung { get; set; }
         [MaxLength(50)]
         public string? DoSauNguCu { get; set; }
         [MaxLength(50)]
         public string? DoDaiNguCu { get; set; }
 
-        [MaxLength(500)]
+        [Column(TypeName = "ntext")]
         public string? GhiChu { get; set; }
 
         public int? IdNguoiGhiNhatKy { get; set; }
         [ForeignKey(nameof(IdNguoiGhiNhatKy))]
         public virtual NguoiDung? NguoiGhiNhatKy { get; set; }
 
-        [MaxLength(250)]
+        [Column(TypeName = "ntext")]
         public string? DieuKienThoiTiet { get; set; }
 
-        public DateTime? NgayGioGhiNhatKy { get; set; }
+        [Required]
+        public DateTime NgayGioGhiNhatKy { get; set; } = DateTime.Now;
 
         // Navigation
         public virtual ICollection<ChiTietNhatKyKhaiThac> ChiTietNhatKyKhaiThacs { get; set; } = new List<ChiTietNhatKyKhaiThac>();

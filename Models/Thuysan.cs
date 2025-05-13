@@ -10,13 +10,10 @@ namespace QuanLyTauThuyen.Models
         public int IdThuySan { get; set; }
 
         [Required]
-        [MaxLength(100)]
-        public string TenThuySan { get; set; }
+        [MaxLength(150)]
+        public string TenThuySan { get; set; } = null!;
 
-        [MaxLength(50)]
-        public string? DonViTinh { get; set; }
-
-        [MaxLength(250)]
+        [Column(TypeName = "ntext")]
         public string? MoTaThuySan { get; set; }
 
         // Navigation

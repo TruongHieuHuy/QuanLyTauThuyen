@@ -9,28 +9,30 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdChiTietPhieuChi { get; set; }
 
-        // --- Khóa ngoại liên kết đến Phiếu chi ---
+        [Required]
         public int IdPhieuChi { get; set; }
         [ForeignKey(nameof(IdPhieuChi))]
-        public virtual PhieuChi PhieuChi { get; set; } = null!; // Navigation Property tới Phiếu chi
+        public virtual PhieuChi PhieuChi { get; set; } = null!;
 
-        // --- Khóa ngoại liên kết đến Sản phẩm ---
-        public int IdSanPham { get; set; }
+        public int? IdSanPham { get; set; }
         [ForeignKey(nameof(IdSanPham))]
-        public virtual SanPham SanPham { get; set; } = null!; // Navigation Property tới Sản phẩm
+        public virtual SanPham? SanPham { get; set; }
 
         [Required]
-        public decimal SoLuong { get; set; }
+        [MaxLength(255)]
+        public string TenHangMucChi { get; set; } = null!;
+
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal? SoLuongMua { get; set; } = 1;
 
         [Required]
-        public decimal DonGia { get; set; }
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal DonGiaMua { get; set; }
 
-        [MaxLength(500)]
-        public string? GhiChu { get; set; }
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal? ThanhTienChi { get; set; }
 
-        // --- Thuộc tính Chung ---
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime LastModifiedAt { get; set; } = DateTime.UtcNow;
-        // public byte[]? RowVersion { get; set; }
+        [Column(TypeName = "ntext")]
+        public string? GhiChuChiTietChi { get; set; }
     }
 }

@@ -12,31 +12,32 @@ namespace QuanLyTauThuyen.Models
 
         [Required]
         [MaxLength(100)]
-        public string TaiKhoan { get; set; }
+        public string TaiKhoan { get; set; } = null!;
 
         [Required]
-        public string MatKhau { get; set; }
+        [MaxLength(255)]
+        public string MatKhau { get; set; } = null!;
 
         [Required]
         [MaxLength(150)]
-        public string HoTen { get; set; }
+        public string HoTen { get; set; } = null!;
 
-        [MaxLength(100)]
-        public string? Email { get; set; }
+        [MaxLength(150)]
+        public string? Email { get; set; } // Unique if not null
 
-        [MaxLength(20)]
+        [MaxLength(11)]
         public string? SDT { get; set; }
 
-        [MaxLength(50)]
-        public string? TrangThai { get; set; }
+        [Required]
+        public bool TrangThai { get; set; } = true;
 
-        public DateTime NgayTao { get; set; } = DateTime.UtcNow;
+        [Required]
+        public DateTime NgayTao { get; set; } = DateTime.Now;
 
         // Navigation Properties
         public virtual ICollection<VaiTroNguoiDung> VaiTroNguoiDungs { get; set; } = new List<VaiTroNguoiDung>();
         public virtual ICollection<ConTau> TauChuTau { get; set; } = new List<ConTau>();
         public virtual ICollection<ThuyenVien> ThuyenViens { get; set; } = new List<ThuyenVien>();
-        public virtual ICollection<PhanQuyenThuyenVien> QuyenDaCap { get; set; } = new List<PhanQuyenThuyenVien>();
         public virtual ThuyenVien? ThuyenVienInfo { get; set; }
         public virtual ICollection<ConTau> TauQuanLy { get; set; } = new List<ConTau>();
         public virtual ICollection<ThuyenVien> ThuyenVienQuanLy { get; set; } = new List<ThuyenVien>();

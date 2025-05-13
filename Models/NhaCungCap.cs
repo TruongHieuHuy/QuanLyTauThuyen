@@ -11,22 +11,22 @@ namespace QuanLyTauThuyen.Models
         public int IdNCC { get; set; }
 
         [Required]
+        [MaxLength(200)]
+        public string TenNCC { get; set; } = null!;
+
+        [MaxLength(15)]
+        public string? SDTNCC { get; set; }
+
+        [MaxLength(255)]
+        public string? DiaChiNCC { get; set; }
+
         [MaxLength(150)]
-        // Thêm Unique Constraint trong DbContext
-        public string TenNCC { get; set; }
+        public string? EmailNCC { get; set; }
 
-        [MaxLength(20)]
-        public string? SDT { get; set; }
+        [Column(TypeName = "ntext")]
+        public string? GhiChuNCC { get; set; }
 
-        [MaxLength(250)]
-        public string? DiaChi { get; set; } // Đã chuẩn hóa
-
-        [MaxLength(500)]
-        public string? GhiChu { get; set; }
-
-        // --- Navigation Properties ---
-
-        // Mối quan hệ 1:N - Nhà cung cấp này xuất hiện trong nhiều Phiếu chi
+        // Navigation Properties
         public virtual ICollection<PhieuChi> PhieuChis { get; set; } = new List<PhieuChi>();
 
         // --- Thuộc tính Chung ---
