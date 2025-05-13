@@ -127,8 +127,6 @@ namespace QuanLyTauThuyen.View
                     TaiKhoan = username,
                     MatKhau = hashedPassword,
                     HoTen = fullName,
-                    CreatedAt = DateTime.Now,
-                    LastModifiedAt = DateTime.Now
                 };
 
                 _dbContext.NguoiDungs.Add(newUser);

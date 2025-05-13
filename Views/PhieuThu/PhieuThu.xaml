@@ -1,21 +1,22 @@
-﻿<Window x:Class="QuanLyTauThuyen.Views.Revenủe"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
-        mc:Ignorable="d"
-        Title="Quản Lý Phiếu Thu"
-        Width="1000"
-        Height="600"
-        Background="#F5F5F5">
+﻿<Window
+    x:Class="QuanLyTauThuyen.Views.Revenủe"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Quản Lý Phiếu Thu"
+    Width="1000"
+    Height="600"
+    Background="#F5F5F5"
+    mc:Ignorable="d">
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+        <!--  Header  -->
         <TextBlock
             Grid.Row="0"
             Margin="0,20,0,20"
@@ -24,16 +25,20 @@
             FontWeight="Bold"
             Text="Quản Lý Phiếu Thu" />
 
-        <!-- Content Section -->
+        <!--  Content Section  -->
         <Grid Grid.Row="1" Margin="0,10,0,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="300" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Input Form Section -->
+            <!--  Input Form Section  -->
             <StackPanel Grid.Column="0" Margin="10,0,10,0">
-                <TextBlock Margin="0,0,0,10" FontWeight="Bold" FontSize="16" Text="Thông Tin Phiếu Thu" />
+                <TextBlock
+                    Margin="0,0,0,10"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Text="Thông Tin Phiếu Thu" />
                 <TextBlock Margin="0,0,0,5" Text="Mã Phiếu Thu:" />
                 <TextBox Margin="0,0,0,10" Text="{Binding IdPhieuThu}" />
 
@@ -49,11 +54,11 @@
                 <TextBlock Margin="0,0,0,5" Text="Ngày:" />
                 <DatePicker Margin="0,0,0,10" SelectedDate="{Binding Ngay}" />
 
-                <!-- CRUD Buttons -->
+                <!--  CRUD Buttons  -->
                 <StackPanel
-                    Orientation="Horizontal"
+                    Margin="0,10,0,0"
                     HorizontalAlignment="Center"
-                    Margin="0,10,0,0">
+                    Orientation="Horizontal">
                     <Button
                         x:Name="btnAdd"
                         Width="80"
@@ -72,35 +77,35 @@
                 </StackPanel>
             </StackPanel>
 
-            <!-- DataGrid Section -->
+            <!--  DataGrid Section  -->
             <DataGrid
                 x:Name="dataGridRevenue"
                 Grid.Column="1"
+                Height="400"
                 Margin="10,0,0,0"
                 AutoGenerateColumns="False"
-                IsReadOnly="True"
-                Height="400">
+                IsReadOnly="True">
                 <DataGrid.Columns>
                     <DataGridTextColumn
-                        Header="Mã Phiếu Thu"
+                        Width="*"
                         Binding="{Binding IdPhieuThu}"
-                        Width="*" />
+                        Header="Mã Phiếu Thu" />
                     <DataGridTextColumn
-                        Header="Mã NTM"
+                        Width="*"
                         Binding="{Binding IdNTM}"
-                        Width="*" />
+                        Header="Mã NTM" />
                     <DataGridTextColumn
-                        Header="Mã Chuyến Đi"
+                        Width="*"
                         Binding="{Binding IdChuyenDi}"
-                        Width="*" />
+                        Header="Mã Chuyến Đi" />
                     <DataGridTextColumn
-                        Header="Trạng Thái"
+                        Width="*"
                         Binding="{Binding TrangThai}"
-                        Width="*" />
+                        Header="Trạng Thái" />
                     <DataGridTextColumn
-                        Header="Ngày"
+                        Width="*"
                         Binding="{Binding Ngay, StringFormat=d}"
-                        Width="*" />
+                        Header="Ngày" />
                 </DataGrid.Columns>
             </DataGrid>
         </Grid>

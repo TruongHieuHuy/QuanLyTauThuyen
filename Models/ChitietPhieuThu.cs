@@ -17,7 +17,7 @@ namespace QuanLyTauThuyen.Models
         // --- Khóa ngoại liên kết đến Thủy sản ---
         public int IdThuysan { get; set; }
         [ForeignKey(nameof(IdThuysan))]
-        public virtual Thuysan Thuysan { get; set; } = null!; // Navigation Property tới Thủy sản
+        public virtual ThuySan Thuysan { get; set; } = null!; // Navigation Property tới Thủy sản
 
         [Required]
         public decimal SoLuong { get; set; }

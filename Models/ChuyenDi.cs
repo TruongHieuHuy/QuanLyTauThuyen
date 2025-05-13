@@ -29,6 +29,29 @@ namespace QuanLyTauThuyen.Models
         [MaxLength(500)]
         public string? GhiChu { get; set; }
 
+        public int IdThuyenTruong { get; set; }
+
+        [ForeignKey(nameof(IdThuyenTruong))]
+        public virtual ThuyenVien ThuyenTruong { get; set; } = null!;
+
+        public int? SoChuyenDiTrongNam { get; set; }
+
+        [MaxLength(100)]
+        public string? CangXuatBen { get; set; }
+
+        [MaxLength(100)]
+        public string? CangCapBen { get; set; }
+
+        public DateTime? NgayXuatBen { get; set; }
+
+        public DateTime? NgayCapBen { get; set; }
+
+        [MaxLength(50)]
+        public string? TrangThaiChuyenDi { get; set; }
+
+        [MaxLength(500)]
+        public string? GhiChuChuyenDi { get; set; }
+
         // --- Navigation Properties ---
         // Mối quan hệ M:N với ThuyenVien thông qua bảng ChiTietChuyenDi
         public virtual ICollection<ChiTietChuyenDi> ChiTietChuyenDis { get; set; } = new List<ChiTietChuyenDi>();

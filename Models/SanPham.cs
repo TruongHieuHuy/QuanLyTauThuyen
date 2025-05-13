@@ -17,6 +17,14 @@ namespace QuanLyTauThuyen.Models
         [MaxLength(250)]
         public string? Mota { get; set; }
 
+        [Required]
+        public int IdLoaiSanPham { get; set; }
+        [ForeignKey(nameof(IdLoaiSanPham))]
+        public virtual LoaiSanPham LoaiSanPham { get; set; } = null!;
+
+        [MaxLength(50)]
+        public string? DonViTinhSP { get; set; }
+
         // --- Navigation Properties ---
 
         // Mối quan hệ 1:N - Sản phẩm này xuất hiện trong nhiều Chi tiết phiếu chi

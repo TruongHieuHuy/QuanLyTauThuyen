@@ -10,31 +10,31 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdPhieuThu { get; set; }
 
-        // --- Khóa ngoại liên kết đến Nhà thu mua ---
-        public int? IdNTM { get; set; } // Nullable nếu phiếu thu không liên quan đến NTM cụ thể
+        public int IdChuyenDi { get; set; }
+        [ForeignKey(nameof(IdChuyenDi))]
+        public virtual ChuyenDi ChuyenDi { get; set; } = null!;
+
+        public int? IdNTM { get; set; }
         [ForeignKey(nameof(IdNTM))]
         public virtual NhaThuMua? NhaThuMua { get; set; }
 
-        // --- Khóa ngoại liên kết đến Chuyến đi ---
-        public int IdChuyenDi { get; set; }
-        [ForeignKey(nameof(IdChuyenDi))]
-        public virtual ChuyenDi ChuyenDi { get; set; } = null!; // Navigation Property tới Chuyến đi
+        public DateTime? NgayLapPhieuThu { get; set; }
 
-        [Required]
         [MaxLength(50)]
-        public string TrangThai { get; set; } // Ví dụ: "Nháp", "Đã gửi", "Đã duyệt"
+        public string? SoHoaDonThu { get; set; }
 
-        [Required]
-        public DateTime Ngay { get; set; } // Ngày lập phiếu
+        public decimal? TongTienThu { get; set; }
 
-        // --- Navigation Properties ---
+        [MaxLength(50)]
+        public string? HinhThucThanhToanThu { get; set; }
 
-        // Mối quan hệ 1:N - Phiếu thu này có nhiều Chi tiết phiếu thu
+        [MaxLength(50)]
+        public string? TrangThaiPhieuThu { get; set; }
+
+        [MaxLength(500)]
+        public string? GhiChuPhieuThu { get; set; }
+
+        // Navigation
         public virtual ICollection<ChiTietPhieuThu> ChiTietPhieuThus { get; set; } = new List<ChiTietPhieuThu>();
-
-        // --- Thuộc tính Chung (for Sync/Audit) ---
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime LastModifiedAt { get; set; } = DateTime.UtcNow;
-        // public byte[]? RowVersion { get; set; }
     }
 }

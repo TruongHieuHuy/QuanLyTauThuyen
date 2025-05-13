@@ -12,39 +12,41 @@ namespace QuanLyTauThuyen.Models
 
         [Required]
         [MaxLength(50)]
-        public string MaSoTau { get; set; }
+        public string SoDangKy { get; set; } // Changed from MaSoTau
 
-        public int IdNguoiQuanLy { get; set; }
+        public int IdNguoiDung_ChuTau { get; set; }
+        [ForeignKey(nameof(IdNguoiDung_ChuTau))]
+        public virtual NguoiDung ChuTau { get; set; } = null!;
 
-        [ForeignKey(nameof(IdNguoiQuanLy))]
-        public virtual NguoiDung NguoiDungQuanLy { get; set; } = null!;
-
-        [Required]
-        [MaxLength(150)]
-        public string TenChuTau { get; set; }
+        [MaxLength(100)]
+        public string? Nghe { get; set; }
 
         [MaxLength(50)]
         public string? CongSuatMay { get; set; }
 
         public decimal? ChieuDai { get; set; }
 
+        public int? NamDong { get; set; }
+
         public DateTime? NgayDangKiem { get; set; }
+        public DateTime? NgayHetHanDangKiem { get; set; }
+
+        public byte[]? HinhAnhTau { get; set; }
 
         [MaxLength(50)]
-        public string? Trangthai { get; set; }
+        public string? TrangThaiTau { get; set; }
 
-        // --- Navigation Properties ---
+        [MaxLength(100)]
+        public string? VungHoatDong { get; set; }
+
+        [MaxLength(500)]
+        public string? GhiChuTau { get; set; }
+
+        // Navigation Properties
         public virtual ICollection<ChuyenDi> ChuyenDis { get; set; } = new List<ChuyenDi>();
-
         public virtual ICollection<GiayPhep> GiayPheps { get; set; } = new List<GiayPhep>();
 
-        // Mối quan hệ 1:N - Các thuyền viên được gán cố định cho tàu này (nếu có nghiệp vụ này)
-        // Nếu chỉ lưu thuyền viên theo chuyến đi, không cần property này ở đây và FK ở ThuyenVien
-        // public virtual ICollection<ThuyenVien> ThuyenVienGanTau { get; set; } = new List<ThuyenVien>();
-
-        // --- Thuộc tính Chung (cho Sync/Audit) ---
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-        public DateTime LastModifiedAt { get; set; } = DateTime.UtcNow;
+        // Navigation cho quản lý tàu
+        public virtual NguoiDung? NguoiDungQuanLy { get; set; }
     }
 }

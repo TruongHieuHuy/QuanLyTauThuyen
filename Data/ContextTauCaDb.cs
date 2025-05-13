@@ -50,10 +50,13 @@ namespace QuanLyTauThuyen.Data
         // DbSet ChiTietPhieuThu đã có ở trên, không cần lặp lại
         // public DbSet<ChiTietPhieuThu> ChiTietPhieuThus { get; set; }
 
-        public DbSet<Thuysan> Thuysans { get; set; } = null!;
+        public DbSet<ThuySan> Thuysans { get; set; } = null!;
         public DbSet<SanPham> SanPhams { get; set; } = null!;
         public DbSet<ThuyenVien> ThuyenViens { get; set; } = null!; // Thiếu DbSet cho ThuyenVien trong code cũ
         public DbSet<ChucVu> ChucVus { get; set; } = null!; // Thiếu DbSet cho ChucVu trong code cũ
+        public DbSet<ChiTietNhatKyKhaiThac> ChiTietNhatKyKhaiThacs { get; set; } = null!;
+        public DbSet<ChungChi> ChungChis { get; set; } = null!;
+        public DbSet<LoaiSanPham> LoaiSanPhams { get; set; } = null!;
 
         // Phương thức cấu hình Model và mối quan hệ
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -83,7 +86,7 @@ namespace QuanLyTauThuyen.Data
                 .IsUnique(); // Đảm bảo Email là duy nhất
 
             modelBuilder.Entity<ConTau>()
-               .HasIndex(ct => ct.MaSoTau) // Index cho MaSoTau
+               .HasIndex(ct => ct.SoDangKy) // Index cho MaSoTau
                .IsUnique(); // Đảm bảo MaSoTau là duy nhất
 
             modelBuilder.Entity<ThuyenVien>()
@@ -102,57 +105,23 @@ namespace QuanLyTauThuyen.Data
                 .HasIndex(ncc => ncc.TenNCC) // Index cho TenNCC
                 .IsUnique(); // Đảm bảo TenNCC là duy nhất
 
-            modelBuilder.Entity<Thuysan>()
-                .HasIndex(ts => ts.TenThuysan) // Index cho TenThuysan
+            modelBuilder.Entity<ThuySan>()
+                .HasIndex(ts => ts.TenThuySan) // Index cho TenThuysan
                 .IsUnique(); // Đảm bảo TenThuysan là duy nhất
 
             modelBuilder.Entity<SanPham>()
                 .HasIndex(sp => sp.TenSanPham) // Index cho TenSanPham
                 .IsUnique(); // Đảm bảo TenSanPham là duy nhất
 
+            modelBuilder.Entity<LoaiSanPham>()
+                .HasIndex(lsp => lsp.TenLoaiSanPham)
+                .IsUnique();
+
             // --- Cấu hình các mối quan hệ sử dụng IdNguoiQuanLy và IdTaiKhoanNguoiDung ---
 
-            // Mối quan hệ 1:N giữa NguoiDung (là Chủ tàu) và ConTau (Tàu được quản lý)
-            modelBuilder.Entity<ConTau>()
-                .HasOne(ct => ct.NguoiDungQuanLy) // Mỗi ConTau có 1 NguoiDung quản lý
-                .WithMany(nd => nd.TauQuanLy) // Mỗi NguoiDung (Quản lý) quản lý nhiều ConTau
-                .HasForeignKey(ct => ct.IdNguoiQuanLy) // FK trong ConTau trỏ về NguoiDung
-                                                       // Optional: Cấu hình hành vi khi xóa Người dùng quản lý.
-                                                       // Default là Cascade, có thể đổi thành Restrict hoặc SetNull nếu IdNguoiQuanLy cho phép null
-                .OnDelete(DeleteBehavior.Restrict); // Ví dụ: Không cho xóa Chủ tàu nếu còn tàu đang quản lý
-
-            // Mối quan hệ 1:N giữa NguoiDung (là Chủ tàu) và ThuyenVien (Thuyền viên được quản lý)
-            modelBuilder.Entity<ThuyenVien>()
-                .HasOne(tv => tv.NguoiDungQuanLy) // Mỗi ThuyenVien có 1 NguoiDung quản lý
-                .WithMany(nd => nd.ThuyenVienQuanLy) // Mỗi NguoiDung (Quản lý) quản lý nhiều ThuyenVien
-                .HasForeignKey(tv => tv.IdNguoiQuanLy) // FK trong ThuyenVien trỏ về NguoiDung
-                .OnDelete(DeleteBehavior.Restrict); // Ví dụ: Không cho xóa Chủ tàu nếu còn thuyền viên đang quản lý
 
             // Mối quan hệ 1:0..1 giữa NguoiDung (là tài khoản đăng nhập) và ThuyenVien (thông tin chi tiết)
             // Một NguoiDung CÓ THỂ là tài khoản của 1 ThuyenVien (hoặc không)
-            // Một ThuyenVien CÓ THỂ có 1 tài khoản NguoiDung liên kết (hoặc không)
-            modelBuilder.Entity<ThuyenVien>()
-                .HasOne(tv => tv.TaiKhoanNguoiDung) // Mỗi ThuyenVien có 0 hoặc 1 TaiKhoanNguoiDung
-                .WithOne(nd => nd.ThuyenVienInfo) // Mỗi NguoiDung có 0 hoặc 1 ThuyenVien liên kết
-                .HasForeignKey<ThuyenVien>(tv => tv.IdTaiKhoanNguoiDung) // FK trong ThuyenVien trỏ về NguoiDung
-                .IsRequired(false) // IdTaiKhoanNguoiDung là Nullable
-                .OnDelete(DeleteBehavior.SetNull); // Khi xóa tài khoản người dùng, IdTaiKhoanNguoiDung trong ThuyenVien thành NULL
-
-            // Mối quan hệ M:N giữa ChuyenDi và ThuyenVien thông qua bảng ChiTietChuyenDi
-            // ChiTietChuyenDi có Khóa tự nhiên (IdChuyenDi, IdThuyenvien) - Cần Unique Constraint
-            modelBuilder.Entity<ChiTietChuyenDi>()
-                .HasIndex(ctcd => new { ctcd.IdChuyenDi, ctcd.IdThuyenvien })
-                .IsUnique();
-
-            modelBuilder.Entity<ChiTietChuyenDi>()
-                .HasOne(ctcd => ctcd.ChuyenDi) // Mỗi ChiTietChuyenDi thuộc 1 ChuyenDi
-                .WithMany(cd => cd.ChiTietChuyenDis) // Mỗi ChuyenDi có nhiều ChiTietChuyenDi
-                .HasForeignKey(ctcd => ctcd.IdChuyenDi); // FK trong ChiTietChuyenDi trỏ về ChuyenDi
-
-            modelBuilder.Entity<ChiTietChuyenDi>()
-                .HasOne(ctcd => ctcd.ThuyenVien) // Mỗi ChiTietChuyenDi là về 1 ThuyenVien
-                .WithMany(tv => tv.ChiTietChuyenDis) // Mỗi ThuyenVien tham gia nhiều ChiTietChuyenDi
-                .HasForeignKey(ctcd => ctcd.IdThuyenvien); // FK trong ChiTietChuyenDi trỏ về ThuyenVien
 
             // Mối quan hệ M:N giữa NguoiDung (là Chủ tàu cấp quyền) và ThuyenVien (được cấp quyền)
             // thông qua bảng PhanQuyenThuyenVien

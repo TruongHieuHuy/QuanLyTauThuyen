@@ -14,7 +14,7 @@ namespace QuanLyTauThuyen.Models
         public string TenChucVu { get; set; }
 
         [MaxLength(250)]
-        public string? Mota { get; set; }
+        public string? MoTaChucVu { get; set; }
 
         // --- Navigation Properties ---
 

@@ -88,8 +88,16 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <Button Content="Sửa" Margin="2" Name="btnEdit" Tag="{Binding IdNCC}"/>
-                                <Button Content="Xóa" Margin="2" Name="btnDelete" Tag="{Binding IdNCC}"/>
+                                <Button
+                                    Name="btnEdit"
+                                    Margin="2"
+                                    Content="Sửa"
+                                    Tag="{Binding IdNCC}" />
+                                <Button
+                                    Name="btnDelete"
+                                    Margin="2"
+                                    Content="Xóa"
+                                    Tag="{Binding IdNCC}" />
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
