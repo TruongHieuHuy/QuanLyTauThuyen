@@ -1,0 +1,69 @@
+<Window x:Class="QuanLyTauThuyen.Views.ConTau.TauDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thông tin Tàu" Height="520" Width="420" WindowStartupLocation="CenterOwner">
+    <Border Padding="16" BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Background="White">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Số Đăng Ký:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtBoatName" Grid.Row="0" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Nghề:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtType" Grid.Row="1" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Công Suất Máy:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtCapacity" Grid.Row="2" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Chiều Dài (m):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtLength" Grid.Row="3" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Năm Đóng:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtYear" Grid.Row="4" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Ngày Đăng Kiểm:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" />
+            <DatePicker x:Name="dpNgayDangKiem" Grid.Row="5" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Ngày Hết Hạn Đăng Kiểm:" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" />
+            <DatePicker x:Name="dpNgayHetHan" Grid.Row="6" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Hình Ảnh (URL):" Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtImage" Grid.Row="7" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Trạng Thái:" Grid.Row="8" Grid.Column="0" VerticalAlignment="Center" />
+            <ComboBox x:Name="cbStatus" Grid.Row="8" Grid.Column="1" Margin="0,5,0,5" SelectedIndex="0">
+                <ComboBoxItem Content="Đang hoạt động" />
+                <ComboBoxItem Content="Ngừng hoạt động" />
+            </ComboBox>
+
+            <TextBlock Text="Vùng Hoạt Động:" Grid.Row="9" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtArea" Grid.Row="9" Grid.Column="1" Margin="0,5,0,5" />
+
+            <TextBlock Text="Ghi Chú:" Grid.Row="10" Grid.Column="0" VerticalAlignment="Center" />
+            <TextBox x:Name="txtNote" Grid.Row="10" Grid.Column="1" Margin="0,5,0,5" />
+
+            <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button x:Name="btnSave" Width="80" Content="Lưu" Click="btnSave_Click" />
+                <Button x:Name="btnCancel" Width="80" Content="Hủy" Margin="10,0,0,0" Click="btnCancel_Click" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

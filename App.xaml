@@ -3,6 +3,6 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:QuanLyTauThuyen"
-    StartupUri="Views/TrangChu.xaml">
+    StartupUri="Views/Auth/DangNhap.xaml">
     <Application.Resources />
 </Application>

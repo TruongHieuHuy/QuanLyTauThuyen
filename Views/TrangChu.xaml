@@ -66,8 +66,12 @@
                                     VerticalAlignment="Center"
                                     FontSize="14"
                                     FontWeight="SemiBold"
-                                    Text="Tên người dùng" />
-                                <!--  Display "Tên người dùng"  -->
+                                    Text="{Binding HoTen}" />
+                                <TextBlock
+                                    Margin="5,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="{Binding VaiTroNguoiDungs[0].VaiTro.TenVaiTro}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>

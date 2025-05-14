@@ -15,6 +15,16 @@ namespace QuanLyTauThuyen.Data
         {
         }
 
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseSqlServer(
+                    "Server=DESKTOP-LBM98AQ\\DINHQUY;Database=QuanLyTauThuyen;Trusted_Connection=True;Encrypt=False"
+                );
+            }
+        }
+
         public class ContextTauCaDbFactory : IDesignTimeDbContextFactory<ContextTauCaDb>
         {
             public ContextTauCaDb CreateDbContext(string[] args)

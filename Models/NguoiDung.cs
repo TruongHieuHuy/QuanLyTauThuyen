@@ -20,10 +20,11 @@ namespace QuanLyTauThuyen.Models
 
         [Required]
         [MaxLength(150)]
+        [Column("HoTen")]
         public string HoTen { get; set; } = null!;
 
         [MaxLength(150)]
-        public string? Email { get; set; } // Unique if not null
+        public string? Email { get; set; }
 
         [MaxLength(11)]
         public string? SDT { get; set; }

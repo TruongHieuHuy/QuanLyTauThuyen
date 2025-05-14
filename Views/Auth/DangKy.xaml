@@ -11,7 +11,11 @@
     Background="#F0F8FF"
     mc:Ignorable="d">
 
-    <Grid>
+    <Grid Height="384" VerticalAlignment="Top">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="173*" />
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -19,8 +23,10 @@
 
         <!--  Title  -->
         <TextBlock
-            Margin="0,50,0,0"
-            HorizontalAlignment="Center"
+            Grid.RowSpan="2"
+            Grid.Column="1"
+            Margin="265,50,0,302"
+            HorizontalAlignment="Left"
             FontSize="24"
             FontWeight="Bold"
             Text="Tạo tài khoản" />
@@ -28,9 +34,12 @@
         <!--  Registration Form  -->
         <StackPanel
             Grid.Row="1"
-            Width="491"
+            Grid.Column="1"
+            Width="500"
+            Height="240"
+            Margin="0,0,0,60"
             HorizontalAlignment="Center"
-            VerticalAlignment="Center">
+            VerticalAlignment="Bottom">
 
             <!--  Input Fields  -->
             <Grid Margin="0,0">

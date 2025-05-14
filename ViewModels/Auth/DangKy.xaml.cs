@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using QuanLyTauThuyen.Data;
-using QuanLyTauThuyen.Models;
+using QuanLyTauThuyen.Models;            
 using System.Security.Cryptography;
 
 namespace QuanLyTauThuyen.View
@@ -119,6 +119,12 @@ namespace QuanLyTauThuyen.View
                     return;
                 }
 
+                if (password.Length <= 6 || !password.Any(char.IsDigit) || !password.Any(char.IsLetter))
+                {
+                    MessageBox.Show("Mật khẩu phải dài hơn 6 ký tự và chứa cả chữ và số!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 // Hash password
                 string hashedPassword = HashPassword(password);
 
@@ -176,7 +182,6 @@ namespace QuanLyTauThuyen.View
             }
         }
 
-        // Helper method to find visual child elements
         private static IEnumerable<T> FindVisualChildren<T>(DependencyObject depObj) where T : DependencyObject
         {
             if (depObj != null)
