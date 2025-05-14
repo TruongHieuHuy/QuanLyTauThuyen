@@ -46,5 +46,7 @@ namespace QuanLyTauThuyen.Models
 
         // Add missing navigation property for ChungChi
         public virtual ICollection<ChungChi> ChungChis { get; set; } = new List<ChungChi>();
+
+        public virtual ICollection<HopDongLaoDong> HopDongLaoDongs { get; set; } = new List<HopDongLaoDong>();
     }
 }

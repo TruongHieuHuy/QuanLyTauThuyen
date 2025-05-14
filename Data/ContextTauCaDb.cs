@@ -56,6 +56,7 @@ namespace QuanLyTauThuyen.Data
         public DbSet<ChucVu> ChucVus { get; set; } = null!;
         public DbSet<ChiTietNhatKyKhaiThac> ChiTietNhatKyKhaiThacs { get; set; } = null!;
         public DbSet<ChungChi> ChungChis { get; set; } = null!;
+        public DbSet<HopDongLaoDong> HopDongLaoDongs { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -223,6 +224,18 @@ namespace QuanLyTauThuyen.Data
                 .WithMany(sp => sp.ChiTietPhieuChis)
                 .HasForeignKey(ctpc => ctpc.IdSanPham)
                 .IsRequired(false)
+                .OnDelete(DeleteBehavior.Restrict);
+            // HopDongLaoDong - NguoiDung (N:1)
+            modelBuilder.Entity<HopDongLaoDong>()
+                .HasOne(hd => hd.NguoiDung)
+                .WithMany(nd => nd.HopDongLaoDongs)
+                .HasForeignKey(hd => hd.IdNguoiDung)
+                .OnDelete(DeleteBehavior.Restrict);
+            // HopDongLaoDong - ThuyenVien (N:1)
+            modelBuilder.Entity<HopDongLaoDong>()
+                .HasOne(hd => hd.ThuyenVien)
+                .WithMany(tv => tv.HopDongLaoDongs)
+                .HasForeignKey(hd => hd.IdThuyenVien)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }

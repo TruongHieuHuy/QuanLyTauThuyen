@@ -42,5 +42,6 @@ namespace QuanLyTauThuyen.Models
         public virtual ThuyenVien? ThuyenVienInfo { get; set; }
         public virtual ICollection<ConTau> TauQuanLy { get; set; } = new List<ConTau>();
         public virtual ICollection<ThuyenVien> ThuyenVienQuanLy { get; set; } = new List<ThuyenVien>();
+        public virtual ICollection<HopDongLaoDong> HopDongLaoDongs { get; set; } = new List<HopDongLaoDong>();
     }
 }

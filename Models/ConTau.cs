@@ -33,8 +33,8 @@ namespace QuanLyTauThuyen.Models
         public DateTime? NgayDangKiem { get; set; }
         public DateTime? NgayHetHanDangKiem { get; set; }
 
-        [Column(TypeName = "varchar(max)")]
-        public string? HinhAnhTau { get; set; }
+        [Column(TypeName = "varbinary(max)")]
+        public byte[]? HinhAnhTau { get; set; }
 
         [Required]
         [MaxLength(50)]
@@ -45,6 +45,16 @@ namespace QuanLyTauThuyen.Models
 
         [MaxLength(255)]
         public string? GhiChuTau { get; set; }
+
+        public string LoaiHinhThuc
+        {
+            get
+            {
+                if (ChieuDai >= 16) return "Đánh bắt vùng khơi";
+                if (ChieuDai >= 12) return "Đánh bắt vùng lộng";
+                return "Đánh bắt gần bờ";
+            }
+        }
 
         // Navigation Properties
         public virtual ICollection<ChuyenDi> ChuyenDis { get; set; } = new List<ChuyenDi>();

@@ -20,7 +20,7 @@ namespace QuanLyTauThuyen.Views
         }
 
         private void LoadUserBoats()
-        {
+        {                                                                        
             var currentUser = App.Current.Properties["CurrentUser"] as NguoiDung;
             if (currentUser == null) return;
             var userBoats = _dbContext.ConTaus.Where(t => t.IdNguoiDung_ChuTau == currentUser.IdNguoiDung).ToList();
@@ -31,7 +31,7 @@ namespace QuanLyTauThuyen.Views
         {
             var currentUser = App.Current.Properties["CurrentUser"] as NguoiDung;
             if (currentUser == null) return;
-            var detailWindow = new QuanLyTauThuyen.Views.ConTau.TauDetailWindow();
+            var detailWindow = new QuanLyTauThuyen.Views.ConTau.ChiTietTau();
             if (detailWindow.ShowDialog() == true)
             {
                 var newBoat = detailWindow.Boat;
@@ -50,7 +50,7 @@ namespace QuanLyTauThuyen.Views
                 var boat = _dbContext.ConTaus.FirstOrDefault(t => t.IdTau == selectedBoat.IdTau);
                 if (boat != null)
                 {
-                    var detailWindow = new QuanLyTauThuyen.Views.ConTau.TauDetailWindow(boat);
+                    var detailWindow = new QuanLyTauThuyen.Views.ConTau.ChiTietTau(boat);
                     if (detailWindow.ShowDialog() == true)
                     {
                         var updatedBoat = detailWindow.Boat;
@@ -89,6 +89,42 @@ namespace QuanLyTauThuyen.Views
                 MessageBox.Show("Vui lòng chọn tàu để xóa!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
+        private void btnViewDetails_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGridBoats.SelectedItem is QuanLyTauThuyen.Models.ConTau selectedBoat)
+            {
+                // Open the detail window in read-only mode
+                var detailWindow = new QuanLyTauThuyen.Views.ConTau.ChiTietTau(selectedBoat);
+                // Disable all input controls for read-only view
+                detailWindow.txtSoDangKy.IsReadOnly = true;
+                detailWindow.txtType.IsReadOnly = true;
+                detailWindow.txtCapacity.IsReadOnly = true;
+                detailWindow.txtLength.IsReadOnly = true;
+                detailWindow.txtYear.IsReadOnly = true;
+                detailWindow.dpNgayDangKiem.IsEnabled = false;
+                detailWindow.dpNgayHetHan.IsEnabled = false;
+                detailWindow.cbStatus.IsEnabled = false;
+                detailWindow.txtArea.IsReadOnly = true;
+                detailWindow.txtNote.IsReadOnly = true;
+                detailWindow.btnChooseImage.IsEnabled = false;
+                detailWindow.btnSave.Visibility = Visibility.Collapsed;
+                // Optionally, disable cancel button or change its text to "Đóng"
+                detailWindow.btnCancel.Content = "Đóng";
+                detailWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn tàu để xem chi tiết!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        private void btnLicense_Click (object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Chức năng này chưa được triển khai!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+
 
         private void dataGridBoats_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

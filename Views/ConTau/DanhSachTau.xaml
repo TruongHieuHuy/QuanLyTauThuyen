@@ -40,6 +40,7 @@
                 SelectionChanged="dataGridBoats_SelectionChanged"
                 SelectionMode="Single">
                 <DataGrid.Columns>
+
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding SoDangKy}"
@@ -50,20 +51,12 @@
                         Header="Chủ Tàu" />
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding CongSuatMay}"
-                        Header="Công Suất Máy" />
-                    <DataGridTextColumn
-                        Width="*"
                         Binding="{Binding Nghe}"
                         Header="Nghề" />
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding ChieuDai}"
-                        Header="Chiều Dài" />
-                    <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding NamDong}"
-                        Header="Năm Đóng" />
+                        Binding="{Binding LoaiHinhThuc}"
+                        Header="Loại hình thức" />
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding TrangThaiTau}"
@@ -77,11 +70,25 @@
                 Margin="0,0,0,10"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
+
+                <Button
+                    x:Name="btnLicense"
+                    Width="90"
+                    Click="btnLicense_Click"
+                    Content="Giấy phép của Tàu" />
+
                 <Button
                     x:Name="btnAddBoat"
                     Width="90"
                     Click="btnAddBoat_Click"
                     Content="Thêm mới" />
+
+                <Button
+                    x:Name="btnViewDetails"
+                    Width="90"
+                    Margin="10,0,0,0"
+                    Click="btnViewDetails_Click"
+                    Content="Chi tiết" />
                 <Button
                     x:Name="btnEditBoat"
                     Width="90"
