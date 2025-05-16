@@ -31,8 +31,8 @@ namespace QuanLyTauThuyen.Models
         [MaxLength(255)]
         public string? DiaChi { get; set; }
 
-        [Column(TypeName = "varchar(max)")]
-        public string? HinhAnhThuyenVien { get; set; }
+        [Column(TypeName = "varbinary(max)")]
+        public byte[]? HinhAnhThuyenVien { get; set; }
 
         public int? IdNguoiDung_ThuyenVien { get; set; } 
         [ForeignKey(nameof(IdNguoiDung_ThuyenVien))]

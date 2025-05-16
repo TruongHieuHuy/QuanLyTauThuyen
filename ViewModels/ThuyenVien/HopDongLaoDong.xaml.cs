@@ -13,14 +13,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace QuanLyTauThuyen.Views.ConTau
+namespace QuanLyTauThuyen.ViewModels.ThuyenVien
 {
     /// <summary>
-    /// Interaction logic for DanhSachGiayPhep.xaml
+    /// Interaction logic for HopDongLaoDong.xaml
     /// </summary>
-    public partial class DanhSachGiayPhep : Page
+    public partial class HopDongLaoDong : Page
     {
-        public DanhSachGiayPhep()
+        public HopDongLaoDong()
         {
             InitializeComponent();
         }

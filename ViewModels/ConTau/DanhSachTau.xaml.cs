@@ -54,7 +54,6 @@ namespace QuanLyTauThuyen.Views
                     if (detailWindow.ShowDialog() == true)
                     {
                         var updatedBoat = detailWindow.Boat;
-                        // Use updatedBoat properties if needed
                         _dbContext.SaveChanges();
                         LoadUserBoats();
                         MessageBox.Show("Cập nhật tàu thành công!", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -118,12 +117,21 @@ namespace QuanLyTauThuyen.Views
                 MessageBox.Show("Vui lòng chọn tàu để xem chi tiết!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
-
-        private void btnLicense_Click (object sender, RoutedEventArgs e)
+        private void btnLiscense_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Chức năng này chưa được triển khai!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
+            // Open Window DanhSachGiayPhep with Ship's Id Current for list Own'Lincese
+            if (dataGridBoats.SelectedItem is QuanLyTauThuyen.Models.ConTau selectedBoat)
+            {
+                var licenseWindow = new QuanLyTauThuyen.Views.ConTau.DanhSachGiayPhep(selectedBoat.IdTau);
+                licenseWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn tàu để xem giấy phép!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
 
+
+        }
 
 
         private void dataGridBoats_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -131,6 +139,21 @@ namespace QuanLyTauThuyen.Views
             if (dataGridBoats.SelectedItem is QuanLyTauThuyen.Models.ConTau selectedBoat)
             {
                 // Handle selection change logic if needed
+            }
+        }
+
+        //btnLicense_Click
+        private void btnLicense_Click(object sender, RoutedEventArgs e)
+        {
+            // Open Window DanhSachGiayPhep with Ship's Id Current for list Own'Lincese
+            if (dataGridBoats.SelectedItem is QuanLyTauThuyen.Models.ConTau selectedBoat)
+            {
+                var licenseWindow = new QuanLyTauThuyen.Views.ConTau.DanhSachGiayPhep(selectedBoat.IdTau);
+                licenseWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn tàu để xem giấy phép!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
     }
