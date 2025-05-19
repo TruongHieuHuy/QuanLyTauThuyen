@@ -12,6 +12,8 @@ namespace QuanLyTauThuyen
     public partial class App : Application
     {
         public static ContextTauCaDb? DbContext { get; private set; }
+        // Add this property to store the current user's ID
+        public static int CurrentUserId { get; set; }
 
         protected override void OnStartup(StartupEventArgs e)
         {

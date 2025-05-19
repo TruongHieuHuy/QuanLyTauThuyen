@@ -503,9 +503,6 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdNCC"));
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("DiaChiNCC")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
@@ -517,8 +514,8 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<string>("GhiChuNCC")
                         .HasColumnType("ntext");
 
-                    b.Property<DateTime>("LastModifiedAt")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("IdNguoiDung")
+                        .HasColumnType("int");
 
                     b.Property<string>("SDTNCC")
                         .HasMaxLength(15)

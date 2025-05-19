@@ -26,7 +26,6 @@ namespace QuanLyTauThuyen.Models
         [Column(TypeName = "ntext")]
         public string? GhiChuNTM { get; set; }
 
-        // Navigation Properties
         public virtual ICollection<PhieuThu> PhieuThus { get; set; } = new List<PhieuThu>();
     }
 }

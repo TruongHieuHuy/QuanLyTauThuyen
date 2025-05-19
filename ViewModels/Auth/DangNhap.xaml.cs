@@ -31,8 +31,6 @@ namespace QuanLyTauThuyen.View
             InitializeComponent();
             _dbContext = App.DbContext;
 
-            // --- Auto-fill test credentials for fast testing ---
-            // Set username and password fields to '123' automatically
             this.Loaded += (s, e) =>
             {
                 var usernameBox = this.FindName("txtUsername") as TextBox;
@@ -102,6 +100,7 @@ namespace QuanLyTauThuyen.View
                         "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     App.Current.Properties["CurrentUser"] = user;
+                    App.Current.Properties["CurrentUserRoles"] = roles;
 
                     MainWindow trangChuWindow = new MainWindow();
                     trangChuWindow.DataContext = user;

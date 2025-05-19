@@ -124,6 +124,7 @@ namespace QuanLyTauThuyen.View
                     MessageBox.Show("Mật khẩu phải dài hơn 6 ký tự và chứa cả chữ và số!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
+                
 
                 // Hash password
                 string hashedPassword = HashPassword(password);
@@ -158,7 +159,7 @@ namespace QuanLyTauThuyen.View
                 MessageBox.Show($"Lỗi đăng ký: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
+        
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             Login loginWindow = new Login();

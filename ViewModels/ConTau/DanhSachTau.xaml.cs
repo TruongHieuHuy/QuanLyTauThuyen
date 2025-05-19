@@ -40,6 +40,7 @@ namespace QuanLyTauThuyen.Views
                 _dbContext.SaveChanges();
                 LoadUserBoats();
                 MessageBox.Show("Thêm tàu thành công!", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+
             }
         }
 

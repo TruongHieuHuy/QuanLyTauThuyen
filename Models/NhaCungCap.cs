@@ -7,12 +7,17 @@ namespace QuanLyTauThuyen.Models
     // Bảng 8: NhaCungCap (Supplier)
     public class NhaCungCap
     {
+
+        // Khóa ngoại liên kết đến người dùng
+        public int IdNguoiDung { get; set; } // Changed from nullable to non-nullable for consistency with usage
+
+        // Khóa chính
         [Key]
         public int IdNCC { get; set; }
 
         [Required]
         [MaxLength(200)]
-        public string TenNCC { get; set; } = null!;
+        public string TenNCC { get; set; }
 
         [MaxLength(15)]
         public string? SDTNCC { get; set; }
@@ -27,11 +32,8 @@ namespace QuanLyTauThuyen.Models
         public string? GhiChuNCC { get; set; }
 
         // Navigation Properties
-        public virtual ICollection<PhieuChi> PhieuChis { get; set; } = new List<PhieuChi>();
 
-        // --- Thuộc tính Chung ---
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime LastModifiedAt { get; set; } = DateTime.UtcNow;
-        // public byte[]? RowVersion { get; set; }
+        // Mối quan hệ 1:N - Nhà cung cấp này có nhiều phiếu chi    
+        public virtual ICollection<PhieuChi> PhieuChis { get; set; } = new List<PhieuChi>();
     }
 }
