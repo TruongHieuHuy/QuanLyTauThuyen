@@ -7,6 +7,8 @@ namespace QuanLyTauThuyen.Models
     // Bảng 5: NhaThuMua (Buyer)
     public class NhaThuMua
     {
+        public int IdNguoiDung { get; set; }
+
         [Key]
         public int IdNTM { get; set; }
 

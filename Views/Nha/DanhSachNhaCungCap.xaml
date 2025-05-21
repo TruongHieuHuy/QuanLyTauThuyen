@@ -45,12 +45,9 @@
                 Name="txtSearch"
                 Grid.Column="1"
                 Margin="0,0,10,0"
-                Padding="5" />
-            <Button
-                Name="btnSearch"
-                Grid.Column="2"
-                Padding="15,5"
-                Content="Tìm" />
+                Padding="5"
+                TextChanged="txtSearch_TextChanged"
+                ToolTip="Chỉ tìm theo ID hoặc Họ Tên" />
         </Grid>
 
         <!--  DataGrid  -->
@@ -74,34 +71,20 @@
                     Header="Tên nhà cung cấp" />
                 <DataGridTextColumn
                     Width="120"
-                    Binding="{Binding SDT}"
+                    Binding="{Binding SDTNCC}"
                     Header="Số điện thoại" />
                 <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding EmailNCC}"
+                    Header="Email" />
+                <DataGridTextColumn
                     Width="200"
-                    Binding="{Binding DiaChi}"
+                    Binding="{Binding DiaChiNCC}"
                     Header="Địa chỉ" />
                 <DataGridTextColumn
                     Width="150"
-                    Binding="{Binding GhiChu}"
+                    Binding="{Binding GhiChuNCC}"
                     Header="Ghi chú" />
-                <DataGridTemplateColumn Width="100" Header="Thao tác">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <Button
-                                    Name="btnEdit"
-                                    Margin="2"
-                                    Content="Sửa"
-                                    Tag="{Binding IdNCC}" />
-                                <Button
-                                    Name="btnDelete"
-                                    Margin="2"
-                                    Content="Xóa"
-                                    Tag="{Binding IdNCC}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
 
@@ -116,24 +99,27 @@
                 Width="100"
                 Height="30"
                 Margin="0,0,10,0"
-                Content="Thêm mới" Click="btnAdd_Click_1" />
+                Click="btnAdd_Click"
+                Content="Thêm mới" />
             <Button
                 Name="btnDetail"
                 Width="100"
                 Height="30"
                 Margin="0,0,10,0"
+                Click="btnDetail_Click"
                 Content="Thông tin chi tiết" />
             <Button
                 Name="btnEdit"
                 Width="100"
                 Height="30"
                 Margin="0,0,10,0"
-                Content="Sửa" />
+                Content="Sửa" Click="btnEdit_Click" />
             <Button
                 Name="btnDelete"
                 Width="100"
                 Height="30"
                 Margin="0,0,10,0"
+                Click="btnDelete_Click"
                 Content="Xóa" />
             <Button
                 Name="btnClose"

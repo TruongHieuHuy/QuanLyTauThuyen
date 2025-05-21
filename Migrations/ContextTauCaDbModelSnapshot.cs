@@ -553,6 +553,9 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<string>("GhiChuNTM")
                         .HasColumnType("ntext");
 
+                    b.Property<int>("IdNguoiDung")
+                        .HasColumnType("int");
+
                     b.Property<string>("SDTNTM")
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");

@@ -1,111 +1,121 @@
-﻿<Page
-  x:Class="QuanLyTauThuyen.Views.Nha.ChiTietNhaCungCap"
-  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-  xmlns:local="clr-namespace:QuanLyTauThuyen.Views.Nha"
-  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-  Title="ChiTietNhaCungCap"
-  d:DesignHeight="450"
-  d:DesignWidth="600"
-  Background="AliceBlue"
-  mc:Ignorable="d">
+﻿<Window
+    x:Class="QuanLyTauThuyen.Views.Nha.ChiTietNhaCungCap"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.Views.Nha"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="ChiTietNhaCungCap"
+    Width="600"
+    Height="520"
+    Background="AliceBlue"
+    mc:Ignorable="d">
 
-  <Grid Margin="20">
-    <Grid.RowDefinitions>
-      <RowDefinition Height="Auto" />
-      <RowDefinition Height="*" />
-      <RowDefinition Height="Auto" />
-    </Grid.RowDefinitions>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-    <!-- Title -->
-    <TextBlock
-      Grid.Row="0"
-      Margin="0,0,0,20"
-      HorizontalAlignment="Center"
-      FontSize="22"
-      FontWeight="Bold"
-      Text="CHI TIẾT NHÀ CUNG CẤP" />
-
-    <!-- Form Fields -->
-    <StackPanel Grid.Row="1">
-      <!-- Hidden ID field for editing -->
-      <TextBox Name="txtIdNCC" Visibility="Collapsed" />
-
-      <!-- Name Field -->
-      <StackPanel Margin="0,0,0,15">
-        <TextBlock FontWeight="Medium" Text="Tên nhà cung cấp *" />
-        <TextBox
-          Name="txtTenNCC"
-          Margin="0,5,0,0"
-          Padding="5" />
+        <!--  Title  -->
         <TextBlock
-          Name="errorTenNCC"
-          FontSize="12"
-          Foreground="Red"
-          Visibility="Collapsed" />
-      </StackPanel>
+            Grid.Row="0"
+            Margin="0,0,0,20"
+            HorizontalAlignment="Center"
+            FontSize="22"
+            FontWeight="Bold"
+            Text="CHI TIẾT NHÀ CUNG CẤP" />
 
-      <!-- Phone Number -->
-      <StackPanel Margin="0,0,0,15">
-        <TextBlock FontWeight="Medium" Text="Số điện thoại" />
-        <TextBox
-          Name="txtSDT"
-          Margin="0,5,0,0"
-          Padding="5" />
-      </StackPanel>
+        <!--  Form Fields  -->
+        <StackPanel Grid.Row="1">
+            <!--  Hidden ID field for editing  -->
+            <TextBox Name="txtIdNCC" Visibility="Collapsed" />
 
-      <!-- Address -->
-      <StackPanel Margin="0,0,0,15">
-        <TextBlock FontWeight="Medium" Text="Địa chỉ" />
-        <TextBox
-          Name="txtDiaChi"
-          Height="50"
-          Margin="0,5,0,0"
-          Padding="5"
-          TextWrapping="Wrap" />
-      </StackPanel>
+            <!--  Name Field  -->
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock FontWeight="Medium" Text="Tên nhà cung cấp *" />
+                <TextBox
+                    Name="txtTenNCC"
+                    Margin="0,5,0,0"
+                    Padding="5" />
+                <TextBlock
+                    Name="errorTenNCC"
+                    FontSize="12"
+                    Foreground="Red"
+                    Visibility="Collapsed" />
+            </StackPanel>
 
-      <!-- Notes -->
-      <StackPanel>
-        <TextBlock FontWeight="Medium" Text="Ghi chú" />
-        <TextBox
-          Name="txtGhiChu"
-          Height="80"
-          Margin="0,5,0,0"
-          Padding="5"
-          TextWrapping="Wrap" />
-      </StackPanel>
-    </StackPanel>
+            <!--  Phone Number  -->
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock FontWeight="Medium" Text="Số điện thoại" />
+                <TextBox
+                    Name="txtSDT"
+                    Margin="0,5,0,0"
+                    Padding="5" />
+            </StackPanel>
 
-    <!-- Buttons -->
-    <Grid Grid.Row="2" Margin="0,20,0,0">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*" />
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="Auto" />
-      </Grid.ColumnDefinitions>
+            <!--  Email  -->
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock FontWeight="Medium" Text="Email" />
+                <TextBox
+                    Name="txtEmail"
+                    Margin="0,5,0,0"
+                    Padding="5" />
+            </StackPanel>
 
-      <TextBlock
-        Grid.Column="0"
-        VerticalAlignment="Center"
-        Foreground="Gray"
-        Text="(*) Trường bắt buộc" />
-      <Button
-        Name="btnCancel"
-        Grid.Column="1"
-        Width="100"
-        Height="30"
-        Margin="0,0,10,0"
-        Content="Hủy" />
-      <Button
-        Name="btnSave"
-        Grid.Column="2"
-        Width="100"
-        Height="30"
-        Background="#3498db"
-        Content="Lưu"
-        Foreground="White" Click="btnSave_Click" />
+            <!--  Address  -->
+            <StackPanel Margin="0,0,0,15">
+                <TextBlock FontWeight="Medium" Text="Địa chỉ" />
+                <TextBox
+                    Name="txtDiaChi"
+                    Height="30"
+                    Margin="0,5,0,0"
+                    Padding="5"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!--  Notes  -->
+            <StackPanel>
+                <TextBlock FontWeight="Medium" Text="Ghi chú" />
+                <TextBox
+                    Name="txtGhiChu"
+                    Height="80"
+                    Margin="0,5,0,0"
+                    Padding="5"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+
+        <!--  Buttons  -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Foreground="Gray"
+                Text="(*) Trường bắt buộc" />
+            <Button
+                Name="btnCancel"
+                Grid.Column="1"
+                Width="100"
+                Height="30"
+                Margin="0,0,10,0"
+                Content="Hủy" />
+            <Button
+                Name="btnSave"
+                Grid.Column="2"
+                Width="100"
+                Height="30"
+                Background="#3498db"
+                Click="btnSave_Click"
+                Content="Lưu"
+                Foreground="White" />
+        </Grid>
     </Grid>
-  </Grid>
-</Page>
+</Window>

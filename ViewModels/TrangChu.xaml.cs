@@ -54,6 +54,7 @@ namespace QuanLyTauThuyen
                 {
                     btnQuanLyChuyenDi.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
+                    btnThongKe.Visibility = Visibility.Collapsed;
                     // Other buttons remain hidden
                 }
             }
@@ -93,7 +94,7 @@ namespace QuanLyTauThuyen
 
         private void BtnStatistics_Click(object sender, RoutedEventArgs e)
         {
-            NavigateToPage(new DanhSachNhaCungCap(), "NhaCungCap");
+            NavigateToPage(new DanhSachNhaThuMua(), "Nhà thu mua");
         }
 
         private void BtnDanhSachPhieu_Click(object sender, RoutedEventArgs e)

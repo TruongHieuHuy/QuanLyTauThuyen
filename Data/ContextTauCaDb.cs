@@ -71,8 +71,6 @@ namespace QuanLyTauThuyen.Data
                 .HasIndex(ct => ct.SoDangKy).IsUnique();
             modelBuilder.Entity<ThuyenVien>()
                 .HasIndex(tv => tv.CCCD).IsUnique().HasFilter("[CCCD] IS NOT NULL");
-            modelBuilder.Entity<ThuyenVien>()
-                .HasIndex(tv => tv.IdNguoiDung_ThuyenVien).IsUnique().HasFilter("[IdNguoiDung_ThuyenVien] IS NOT NULL");
             modelBuilder.Entity<ChucVu>()
                 .HasIndex(cv => cv.TenChucVu).IsUnique();
             modelBuilder.Entity<NhaThuMua>()
@@ -130,9 +128,8 @@ namespace QuanLyTauThuyen.Data
                 .OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ThuyenVien>()
                 .HasOne(tv => tv.TaiKhoanNguoiDung)
-                .WithOne(nd => nd.ThuyenVienInfo)
-                .HasForeignKey<ThuyenVien>(tv => tv.IdNguoiDung_ThuyenVien)
-                .IsRequired(false)
+                .WithMany(nd => nd.ThuyenVienQuanLy)
+                .HasForeignKey(tv => tv.IdNguoiDung_ThuyenVien)
                 .OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ChungChi>()
                 .HasOne(cc => cc.ThuyenVien)

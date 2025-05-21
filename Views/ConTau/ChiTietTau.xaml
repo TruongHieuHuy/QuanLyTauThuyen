@@ -3,11 +3,11 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Thông tin Tàu"
-    Width="420"
-    Height="520"
+    Width="500"
+    Height="510"
     WindowStartupLocation="CenterOwner">
     <Border
-        Padding="16"
+        Padding="15"
         Background="White"
         BorderBrush="#DDD"
         BorderThickness="1"

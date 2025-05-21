@@ -20,6 +20,7 @@ namespace QuanLyTauThuyen.Views.Nha
     public partial class DanhSachNhaCungCap : Page
     {
         private readonly ContextTauCaDb _dbContext;
+        private System.Timers.Timer? _searchTimer; 
 
         public DanhSachNhaCungCap()
         {
@@ -36,57 +37,104 @@ namespace QuanLyTauThuyen.Views.Nha
             dgNhaCungCap.ItemsSource = data;
         }
 
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            string searchText = txtSearch.Text.ToLower();
-            var filteredData = _dbContext.NhaCungCaps
-                .Where(ncc => ncc.IdNguoiDung == App.CurrentUserId &&
-                             (ncc.TenNCC.ToLower().Contains(searchText) ||
-                              (ncc.SDTNCC != null && ncc.SDTNCC.ToLower().Contains(searchText)) ||
-                              (ncc.DiaChiNCC != null && ncc.DiaChiNCC.ToLower().Contains(searchText))))
-                .ToList();
-            dgNhaCungCap.ItemsSource = filteredData;
-        }
-
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgNhaCungCap.SelectedItem is QuanLyTauThuyen.Models.NhaCungCap selectedSupplier)
-            {
-                selectedSupplier.TenNCC = "Updated Name"; // Example update
-                _dbContext.SaveChanges();
-                LoadData();
-            }
+            var chiTietWindow = new ChiTietNhaCungCap(App.CurrentUserId, _dbContext, 0);
+            chiTietWindow.ShowDialog();
+            LoadData();
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             if (dgNhaCungCap.SelectedItem is QuanLyTauThuyen.Models.NhaCungCap selectedSupplier)
             {
-                _dbContext.NhaCungCaps.Remove(selectedSupplier);
-                _dbContext.SaveChanges();
-                LoadData();
+                var result = MessageBox.Show(
+                    $"Bạn có muốn xóa Nhà Cung cấp '{selectedSupplier.TenNCC}' này hay không?",
+                    "Xác nhận xóa",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    _dbContext.NhaCungCaps.Remove(selectedSupplier);
+                    _dbContext.SaveChanges();
+                    LoadData();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một nhà cung cấp để xóa.", "Chưa chọn", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
-        private void btnDetail_Click(object sender, RoutedEventArgs e)
+        void btnDetail_Click(object sender, RoutedEventArgs e)
         {
             if (dgNhaCungCap.SelectedItem is QuanLyTauThuyen.Models.NhaCungCap selectedSupplier)
             {
-                MessageBox.Show($"Details:\nName: {selectedSupplier.TenNCC}\nPhone: {selectedSupplier.SDTNCC}\nAddress: {selectedSupplier.DiaChiNCC}");
+                // Mở cửa sổ chi tiết ở chế độ chỉ đọc
+                var detailWindow = new ChiTietNhaCungCap(App.CurrentUserId, _dbContext, selectedSupplier.IdNCC, isReadOnly: true);
+                detailWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một nhà cung cấp để xem chi tiết.", "Chưa chọn", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e)
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
-            // Close the page or navigate back
-            NavigationService?.GoBack();
+            if (dgNhaCungCap.SelectedItem is QuanLyTauThuyen.Models.NhaCungCap selectedSupplier)
+            {
+                var editWindow = new ChiTietNhaCungCap(App.CurrentUserId, _dbContext, selectedSupplier.IdNCC, isReadOnly: false);
+                if (editWindow.ShowDialog() == true)
+                {
+                    LoadData();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một nhà cung cấp để sửa.", "Chưa chọn", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
         }
 
-        private void btnAdd_Click_1(object sender, RoutedEventArgs e)
+        private void txtSearch_TextChanged(object sender, TextChangedEventArgs e)
         {
-            // Navigate to ChiTietNhaCungCap page with current user id
-            var chiTietPage = new ChiTietNhaCungCap(App.CurrentUserId);
-            NavigationService?.Navigate(chiTietPage);
+            if (_searchTimer != null)
+            {
+                _searchTimer.Stop();
+                _searchTimer.Dispose();
+            }
+
+            _searchTimer = new System.Timers.Timer(500); 
+            _searchTimer.Elapsed += (s, args) =>
+            {
+                _searchTimer?.Stop();
+                _searchTimer?.Dispose();
+                _searchTimer = null;
+
+                Dispatcher.Invoke(() =>
+                {
+                    var searchText = txtSearch.Text?.Trim() ?? string.Empty;
+                    if (string.IsNullOrEmpty(searchText))
+                    {
+                        LoadData();
+                        return;
+                    }
+
+                    var data = _dbContext.NhaCungCaps
+                        .Where(ncc => ncc.IdNguoiDung == App.CurrentUserId)
+                        .AsEnumerable()
+                        .Where(ncc =>
+                            ncc.IdNCC.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                            (!string.IsNullOrEmpty(ncc.TenNCC) && ncc.TenNCC.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                        )
+                        .ToList();
+
+                    dgNhaCungCap.ItemsSource = data;
+                });
+            };
+            _searchTimer.AutoReset = false;
+            _searchTimer.Start();
         }
     }
 }

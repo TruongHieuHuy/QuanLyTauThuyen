@@ -39,6 +39,8 @@ namespace QuanLyTauThuyen.View
                 if (passwordBox != null) passwordBox.Password = "123";
             };
 
+
+
             var loginButton = this.FindName("btnLogin") as Button ?? this.FindName("btnDangNhap") as Button;
             if (loginButton == null)
             {
@@ -96,11 +98,13 @@ namespace QuanLyTauThuyen.View
                     var roles = user.VaiTroNguoiDungs.Select(vt => vt.VaiTro.TenVaiTro).ToList();
                     string roleList = string.Join(", ", roles);
 
-                    MessageBox.Show($"Đăng nhập thành công!\nXin chào {user.HoTen}\nVai trò: {roleList}",
-                        "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
-
+                    // Set current user properties
+                    App.CurrentUserId = user.IdNguoiDung;
                     App.Current.Properties["CurrentUser"] = user;
                     App.Current.Properties["CurrentUserRoles"] = roles;
+
+                    MessageBox.Show($"Đăng nhập thành công!\nXin chào {user.HoTen}\nVai trò: {roleList}\nId người dùng: {App.CurrentUserId}",
+                        "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     MainWindow trangChuWindow = new MainWindow();
                     trangChuWindow.DataContext = user;
@@ -111,6 +115,7 @@ namespace QuanLyTauThuyen.View
                 {
                     MessageBox.Show("Mật khẩu không chính xác!", "Lỗi đăng nhập", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+
             }
             catch (Exception ex)
             {

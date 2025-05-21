@@ -14,7 +14,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!--  Header Section  -->
+        <!--  Header  -->
         <TextBlock
             Grid.Row="0"
             Margin="0,10,0,20"
@@ -24,97 +24,30 @@
             Foreground="#333333"
             Text="Quản Lý Thuyền Viên" />
 
-        <!--  Content Section  -->
+        <!--  Content  -->
         <Grid Grid.Row="1" Margin="0,10,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*" />
-                <ColumnDefinition Width="3*" />
-            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-            <!--  Input Form Section  -->
-            <StackPanel Grid.Column="0" Margin="10,0,10,0">
-                <TextBlock
-                    Margin="0,0,0,5"
-                    FontWeight="Bold"
-                    Text="Mã Thuyền Viên:" />
-                <TextBox
-                    Margin="0,0,0,15"
-                    Padding="5"
-                    Text="{Binding MaThuyenVien}" />
+            <!--  Search TextBox  -->
+            <TextBox
+                Name="txtSearch"
+                Grid.Row="0"
+                Width="250"
+                Height="28"
+                Margin="10,0,0,10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                TextChanged="txtSearch_TextChanged"
+                ToolTip="Tìm kiếm thuyền viên..." />
 
-                <TextBlock
-                    Margin="0,0,0,5"
-                    FontWeight="Bold"
-                    Text="Tên Thuyền Viên:" />
-                <TextBox
-                    Margin="0,0,0,15"
-                    Padding="5"
-                    Text="{Binding TenThuyenVien}" />
-
-                <TextBlock
-                    Margin="0,0,0,5"
-                    FontWeight="Bold"
-                    Text="CCCD:" />
-                <TextBox
-                    Margin="0,0,0,15"
-                    Padding="5"
-                    Text="{Binding CCCD}" />
-
-                <TextBlock
-                    Margin="0,0,0,5"
-                    FontWeight="Bold"
-                    Text="Số Điện Thoại:" />
-                <TextBox
-                    Margin="0,0,0,15"
-                    Padding="5"
-                    Text="{Binding SDT}" />
-
-                <TextBlock
-                    Margin="0,0,0,5"
-                    FontWeight="Bold"
-                    Text="Địa Chỉ:" />
-                <TextBox
-                    Margin="0,0,0,15"
-                    Padding="5"
-                    Text="{Binding DiaChi}" />
-
-                <!--  CRUD Buttons  -->
-                <StackPanel
-                    Margin="0,20,0,0"
-                    HorizontalAlignment="Center"
-                    Orientation="Horizontal">
-                    <Button
-                        x:Name="btnAdd"
-                        Width="80"
-                        Margin="5"
-                        Padding="5"
-                        Background="#4CAF50"
-                        Content="Thêm"
-                        Foreground="White" />
-                    <Button
-                        x:Name="btnEdit"
-                        Width="80"
-                        Margin="5"
-                        Padding="5"
-                        Background="#FFC107"
-                        Content="Sửa"
-                        Foreground="White" />
-                    <Button
-                        x:Name="btnDelete"
-                        Width="80"
-                        Margin="5"
-                        Padding="5"
-                        Background="#F44336"
-                        Content="Xóa"
-                        Foreground="White" />
-                </StackPanel>
-            </StackPanel>
-
-            <!--  DataGrid Section  -->
+            <!--  DataGrid  -->
             <DataGrid
-                x:Name="dataGridCrewmembers"
-                Grid.Column="1"
-                Margin="10"
+                Name="dgThuyenVien"
+                Grid.Row="1"
+                Margin="10,0,10,10"
                 AlternatingRowBackground="#F9F9F9"
                 AutoGenerateColumns="False"
                 BorderBrush="#CCCCCC"
@@ -124,16 +57,24 @@
                 <DataGrid.Columns>
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding MaThuyenVien}"
+                        Binding="{Binding IdThuyenVien}"
                         Header="Mã Thuyền Viên" />
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding TenThuyenVien}"
+                        Binding="{Binding HoTenThuyenVien}"
                         Header="Tên Thuyền Viên" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding ChucVu.TenChucVu}"
+                        Header="Chức Vụ" />
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding CCCD}"
                         Header="CCCD" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding NgaySinh, StringFormat=d}"
+                        Header="Ngày Sinh" />
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding SDT}"
@@ -142,8 +83,48 @@
                         Width="*"
                         Binding="{Binding DiaChi}"
                         Header="Địa Chỉ" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding GhiChuThuyenVien}"
+                        Header="Ghi Chú" />
                 </DataGrid.Columns>
             </DataGrid>
+            <!--  Action Buttons  -->
+            <StackPanel
+                Grid.Row="0"
+                Margin="270,0,0,10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Orientation="Horizontal">
+                <Button
+                    Name="btnAdd"
+                    Width="140"
+                    Height="32"
+                    Margin="0,0,5,0"
+                    Click="btnAdd_Click"
+                    Content="Thêm Thuyền Viên" />
+                <Button
+                    Name="btnDetail"
+                    Width="170"
+                    Height="32"
+                    Margin="0,0,5,0"
+                    Click="btnDetail_Click"
+                    Content="Xem Thông Tin Chi Tiết" />
+                <Button
+                    Name="btnEdit"
+                    Width="120"
+                    Height="32"
+                    Margin="0,0,5,0"
+                    Click="btnEdit_Click"
+                    Content="Sửa Thuyền Viên" />
+                <Button
+                    Name="btnDelete"
+                    Width="120"
+                    Height="32"
+                    Click="btnDelete_Click"
+                    Content="Xóa Thuyền Viên" />
+            </StackPanel>
         </Grid>
+
     </Grid>
 </Page>

@@ -21,7 +21,7 @@ namespace QuanLyTauThuyen.Models
         public virtual ChucVu ChucVu { get; set; } = null!;
 
         [MaxLength(20)]
-        public string? CCCD { get; set; } // Unique if not null
+        public string? CCCD { get; set; } 
 
         public DateTime? NgaySinh { get; set; }
 
