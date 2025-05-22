@@ -54,7 +54,9 @@
                 x:Name="txtOwner"
                 Grid.Row="1"
                 Grid.Column="1"
-                Margin="0,5,0,5" />
+                Margin="0,5,0,5"
+                IsReadOnly="True"
+                ToolTip="Chủ tàu được xác định tự động, không thể chỉnh sửa" />
 
             <TextBlock
                 Grid.Row="2"

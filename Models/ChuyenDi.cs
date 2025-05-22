@@ -5,7 +5,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLyTauThuyen.Models
 {
-    // Bảng 3: ChuyenDi (Trip)
     public class ChuyenDi
     {
         [Key]

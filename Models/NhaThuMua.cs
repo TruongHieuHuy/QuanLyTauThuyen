@@ -4,7 +4,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace QuanLyTauThuyen.Models
 {
-    // Bảng 5: NhaThuMua (Buyer)
     public class NhaThuMua
     {
         public int IdNguoiDung { get; set; }

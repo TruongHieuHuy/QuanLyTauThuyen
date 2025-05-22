@@ -5,34 +5,233 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="ChiTietPhieuChi"
-    Width="800"
-    Height="450"
+    Title="Chi tiết phiếu chi"
+    Width="900"
+    Height="650"
+    WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
-    <Grid>
-        <DataGrid
-            x:Name="dgChiTietPhieuChi"
-            Margin="10"
-            AutoGenerateColumns="False"
-            IsReadOnly="True">
-            <DataGrid.Columns>
-                <DataGridTextColumn
-                    Width="200"
-                    Binding="{Binding TenSp}"
-                    Header="Tên SP" />
-                <DataGridTextColumn
-                    Width="100"
-                    Binding="{Binding SoLuong}"
-                    Header="Số lượng" />
-                <DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding DonGia}"
-                    Header="Đơn giá" />
-                <DataGridTextColumn
-                    Width="200"
-                    Binding="{Binding GhiChu}"
-                    Header="Ghi chú" />
-            </DataGrid.Columns>
-        </DataGrid>
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Header  -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            FontSize="22"
+            FontWeight="Bold"
+            Text="THÔNG TIN PHIẾU CHI" />
+
+        <!--  Phiếu Chi Information Fields  -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  Left Column  -->
+            <StackPanel
+                Grid.Row="0"
+                Grid.Column="0"
+                Margin="0,0,10,0">
+                <TextBlock Margin="0,0,0,5" Text="Mã phiếu chi:" />
+                <TextBox
+                    x:Name="txtIdPhieuChi"
+                    Height="25"
+                    IsEnabled="False" />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="0,10,10,0">
+                <TextBlock Margin="0,0,0,5" Text="Chuyến đi:" />
+                <ComboBox
+                    x:Name="cmbChuyenDi"
+                    Height="25"
+                    DisplayMemberPath="IdChuyenDi"
+                    SelectedValuePath="IdChuyenDi" />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Row="2"
+                Grid.Column="0"
+                Margin="0,10,10,0">
+                <TextBlock Margin="0,0,0,5" Text="Ngày lập:" />
+                <DatePicker
+                    x:Name="dpNgayLap"
+                    Width="Auto"
+                    Height="25" />
+            </StackPanel>
+
+            <!--  Right Column  -->
+            <StackPanel
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="10,0,0,0">
+                <TextBlock Margin="0,0,0,5" Text="Tổng tiền:" />
+                <TextBox
+                    x:Name="txtTongTien"
+                    Height="25"
+                    IsReadOnly="True" />
+            </StackPanel>
+
+            <StackPanel
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="10,10,0,0">
+                <TextBlock Margin="0,0,0,5" Text="Ghi chú:" />
+                <TextBox
+                    x:Name="txtGhiChu"
+                    Height="60"
+                    AcceptsReturn="True"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <!--  Item Input Section  -->
+        <GroupBox
+            Grid.Row="2"
+            Padding="10"
+            Header="Thêm sản phẩm vào phiếu chi">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!--  Input Controls  -->
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="0,0,5,0">
+                        <TextBlock Margin="0,0,0,5" Text="Sản phẩm:" />
+                        <ComboBox
+                            x:Name="cmbSanPham"
+                            Height="25"
+                            DisplayMemberPath="TenSanPham"
+                            SelectedValuePath="IdSanPham" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,5,0">
+                        <TextBlock Margin="0,0,0,5" Text="Số lượng:" />
+                        <TextBox
+                            x:Name="txtSoLuong"
+                            Height="25"
+                            PreviewTextInput="NumberValidationTextBox" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Margin="5,0,5,0">
+                        <TextBlock Margin="0,0,0,5" Text="Đơn giá:" />
+                        <TextBox
+                            x:Name="txtDonGia"
+                            Height="25"
+                            PreviewTextInput="NumberValidationTextBox" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        Margin="5,0,0,0"
+                        VerticalAlignment="Bottom">
+                        <Button
+                            x:Name="btnAddItem"
+                            Height="25"
+                            Click="btnAddItem_Click"
+                            Content="Thêm vào phiếu chi" />
+                    </StackPanel>
+                </Grid>
+
+                <!--  Items DataGrid  -->
+                <DataGrid
+                    x:Name="dgDetailExpenditure"
+                    Grid.Row="1"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="False"
+                    SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding SanPham.TenSanPham}"
+                            Header="Tên sản phẩm" />
+                        <DataGridTextColumn
+                            Width="200"
+                            Binding="{Binding SanPham.MoTaSanPham}"
+                            Header="Mô tả" />
+                        <DataGridTextColumn
+                            Width="80"
+                            Binding="{Binding SoLuong}"
+                            Header="Số lượng" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding DonGia, StringFormat=N0}"
+                            Header="Đơn giá" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding ThanhTien, StringFormat=N0}"
+                            Header="Thành tiền" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding GhiChu}"
+                            Header="Ghi chú" />
+                        <DataGridTemplateColumn Width="80" Header="Thao tác">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Click="btnRemoveItem_Click"
+                                        Content="Xóa"
+                                        Tag="{Binding IdChiTietPhieuChi}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+
+        <!--  Buttons  -->
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,15,0,0"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnSave"
+                Width="120"
+                Height="30"
+                Margin="0,0,15,0"
+                Click="btnSave_Click"
+                Content="Lưu phiếu chi" />
+            <Button
+                x:Name="btnCancel"
+                Width="80"
+                Height="30"
+                Click="btnCancel_Click"
+                Content="Hủy" />
+        </StackPanel>
     </Grid>
 </Window>

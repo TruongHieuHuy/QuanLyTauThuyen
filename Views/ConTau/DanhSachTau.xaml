@@ -74,8 +74,8 @@
                 <Button
                     x:Name="btnLicense"
                     Width="90"
-                    Content="Giấy phép của Tàu"
-                    Click="btnLicense_Click" />
+                    Click="btnLicense_Click"
+                    Content="Giấy phép của Tàu" />
 
                 <Button
                     x:Name="btnAddBoat"

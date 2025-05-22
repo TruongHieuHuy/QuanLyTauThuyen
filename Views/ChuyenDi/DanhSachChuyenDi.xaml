@@ -4,65 +4,97 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="DanhSachChuyenDi"
+    Title="Danh Sách Chuyến Đi"
     Background="AliceBlue"
     mc:Ignorable="d">
 
     <Grid Margin="10">
-        <StackPanel Orientation="Vertical">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Header  -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
             <TextBlock
-                Margin="0,0,0,10"
-                FontSize="20"
+                FontSize="24"
                 FontWeight="Bold"
                 Text="Danh Sách Chuyến Đi" />
+            <TextBlock
+                FontSize="14"
+                Foreground="Gray"
+                Text="Quản lý các chuyến đi của tàu" />
+        </StackPanel>
 
-            <DataGrid
-                x:Name="dataGridTrips"
-                Margin="0,0,0,10"
-                AutoGenerateColumns="False"
-                IsReadOnly="True"
-                SelectionMode="Single">
-                <DataGrid.Columns>
-                    <DataGridTextColumn
-                        Width="50"
-                        Binding="{Binding IdChuyenDi}"
-                        Header="ID" />
-                    <DataGridTextColumn
-                        Width="150"
-                        Binding="{Binding NgayDi, StringFormat=dd/MM/yyyy}"
-                        Header="Ngày Đi" />
-                    <DataGridTextColumn
-                        Width="150"
-                        Binding="{Binding NgayVe, StringFormat=dd/MM/yyyy}"
-                        Header="Ngày Về" />
-                    <DataGridTextColumn
-                        Width="150"
-                        Binding="{Binding TrangThai}"
-                        Header="Trạng Thái" />
-                    <DataGridTextColumn
-                        Width="200"
-                        Binding="{Binding ConTau.MaSoTau}"
-                        Header="Tàu" />
-                </DataGrid.Columns>
-            </DataGrid>
+        <!--  DataGrid  -->
+        <DataGrid
+            x:Name="dataGridTrips"
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            AlternatingRowBackground="#F5F5F5"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            IsReadOnly="True"
+            SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="50"
+                    Binding="{Binding IdChuyenDi}"
+                    Header="ID" />
 
-            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                <Button
-                    x:Name="btnAddTrip"
-                    Width="100"
-                    Margin="5"
-                    Content="Thêm" />
-                <Button
-                    x:Name="btnEditTrip"
-                    Width="100"
-                    Margin="5"
-                    Content="Sửa" />
-                <Button
-                    x:Name="btnDeleteTrip"
-                    Width="100"
-                    Margin="5"
-                    Content="Xóa" />
-            </StackPanel>
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding ConTau.SoDangKy}"
+                    Header="Số Đăng Ký Tàu" />
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding ThuyenTruong.HoTenThuyenVien}"
+                    Header="Thuyền Trưởng" />
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding CangXuatBen}"
+                    Header="Cảng Xuất Bến" />
+
+                <DataGridTextColumn
+                    Width="120"
+                    Binding="{Binding NgayXuatBen, StringFormat={}{0:dd/MM/yyyy}}"
+                    Header="Ngày Xuất Bến" />
+
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding TrangThaiChuyenDi}"
+                    Header="Trạng Thái" />
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!--  Buttons  -->
+        <StackPanel
+            Grid.Row="2"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnAddTrip"
+                Width="120"
+                Height="35"
+                Margin="5"
+                Content="Thêm Chuyến Đi"
+                FontWeight="SemiBold" />
+            <Button
+                x:Name="btnEditTrip"
+                Width="120"
+                Height="35"
+                Margin="5"
+                Content="Sửa Chuyến Đi"
+                FontWeight="SemiBold" />
+            <Button
+                x:Name="btnDeleteTrip"
+                Width="120"
+                Height="35"
+                Margin="5"
+                Content="Xóa Chuyến Đi"
+                FontWeight="SemiBold" />
         </StackPanel>
     </Grid>
 </Page>

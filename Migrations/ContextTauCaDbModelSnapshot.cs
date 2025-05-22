@@ -319,9 +319,6 @@ namespace QuanLyTauThuyen.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<int?>("NguoiDungIdNguoiDung")
-                        .HasColumnType("int");
-
                     b.Property<string>("SoDangKy")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -339,8 +336,6 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasKey("IdTau");
 
                     b.HasIndex("IdNguoiDung_ChuTau");
-
-                    b.HasIndex("NguoiDungIdNguoiDung");
 
                     b.HasIndex("SoDangKy")
                         .IsUnique();
@@ -467,9 +462,6 @@ namespace QuanLyTauThuyen.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
-
-                    b.Property<DateTime>("NgayTao")
-                        .HasColumnType("datetime2");
 
                     b.Property<string>("SDT")
                         .HasMaxLength(11)
@@ -837,12 +829,6 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<DateTime?>("NgaySinh")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("NguoiDungIdNguoiDung")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("NguoiDungIdNguoiDung1")
-                        .HasColumnType("int");
-
                     b.Property<string>("SDT")
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
@@ -855,13 +841,7 @@ namespace QuanLyTauThuyen.Migrations
 
                     b.HasIndex("IdChucVu");
 
-                    b.HasIndex("IdNguoiDung_ThuyenVien")
-                        .IsUnique()
-                        .HasFilter("[IdNguoiDung_ThuyenVien] IS NOT NULL");
-
-                    b.HasIndex("NguoiDungIdNguoiDung");
-
-                    b.HasIndex("NguoiDungIdNguoiDung1");
+                    b.HasIndex("IdNguoiDung_ThuyenVien");
 
                     b.ToTable("ThuyenViens");
                 });
@@ -1018,14 +998,10 @@ namespace QuanLyTauThuyen.Migrations
             modelBuilder.Entity("QuanLyTauThuyen.Models.ConTau", b =>
                 {
                     b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "ChuTau")
-                        .WithMany("TauChuTau")
-                        .HasForeignKey("IdNguoiDung_ChuTau")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", null)
                         .WithMany("TauQuanLy")
-                        .HasForeignKey("NguoiDungIdNguoiDung");
+                        .HasForeignKey("IdNguoiDung_ChuTau")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("ChuTau");
                 });
@@ -1122,17 +1098,8 @@ namespace QuanLyTauThuyen.Migrations
                         .IsRequired();
 
                     b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "TaiKhoanNguoiDung")
-                        .WithOne("ThuyenVienInfo")
-                        .HasForeignKey("QuanLyTauThuyen.Models.ThuyenVien", "IdNguoiDung_ThuyenVien")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", null)
-                        .WithMany("ThuyenVienQuanLy")
-                        .HasForeignKey("NguoiDungIdNguoiDung");
-
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", null)
                         .WithMany("ThuyenViens")
-                        .HasForeignKey("NguoiDungIdNguoiDung1");
+                        .HasForeignKey("IdNguoiDung_ThuyenVien");
 
                     b.Navigation("ChucVu");
 
@@ -1185,13 +1152,7 @@ namespace QuanLyTauThuyen.Migrations
                 {
                     b.Navigation("HopDongLaoDongs");
 
-                    b.Navigation("TauChuTau");
-
                     b.Navigation("TauQuanLy");
-
-                    b.Navigation("ThuyenVienInfo");
-
-                    b.Navigation("ThuyenVienQuanLy");
 
                     b.Navigation("ThuyenViens");
 

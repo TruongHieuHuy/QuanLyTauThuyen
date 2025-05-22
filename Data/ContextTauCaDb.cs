@@ -71,6 +71,7 @@ namespace QuanLyTauThuyen.Data
                 .HasIndex(ct => ct.SoDangKy).IsUnique();
             modelBuilder.Entity<ThuyenVien>()
                 .HasIndex(tv => tv.CCCD).IsUnique().HasFilter("[CCCD] IS NOT NULL");
+            
             modelBuilder.Entity<ChucVu>()
                 .HasIndex(cv => cv.TenChucVu).IsUnique();
             modelBuilder.Entity<NhaThuMua>()
@@ -111,11 +112,6 @@ namespace QuanLyTauThuyen.Data
                 .HasOne(vtnd => vtnd.VaiTro)
                 .WithMany(vt => vt.VaiTroNguoiDungs)
                 .HasForeignKey(vtnd => vtnd.IdVaiTro);
-            modelBuilder.Entity<ConTau>()
-                .HasOne(ct => ct.ChuTau)
-                .WithMany(nd => nd.TauChuTau)
-                .HasForeignKey(ct => ct.IdNguoiDung_ChuTau)
-                .OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<GiayPhep>()
                 .HasOne(gp => gp.ConTau)
                 .WithMany(ct => ct.GiayPheps)
@@ -125,11 +121,6 @@ namespace QuanLyTauThuyen.Data
                 .HasOne(tv => tv.ChucVu)
                 .WithMany(cv => cv.ThuyenViens)
                 .HasForeignKey(tv => tv.IdChucVu)
-                .OnDelete(DeleteBehavior.Restrict);
-            modelBuilder.Entity<ThuyenVien>()
-                .HasOne(tv => tv.TaiKhoanNguoiDung)
-                .WithMany(nd => nd.ThuyenVienQuanLy)
-                .HasForeignKey(tv => tv.IdNguoiDung_ThuyenVien)
                 .OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<ChungChi>()
                 .HasOne(cc => cc.ThuyenVien)

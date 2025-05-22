@@ -16,6 +16,7 @@ namespace QuanLyTauThuyen.Views.ConTau
         public ChiTietTau(QuanLyTauThuyen.Models.ConTau boat = null)
         {
             InitializeComponent();
+            txtOwner.IsReadOnly = true;
             if (boat != null)
             {
                 isEditMode = true;
@@ -32,6 +33,8 @@ namespace QuanLyTauThuyen.Views.ConTau
                                         boat.TrangThaiTau == "Sẵn sàng hoạt động" ? 1 : 0;
                 txtArea.Text = boat.VungHoatDong;
                 txtNote.Text = boat.GhiChuTau;
+                // Set owner name if available
+                txtOwner.Text = boat.ChuTau != null ? boat.ChuTau.HoTen : string.Empty;
 
                 // Load image preview if exists
                 if (boat.HinhAnhTau != null && boat.HinhAnhTau.Length > 0)
@@ -52,6 +55,9 @@ namespace QuanLyTauThuyen.Views.ConTau
             {
                 isEditMode = false;
                 Boat = new QuanLyTauThuyen.Models.ConTau();
+                // Set owner name to current user
+                var currentUser = App.Current.Properties["CurrentUser"] as NguoiDung;
+                txtOwner.Text = currentUser != null ? currentUser.HoTen : string.Empty;
             }
         }
 

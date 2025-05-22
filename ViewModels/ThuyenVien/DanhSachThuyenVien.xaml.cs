@@ -32,7 +32,6 @@ namespace QuanLyTauThuyen.Views
             }
 
             LoadThuyenVien();
-            MessageBox.Show($"Tải danh sách thuyền viên của người dùng: {App.CurrentUserId}", "Debug", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void LoadThuyenVien()
@@ -40,7 +39,7 @@ namespace QuanLyTauThuyen.Views
             try
             {
                 var thuyenViens = _dbContext.ThuyenViens
-                    .Include(tv => tv.ChucVu) // Thêm dòng này
+                    .Include(tv => tv.ChucVu) 
                     .Where(tv => tv.IdNguoiDung_ThuyenVien == App.CurrentUserId)
                     .ToList();
                 dgThuyenVien.ItemsSource = thuyenViens;

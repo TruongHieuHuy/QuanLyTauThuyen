@@ -5,6 +5,7 @@ using QuanLyTauThuyen.Models;
 using QuanLyTauThuyen.Views;
 using QuanLyTauThuyen.Views.ChuyenDi;
 using QuanLyTauThuyen.Views.Nha;
+using QuanLyTauThuyen.Views.PhieuThu;
 
 namespace QuanLyTauThuyen
 {
@@ -99,8 +100,7 @@ namespace QuanLyTauThuyen
 
         private void BtnDanhSachPhieu_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Chức năng Danh Sách Phiếu đang được phát triển.",
-                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            NavigateToPage(new DanhSachPhieuThu(), "DabgSSa mua");
         }
 
         private void BtnViTri_Click(object sender, RoutedEventArgs e)

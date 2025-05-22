@@ -102,13 +102,6 @@
                 Click="btnAdd_Click"
                 Content="Thêm mới" />
             <Button
-                Name="btnDetail"
-                Width="100"
-                Height="30"
-                Margin="0,0,10,0"
-                Click="btnDetail_Click"
-                Content="Thông tin chi tiết" />
-            <Button
                 Name="btnEdit"
                 Width="100"
                 Height="30"
