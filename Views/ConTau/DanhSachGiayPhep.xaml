@@ -80,7 +80,6 @@
 
         <!-- Action Buttons -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="btnLamMoi" Content="Làm Mới" Width="80" Margin="5" Click="btnLamMoi_Click"/>
             <Button x:Name="btnThem" Content="Thêm" Width="80" Margin="5" Click="btnThem_Click"/>
             <Button x:Name="btnSua" Content="Sửa" Width="80" Margin="5" Click="btnSua_Click"/>
             <Button x:Name="btnXoa" Content="Xóa" Width="80" Margin="5" Click="btnXoa_Click"/>

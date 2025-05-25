@@ -71,7 +71,7 @@ namespace QuanLyTauThuyen.Views
                     .ToList();
                 cboShip.ItemsSource = _availableShips;
                 cboShip.DisplayMemberPath = "SoDangKy";
-                cboShip.SelectedValuePath = "IdTau";
+                cboShip.SelectedValuePath = "SoDangKy";
 
                 // Load crew members
                 LoadAvailableCrewMembers();

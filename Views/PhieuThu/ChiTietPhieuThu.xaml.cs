@@ -57,7 +57,6 @@ namespace QuanLyTauThuyen.Views.PhieuThu
                 GhiChuChiTietThu = ghiChu
             });
             txtSoLuong.Text = txtDonGia.Text = txtGhiChuChiTiet.Text = string.Empty;
-            UpdateTongTien();
         }
 
         private void btnRemoveItem_Click(object sender, RoutedEventArgs e)
@@ -65,7 +64,6 @@ namespace QuanLyTauThuyen.Views.PhieuThu
             if (dgDetailRevenue.SelectedItem is ChiTietPhieuThuViewModel selected)
             {
                 ChiTietList.Remove(selected);
-                UpdateTongTien();
             }
         }
 
@@ -108,11 +106,6 @@ namespace QuanLyTauThuyen.Views.PhieuThu
             MessageBox.Show("Lưu phiếu thu thành công.");
             this.DialogResult = true;
             this.Close();
-        }
-
-        private void UpdateTongTien()
-        {
-            txtTongTien.Text = ChiTietList.Sum(x => x.ThanhTienThu ?? 0).ToString("N0");
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)

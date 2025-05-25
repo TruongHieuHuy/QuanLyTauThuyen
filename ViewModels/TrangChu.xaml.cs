@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System;
+using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using QuanLyTauThuyen.Models;
@@ -30,6 +32,12 @@ namespace QuanLyTauThuyen
                 btnViTri.Visibility = Visibility.Collapsed;
                 btnSystemSettings.Visibility = Visibility.Collapsed;
 
+                // Also hide quick access buttons by default
+                btnThemChuyenDi.Visibility = Visibility.Collapsed;
+                btnGhiNhatKy.Visibility = Visibility.Collapsed;
+                btnTaoPhieuThu.Visibility = Visibility.Collapsed;
+                btnTaoPhieuChi.Visibility = Visibility.Collapsed;
+
                 if (roles.Contains("Admin"))
                 {
                     btnQuanLyTau.Visibility = Visibility.Visible;
@@ -39,6 +47,12 @@ namespace QuanLyTauThuyen
                     btnDanhSachPhieu.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     btnSystemSettings.Visibility = Visibility.Visible;
+                    
+                    // Show all quick access buttons for admin
+                    btnThemChuyenDi.Visibility = Visibility.Visible;
+                    btnGhiNhatKy.Visibility = Visibility.Visible;
+                    btnTaoPhieuThu.Visibility = Visibility.Visible;
+                    btnTaoPhieuChi.Visibility = Visibility.Visible;
                 }
                 else if (roles.Contains("Người Quản Lý"))
                 {
@@ -50,6 +64,12 @@ namespace QuanLyTauThuyen
                     btnDanhSachPhieu.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     // btnSystemSettings remains hidden
+                    
+                    // Show quick access buttons for managers except system settings
+                    btnThemChuyenDi.Visibility = Visibility.Visible;
+                    btnGhiNhatKy.Visibility = Visibility.Visible;
+                    btnTaoPhieuThu.Visibility = Visibility.Visible;
+                    btnTaoPhieuChi.Visibility = Visibility.Visible;
                 }
                 else if (roles.Contains("Thuyền viên"))
                 {
@@ -57,6 +77,9 @@ namespace QuanLyTauThuyen
                     btnViTri.Visibility = Visibility.Visible;
                     btnThongKe.Visibility = Visibility.Collapsed;
                     // Other buttons remain hidden
+                    
+                    // Show only relevant quick access buttons
+                    btnGhiNhatKy.Visibility = Visibility.Visible;
                 }
             }
         }
@@ -100,7 +123,7 @@ namespace QuanLyTauThuyen
 
         private void BtnDanhSachPhieu_Click(object sender, RoutedEventArgs e)
         {
-            NavigateToPage(new DanhSachPhieuThu(), "DabgSSa mua");
+            NavigateToPage(new DanhSachPhieuThu(), "Danh Sách Phiếu Thu");
         }
 
         private void BtnViTri_Click(object sender, RoutedEventArgs e)
@@ -167,6 +190,95 @@ namespace QuanLyTauThuyen
             
             // Navigate to help center page or show dialog
             MessageBox.Show("Chức năng trung tâm trợ giúp đang được phát triển.", 
+                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // Handler for the Danhmuc button
+        private void BtnDanhmucDoiTac_Click(object sender, RoutedEventArgs e)
+        {
+            NavigateToPage(new DanhSachNhaThuMua(), "Danh Mục và Đối Tác");
+        }
+
+        // Event handlers for the new quick access toolbar buttons
+        
+        private void BtnThemChuyenDi_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var detailWindow = new QuanLyTauThuyen.Views.ChiTietChuyenDi();
+                if (detailWindow.ShowDialog() == true)
+                {
+                    NavigateToPage(new DanhSachChuyenDi(), "Quản Lý Chuyến Đi");
+                    MessageBox.Show("Thêm chuyến đi mới thành công!", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnGhiNhatKy_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Using a sample ID for now
+                int idNhatKyKhaiThac = 1;
+                var nhatKyWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(idNhatKyKhaiThac);
+                if (nhatKyWindow.ShowDialog() == true)
+                {
+                    NavigateToPage(new QuanLyTauThuyen.Views.DanhSachNhatKyKhaiThac(), "Nhật Ký Khai Thác");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnTaoPhieuThu_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var phieuThuWindow = new QuanLyTauThuyen.Views.PhieuThu.ChiTietPhieuThu();
+                if (phieuThuWindow.ShowDialog() == true)
+                {
+                    NavigateToPage(new QuanLyTauThuyen.Views.PhieuThu.DanhSachPhieuThu(), "Danh Sách Phiếu Thu");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnTaoPhieuChi_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Show a message since the PhieuChi module seems to have issues
+                MessageBox.Show("Chức năng tạo phiếu chi đang được hoàn thiện.", 
+                    "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                
+                // When the module is ready, we can uncomment and adapt this code:
+                /*
+                var phieuChiWindow = new QuanLyTauThuyen.Views.PhieuChi.ChiTietPhieuChi();
+                if (phieuChiWindow.ShowDialog() == true)
+                {
+                    NavigateToPage(new QuanLyTauThuyen.Views.PhieuChi.DanhSachPhieuChi(), "Danh Sách Phiếu Chi");
+                }
+                */
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void BtnTimKiemChung_Click(object sender, RoutedEventArgs e)
+        {
+            // This could open a unified search dialog or navigate to a search page
+            MessageBox.Show("Chức năng tìm kiếm chung đang được phát triển.", 
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }

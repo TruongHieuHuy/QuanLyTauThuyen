@@ -42,7 +42,6 @@
                     Width="50"
                     Binding="{Binding IdChuyenDi}"
                     Header="ID" />
-
                 <DataGridTextColumn
                     Width="150"
                     Binding="{Binding ConTau.SoDangKy}"
@@ -65,7 +64,6 @@
                     Width="150"
                     Binding="{Binding TrangThaiChuyenDi}"
                     Header="Trạng Thái" />
-
             </DataGrid.Columns>
         </DataGrid>
 

@@ -103,7 +103,7 @@ namespace QuanLyTauThuyen.View
                     App.Current.Properties["CurrentUser"] = user;
                     App.Current.Properties["CurrentUserRoles"] = roles;
 
-                    MessageBox.Show($"Đăng nhập thành công!\nXin chào {user.HoTen}\nVai trò: {roleList}\nId người dùng: {App.CurrentUserId}",
+                    MessageBox.Show($"Đăng nhập thành công!\nXin chào {user.HoTen}\nVai trò: {roleList}",
                         "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
 
                     MainWindow trangChuWindow = new MainWindow();
