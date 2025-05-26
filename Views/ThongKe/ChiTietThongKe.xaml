@@ -29,173 +29,144 @@
         </Style>
     </Window.Resources>
     
-    <Grid>
+    <Grid Background="#F7F9FB">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" /> <!-- Header -->
+            <RowDefinition Height="Auto" /> <!-- Summary Cards -->
+            <RowDefinition Height="Auto" /> <!-- Trip Details -->
+            <RowDefinition Height="*" />   <!-- Tabs -->
+            <RowDefinition Height="Auto" /> <!-- Footer -->
         </Grid.RowDefinitions>
-        
-        <!-- Header - Thông tin chuyến đi -->
-        <Grid Grid.Row="0" Margin="10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            
-            <StackPanel Grid.Column="0" Orientation="Vertical">
-                <TextBlock x:Name="txtTieuDe" Text="THỐNG KÊ CHI TIẾT CHUYẾN ĐI" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Mã chuyến:" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="txtMaChuyenDi" Text="CD001" Margin="5,5,20,5" />
-                    
-                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Trạng thái:" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="0" Grid.Column="3" x:Name="txtTrangThai" Text="Đã hoàn thành" Foreground="Green" FontWeight="SemiBold" />
-                    
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Tàu:" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="txtTenTau" Text="Tàu ABC" />
-                    
-                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Thuyền trưởng:" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="1" Grid.Column="3" x:Name="txtThuyenTruong" Text="Nguyễn Văn A" />
-                    
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Xuất bến:" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="txtNgayXuatBen" Text="01/01/2023" />
-                    
-                    <TextBlock Grid.Row="2" Grid.Column="2" Text="Cập bến:" FontWeight="SemiBold" />
-                    <TextBlock Grid.Row="2" Grid.Column="3" x:Name="txtNgayCapBen" Text="15/01/2023" />
-                </Grid>
-            </StackPanel>
-            
-            <StackPanel Grid.Column="1" Orientation="Vertical" VerticalAlignment="Center">
-                <ComboBox x:Name="cmbChuyenDi" Width="200" Margin="0,0,0,10" SelectionChanged="cmbChuyenDi_SelectionChanged">
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,20,0,10">
+            <TextBlock Text="THỐNG KÊ CHI TIẾT CHUYẾN ĐI" FontSize="24" FontWeight="Bold" Foreground="#1A237E" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+                <ComboBox x:Name="cmbChuyenDi" Width="220" Margin="0,0,10,0" SelectionChanged="cmbChuyenDi_SelectionChanged">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding MaHienThi}" />
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <TextBlock x:Name="txtThongBaoTrangThai" Text="Chỉ hiển thị thống kê với chuyến đã hoàn thành" 
-                           Foreground="Gray" FontStyle="Italic" TextWrapping="Wrap" Width="200" />
+                <Border Background="#E8F5E9" CornerRadius="10" Padding="8,2" Margin="0,0,0,0">
+                    <TextBlock x:Name="txtTrangThai" Text="Đã hoàn thành" Foreground="#388E3C" FontWeight="Bold"/>
+                </Border>
             </StackPanel>
-        </Grid>
-        
-        <!-- Thông tin tổng quan -->
-        <Grid Grid.Row="1" Margin="10,0,10,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            
-            <Border Grid.Column="0" Background="#E3F2FD" BorderBrush="#BBDEFB" BorderThickness="1" Margin="5" Padding="10" CornerRadius="5">
+        </DockPanel>
+
+        <!-- Summary Cards -->
+        <UniformGrid Grid.Row="1" Columns="4" Margin="20,0,20,20" HorizontalAlignment="Stretch">
+            <Border Background="#E3F2FD" BorderBrush="#90CAF9" BorderThickness="1" CornerRadius="10" Margin="8" Padding="16">
                 <StackPanel>
-                    <TextBlock Text="TỔNG THU" FontWeight="SemiBold" Foreground="#0D47A1" />
-                    <TextBlock x:Name="txtTongThu" Text="0 VNĐ" FontSize="16" FontWeight="Bold" Foreground="#0D47A1" />
-                    <TextBlock x:Name="txtSoPhieuThu" Text="0 phiếu" FontSize="12" Foreground="#1976D2" />
+                    <TextBlock Text="TỔNG THU" FontWeight="SemiBold" Foreground="#1976D2" FontSize="14"/>
+                    <TextBlock x:Name="txtTongThu" Text="0 VNĐ" FontSize="20" FontWeight="Bold" Foreground="#0D47A1"/>
+                    <TextBlock x:Name="txtSoPhieuThu" Text="0 phiếu" FontSize="12" Foreground="#1976D2"/>
                 </StackPanel>
             </Border>
-            
-            <Border Grid.Column="1" Background="#FFEBEE" BorderBrush="#FFCDD2" BorderThickness="1" Margin="5" Padding="10" CornerRadius="5">
+            <Border Background="#FFEBEE" BorderBrush="#FFCDD2" BorderThickness="1" CornerRadius="10" Margin="8" Padding="16">
                 <StackPanel>
-                    <TextBlock Text="TỔNG CHI" FontWeight="SemiBold" Foreground="#B71C1C" />
-                    <TextBlock x:Name="txtTongChi" Text="0 VNĐ" FontSize="16" FontWeight="Bold" Foreground="#B71C1C" />
-                    <TextBlock x:Name="txtSoPhieuChi" Text="0 phiếu" FontSize="12" Foreground="#C62828" />
+                    <TextBlock Text="TỔNG CHI" FontWeight="SemiBold" Foreground="#D32F2F" FontSize="14"/>
+                    <TextBlock x:Name="txtTongChi" Text="0 VNĐ" FontSize="20" FontWeight="Bold" Foreground="#B71C1C"/>
+                    <TextBlock x:Name="txtSoPhieuChi" Text="0 phiếu" FontSize="12" Foreground="#C62828"/>
                 </StackPanel>
             </Border>
-            
-            <Border Grid.Column="2" Background="#E8F5E9" BorderBrush="#C8E6C9" BorderThickness="1" Margin="5" Padding="10" CornerRadius="5">
+            <Border Background="#E8F5E9" BorderBrush="#A5D6A7" BorderThickness="1" CornerRadius="10" Margin="8" Padding="16">
                 <StackPanel>
-                    <TextBlock Text="LỢI NHUẬN" FontWeight="SemiBold" Foreground="#1B5E20" />
-                    <TextBlock x:Name="txtLoiNhuan" Text="0 VNĐ" FontSize="16" FontWeight="Bold" Foreground="#1B5E20" />
-                    <TextBlock x:Name="txtPhanTramLoiNhuan" Text="0%" FontSize="12" Foreground="#2E7D32" />
+                    <TextBlock Text="LỢI NHUẬN" FontWeight="SemiBold" Foreground="#388E3C" FontSize="14"/>
+                    <TextBlock x:Name="txtLoiNhuan" Text="0 VNĐ" FontSize="20" FontWeight="Bold" Foreground="#1B5E20"/>
+                    <TextBlock x:Name="txtPhanTramLoiNhuan" Text="0%" FontSize="12" Foreground="#2E7D32"/>
                 </StackPanel>
             </Border>
-            
-            <Border Grid.Column="3" Background="#FFF8E1" BorderBrush="#FFECB3" BorderThickness="1" Margin="5" Padding="10" CornerRadius="5">
+            <Border Background="#FFF8E1" BorderBrush="#FFE082" BorderThickness="1" CornerRadius="10" Margin="8" Padding="16">
                 <StackPanel>
-                    <TextBlock Text="THỦY SẢN KHAI THÁC" FontWeight="SemiBold" Foreground="#E65100" />
-                    <TextBlock x:Name="txtTongSanLuong" Text="0 kg" FontSize="16" FontWeight="Bold" Foreground="#E65100" />
-                    <TextBlock x:Name="txtSoLoaiThuySan" Text="0 loài" FontSize="12" Foreground="#EF6C00" />
+                    <TextBlock Text="THỦY SẢN KHAI THÁC" FontWeight="SemiBold" Foreground="#FFA000" FontSize="14"/>
+                    <TextBlock x:Name="txtTongSanLuong" Text="0 kg" FontSize="20" FontWeight="Bold" Foreground="#E65100"/>
+                    <TextBlock x:Name="txtSoLoaiThuySan" Text="0 loài" FontSize="12" Foreground="#EF6C00"/>
                 </StackPanel>
             </Border>
-        </Grid>
-        
-        <!-- Tab Control chứa các loại báo cáo -->
-        <TabControl Grid.Row="2" Margin="10,0,10,10">
+        </UniformGrid>
+
+        <!-- Trip Details -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10" Margin="20,0,20,20" Padding="20" BorderBrush="#E0E0E0" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Vertical" Margin="0,0,20,0">
+                    <TextBlock Text="Mã chuyến:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtMaChuyenDi" Text="" Margin="0,0,0,10"/>
+                    <TextBlock Text="Tàu:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtTenTau" Text="Tàu ABC" Margin="0,0,0,10"/>
+                    <TextBlock Text="Xuất bến:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtNgayXuatBen" Text="01/01/2023"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Vertical">
+                    <TextBlock Text="Trạng thái:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtTrangThai2" Text="Đã hoàn thành" Foreground="Green" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                    <TextBlock Text="Thuyền trưởng:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtThuyenTruong" Text="Nguyễn Văn A" Margin="0,0,0,10"/>
+                    <TextBlock Text="Cập bến:" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="txtNgayCapBen" Text="15/01/2023"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Tabs for details -->
+        <TabControl Grid.Row="3" Margin="20,0,20,20">
             <TabItem Header="Phiếu Thu">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,5">
-                        <Button x:Name="btnXemChiTietPhieuThu" Content="Xem Chi Tiết" Click="btnXemChiTietPhieuThu_Click"/>
+                        <Button x:Name="btnXemChiTietPhieuThu" Content="Xem Chi Tiết" />
                     </StackPanel>
-                    
-                    <DataGrid Grid.Row="1" x:Name="dgPhieuThu" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid Grid.Row="1" x:Name="dgPhieuThu" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Mã Phiếu" Binding="{Binding IdPhieuThu}" Width="Auto" />
                             <DataGridTextColumn Header="Ngày Lập" Binding="{Binding NgayLapPhieuThu, StringFormat={}{0:dd/MM/yyyy}}" Width="Auto" />
                             <DataGridTextColumn Header="Số Hóa Đơn" Binding="{Binding SoHoaDonThu}" Width="Auto" />
-                            <DataGridTextColumn Header="Tổng Tiền" Binding="{Binding TongTienThu, StringFormat={}{0:#,##0} VNĐ}" Width="*" />
+                            <DataGridTextColumn Header="Tổng Tiền" Binding="{Binding TongTienThu, StringFormat={}{0:###0} VNĐ}" Width="*" />
                             <DataGridTextColumn Header="Trạng Thái" Binding="{Binding TrangThaiPhieuThu}" Width="Auto" />
                             <DataGridTextColumn Header="Ghi Chú" Binding="{Binding GhiChuPhieuThu}" Width="*" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
-            
             <TabItem Header="Phiếu Chi">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,5">
-                        <Button x:Name="btnXemChiTietPhieuChi" Content="Xem Chi Tiết" Click="btnXemChiTietPhieuChi_Click"/>
+                        <Button x:Name="btnXemChiTietPhieuChi" Content="Xem Chi Tiết"/>
                     </StackPanel>
-                    
-                    <DataGrid Grid.Row="1" x:Name="dgPhieuChi" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid Grid.Row="1" x:Name="dgPhieuChi" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Mã Phiếu" Binding="{Binding IdPhieuChi}" Width="Auto" />
                             <DataGridTextColumn Header="Ngày Lập" Binding="{Binding NgayLapPhieuChi, StringFormat={}{0:dd/MM/yyyy}}" Width="Auto" />
                             <DataGridTextColumn Header="Lý Do Chi" Binding="{Binding LyDoChi}" Width="*" />
                             <DataGridTextColumn Header="Số Hóa Đơn" Binding="{Binding SoHoaDonChi}" Width="Auto" />
-                            <DataGridTextColumn Header="Tổng Tiền" Binding="{Binding TongTienChi, StringFormat={}{0:#,##0} VNĐ}" Width="*" />
+                            <DataGridTextColumn Header="Tổng Tiền" Binding="{Binding TongTienChi, StringFormat={}VNĐ}" Width="*" />
                             <DataGridTextColumn Header="Trạng Thái" Binding="{Binding TrangThaiPhieuChi}" Width="Auto" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
-            
             <TabItem Header="Thủy Sản Khai Thác">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,5">
-                        <Button x:Name="btnXemChiTietNhatKy" Content="Xem Nhật Ký" Click="btnXemChiTietNhatKy_Click"/>
+                        <Button x:Name="btnXemChiTietNhatKy" Content="Xem Nhật Ký" />
                     </StackPanel>
-                    
-                    <DataGrid Grid.Row="1" x:Name="dgThuySan" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid Grid.Row="1" x:Name="dgThuySan" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Tên Thủy Sản" Binding="{Binding TenThuySan}" Width="*" />
                             <DataGridTextColumn Header="Sản Lượng (kg)" Binding="{Binding SanLuong}" Width="Auto" />
@@ -205,17 +176,14 @@
                     </DataGrid>
                 </Grid>
             </TabItem>
-            
             <TabItem Header="Thuyền Viên">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    
                     <TextBlock Grid.Row="0" Text="Danh sách thuyền viên tham gia chuyến đi:" Margin="0,5,0,10" />
-                    
-                    <DataGrid Grid.Row="1" x:Name="dgThuyenVien" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid Grid.Row="1" x:Name="dgThuyenVien" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,10,0,0">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Họ Tên" Binding="{Binding HoTenThuyenVien}" Width="*" />
                             <DataGridTextColumn Header="Chức Vụ" Binding="{Binding TenChucVu}" Width="Auto" />
@@ -226,21 +194,18 @@
                     </DataGrid>
                 </Grid>
             </TabItem>
-            
             <TabItem Header="Biểu Đồ Thống Kê">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    
-                    <ComboBox Grid.Row="0" x:Name="cmbLoaiBieuDo" SelectedIndex="0" Margin="0,10,0,10" Width="200" HorizontalAlignment="Left" SelectionChanged="cmbLoaiBieuDo_SelectionChanged">
+                    <ComboBox Grid.Row="0" x:Name="cmbLoaiBieuDo" SelectedIndex="0" Margin="0,10,0,10" Width="220" HorizontalAlignment="Left">
                         <ComboBoxItem Content="Thu - Chi - Lợi nhuận" />
                         <ComboBoxItem Content="Sản lượng theo loại thủy sản" />
                         <ComboBoxItem Content="Doanh thu theo loại thủy sản" />
                     </ComboBox>
-                    
-                    <lvc:CartesianChart Grid.Row="1" x:Name="chartThongKe">
+                    <lvc:CartesianChart Grid.Row="1" x:Name="chartThongKe" Margin="0,10,0,0">
                         <lvc:CartesianChart.Series>
                             <lvc:ColumnSeries Title="Thu" Values="{Binding ThuValues}" />
                             <lvc:ColumnSeries Title="Chi" Values="{Binding ChiValues}" />
@@ -256,12 +221,12 @@
                 </Grid>
             </TabItem>
         </TabControl>
-        
-        <!-- Footer buttons -->
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <Button x:Name="btnXuatPDF" Content="Xuất PDF" Click="btnXuatPDF_Click" />
-            <Button x:Name="btnInBaoCao" Content="In Báo Cáo" Click="btnInBaoCao_Click" />
-            <Button x:Name="btnDong" Content="Đóng" Click="btnDong_Click" />
+
+        <!-- Footer -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,20,20">
+            <Button x:Name="btnXuatPDF" Content="Xuất PDF"  />
+            <Button x:Name="btnInBaoCao" Content="In Báo Cáo" />
+            <Button x:Name="btnDong" Content="Đóng" />
         </StackPanel>
     </Grid>
 </Window>

@@ -5,10 +5,70 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:QuanLyTauThuyen.Views"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="600" d:DesignWidth="1000"
       Title="DanhSachThongKe">
+    <Page.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="MinWidth" Value="80" />
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,5,0,5" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+    <Grid Background="#F7F9FB">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /> <!-- Header -->
+            <RowDefinition Height="Auto" /> <!-- Filters -->
+            <RowDefinition Height="*" />   <!-- DataGrid -->
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="DANH SÁCH THỐNG KÊ CHUYẾN ĐI" FontSize="24" FontWeight="Bold" Foreground="#1A237E" Margin="20,20,0,10"/>
+
+        <!-- Filters -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20,0,20,10" VerticalAlignment="Center">
+            <TextBlock Text="Chuyến đi:" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbChuyenDi" Width="180" DisplayMemberPath="MaHienThi" SelectedValuePath="IdChuyenDi"/>
+            <TextBlock Text="Tàu:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox x:Name="cmbTau" Width="180" DisplayMemberPath="TenTau" SelectedValuePath="IdTau"/>
+            <TextBlock Text="Trạng thái:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox x:Name="cmbTrangThai" Width="140">
+                <ComboBoxItem Content="Tất cả"/>
+                <ComboBoxItem Content="Đã hoàn thành"/>
+                <ComboBoxItem Content="Đang thực hiện"/>
+                <ComboBoxItem Content="Đã hủy"/>
+            </ComboBox>
+            <Button x:Name="btnLoc" Content="Lọc"/>
+            <Button x:Name="btnLamMoi" Content="Làm mới"/>
+        </StackPanel>
+
+        <!-- DataGrid -->
+        <Border Grid.Row="2" Margin="20,0,20,20" Background="White" CornerRadius="10" BorderBrush="#E0E0E0" BorderThickness="1">
+            <DataGrid x:Name="dgThongKe" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Margin="0" 
+                      SelectionMode="Single" SelectionUnit="FullRow" 
+                      RowHeight="38" FontSize="15">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã chuyến" Binding="{Binding MaHienThi}" Width="120"/>
+                    <DataGridTextColumn Header="Tàu" Binding="{Binding TenTau}" Width="150"/>
+                    <DataGridTextColumn Header="Thuyền trưởng" Binding="{Binding TenThuyenTruong}" Width="150"/>
+                    <DataGridTextColumn Header="Xuất bến" Binding="{Binding NgayXuatBen, StringFormat={}{0:dd/MM/yyyy}}" Width="110"/>
+                    <DataGridTextColumn Header="Cập bến" Binding="{Binding NgayCapBen, StringFormat={}{0:dd/MM/yyyy}}" Width="110"/>
+                    <DataGridTextColumn Header="Tổng thu" Binding="{Binding TongThu, StringFormat={}{0:#,##0} VNĐ}" Width="120"/>
+                    <DataGridTextColumn Header="Tổng chi" Binding="{Binding TongChi, StringFormat={}{0:#,##0} VNĐ}" Width="120"/>
+                    <DataGridTextColumn Header="Lợi nhuận" Binding="{Binding LoiNhuan, StringFormat={}{0:#,##0} VNĐ}" Width="120"/>
+                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="110"/>
+                    <DataGridTemplateColumn Header="" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Xem chi tiết" Command="{Binding DataContext.XemChiTietCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}" CommandParameter="{Binding}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </Page>
