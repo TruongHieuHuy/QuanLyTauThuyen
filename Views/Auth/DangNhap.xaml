@@ -77,10 +77,10 @@
                     Name="txtPassword"
                     Width="250"
                     Height="30"
-                    Margin="150,88,0,0"
+                    Margin="150,0,0,0"
                     Padding="5"
                     HorizontalAlignment="Left"
-                    VerticalAlignment="Top"
+                    VerticalAlignment="Center"
                     ToolTip="Nhập mật khẩu của bạn" />
 
                 <TextBlock

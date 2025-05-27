@@ -49,31 +49,34 @@
                 Grid.Row="1"
                 Grid.Column="0"
                 VerticalAlignment="Center"
-                Text="Chủ Tàu:" />
+                Text="Chủ Tàu :" />
             <TextBox
-                x:Name="txtOwner"
+                x:Name="txtOwnerId"
                 Grid.Row="1"
                 Grid.Column="1"
                 Margin="0,5,0,5"
-                IsReadOnly="True"
-                ToolTip="Chủ tàu được xác định tự động, không thể chỉnh sửa" />
+                ToolTip="Nhập mã hoặc tên chủ tàu (chuỗi)" />
 
             <TextBlock
                 Grid.Row="2"
                 Grid.Column="0"
                 VerticalAlignment="Center"
                 Text="Nghề:" />
-            <TextBox
+            <ComboBox
                 x:Name="txtType"
                 Grid.Row="2"
                 Grid.Column="1"
-                Margin="0,5,0,5" />
+                Margin="0,5,0,5">
+                <ComboBoxItem Content="Lưới chày" />
+                <ComboBoxItem Content="Lưới cào" />
+                <ComboBoxItem Content="Cần câu" />
+            </ComboBox>
 
             <TextBlock
                 Grid.Row="3"
                 Grid.Column="0"
                 VerticalAlignment="Center"
-                Text="Công Suất Máy:" />
+                Text="Công Suất Máy (HP):" />
             <TextBox
                 x:Name="txtCapacity"
                 Grid.Row="3"
@@ -84,7 +87,7 @@
                 Grid.Row="4"
                 Grid.Column="0"
                 VerticalAlignment="Center"
-                Text="Chiều Dài (m):" />
+                Text="Chiều Dài (Mét):" />
             <TextBox
                 x:Name="txtLength"
                 Grid.Row="4"

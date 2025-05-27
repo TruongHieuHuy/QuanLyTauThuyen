@@ -57,6 +57,11 @@ namespace QuanLyTauThuyen.Data
         public DbSet<ChiTietNhatKyKhaiThac> ChiTietNhatKyKhaiThacs { get; set; } = null!;
         public DbSet<ChungChi> ChungChis { get; set; } = null!;
         public DbSet<HopDongLaoDong> HopDongLaoDongs { get; set; } = null!;
+        // Pseudocode:
+        // 1. Locate the list of DbSet properties in the ContextTauCaDb class.
+        // 2. Insert a new DbSet property named ConTaus of type ConTau.
+        // 3. Ensure the property is set to null! to match existing style.
+        // 4. Save and close the file.
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -71,7 +76,12 @@ namespace QuanLyTauThuyen.Data
                 .HasIndex(ct => ct.SoDangKy).IsUnique();
             modelBuilder.Entity<ThuyenVien>()
                 .HasIndex(tv => tv.CCCD).IsUnique().HasFilter("[CCCD] IS NOT NULL");
-            
+            // Pseudocode:
+            // 1. Open ContextTauCaDb class file.
+            // 2. 
+            // 3. Save and close the file.
+
+
             modelBuilder.Entity<ChucVu>()
                 .HasIndex(cv => cv.TenChucVu).IsUnique();
             modelBuilder.Entity<NhaThuMua>()
@@ -131,7 +141,7 @@ namespace QuanLyTauThuyen.Data
                 .HasOne(cd => cd.ConTau)
                 .WithMany(ct => ct.ChuyenDis)
                 .HasForeignKey(cd => cd.IdTau)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.SetNull);
             modelBuilder.Entity<ChuyenDi>()
                 .HasOne(cd => cd.ThuyenTruong)
                 .WithMany()

@@ -69,22 +69,6 @@
                         Header="Chức Vụ" />
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding CCCD}"
-                        Header="CCCD" />
-                    <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding NgaySinh, StringFormat=d}"
-                        Header="Ngày Sinh" />
-                    <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding SDT}"
-                        Header="Số Điện Thoại" />
-                    <DataGridTextColumn
-                        Width="*"
-                        Binding="{Binding DiaChi}"
-                        Header="Địa Chỉ" />
-                    <DataGridTextColumn
-                        Width="*"
                         Binding="{Binding GhiChuThuyenVien}"
                         Header="Ghi Chú" />
                 </DataGrid.Columns>

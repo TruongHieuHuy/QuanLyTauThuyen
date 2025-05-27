@@ -249,7 +249,7 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<string>("GhiChuChuyenDi")
                         .HasColumnType("ntext");
 
-                    b.Property<int>("IdTau")
+                    b.Property<int?>("IdTau")
                         .HasColumnType("int");
 
                     b.Property<int?>("IdThuyenTruong")
@@ -303,7 +303,7 @@ namespace QuanLyTauThuyen.Migrations
                     b.Property<byte[]>("HinhAnhTau")
                         .HasColumnType("varbinary(max)");
 
-                    b.Property<int>("IdNguoiDung_ChuTau")
+                    b.Property<int>("IdNguoiDung")
                         .HasColumnType("int");
 
                     b.Property<int?>("NamDong")
@@ -324,6 +324,11 @@ namespace QuanLyTauThuyen.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("TenChuTau")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("TrangThaiTau")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -335,7 +340,7 @@ namespace QuanLyTauThuyen.Migrations
 
                     b.HasKey("IdTau");
 
-                    b.HasIndex("IdNguoiDung_ChuTau");
+                    b.HasIndex("IdNguoiDung");
 
                     b.HasIndex("SoDangKy")
                         .IsUnique();
@@ -982,8 +987,7 @@ namespace QuanLyTauThuyen.Migrations
                     b.HasOne("QuanLyTauThuyen.Models.ConTau", "ConTau")
                         .WithMany("ChuyenDis")
                         .HasForeignKey("IdTau")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("QuanLyTauThuyen.Models.ThuyenVien", "ThuyenTruong")
                         .WithMany()
@@ -997,13 +1001,13 @@ namespace QuanLyTauThuyen.Migrations
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.ConTau", b =>
                 {
-                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "ChuTau")
+                    b.HasOne("QuanLyTauThuyen.Models.NguoiDung", "NguoiDung")
                         .WithMany("TauQuanLy")
-                        .HasForeignKey("IdNguoiDung_ChuTau")
+                        .HasForeignKey("IdNguoiDung")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("ChuTau");
+                    b.Navigation("NguoiDung");
                 });
 
             modelBuilder.Entity("QuanLyTauThuyen.Models.GiayPhep", b =>

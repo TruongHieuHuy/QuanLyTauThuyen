@@ -10,11 +10,10 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdChuyenDi { get; set; }
 
-        [Required]
-        public int IdTau { get; set; }
+        public int? IdTau { get; set; }
 
         [ForeignKey(nameof(IdTau))]
-        public virtual ConTau ConTau { get; set; } = null!;
+        public virtual ConTau? ConTau { get; set; } = null!;
 
         public int? IdThuyenTruong { get; set; }
 

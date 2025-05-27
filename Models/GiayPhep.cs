@@ -29,8 +29,8 @@ namespace QuanLyTauThuyen.Models
         public DateTime NgayCap { get; set; }
         public DateTime? NgayHetHan { get; set; }
 
-        [Column(TypeName = "varchar(max)")]
-        public string? HinhAnh { get; set; }
+        [Column(TypeName = "varbinary(max)")]
+        public byte[]? HinhAnh { get; set; }
 
         [Column(TypeName = "ntext")]
         public string? MoTaGiayPhep { get; set; }

@@ -67,7 +67,7 @@ namespace QuanLyTauThuyen.Views
             {
                 // Load ships owned by current user
                 _availableShips = _dbContext.ConTaus
-                    .Where(t => t.IdNguoiDung_ChuTau == _currentUserId)
+                    .Where(t => t.IdNguoiDung == _currentUserId)
                     .ToList();
                 cboShip.ItemsSource = _availableShips;
                 cboShip.DisplayMemberPath = "SoDangKy";

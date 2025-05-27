@@ -12,6 +12,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using QuanLyTauThuyen.Models;
+using QuanLyTauThuyen.Data;
 
 namespace QuanLyTauThuyen.Views.ConTau
 {
@@ -20,9 +22,36 @@ namespace QuanLyTauThuyen.Views.ConTau
     /// </summary>
     public partial class DanhSachGiayPhep : Window
     {
+        private readonly int _idTau;
+        private readonly ContextTauCaDb _dbContext;
+        private readonly List<string> _requiredLicenses = new()
+        {
+            "Giấy chứng nhận đăng ký tàu cá",
+            "Giấy phép khai thác thủy sản",
+            "Giấy phép khai thác", // allow both for flexibility
+            "Giấy chứng nhận an toàn kỹ thuật tàu cá",
+            "Giấy chứng nhận vệ sinh an toàn thực phẩm"
+        };
+
         public DanhSachGiayPhep(int idTau)
         {
             InitializeComponent();
+            _idTau = idTau;
+            _dbContext = new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
+            UpdateLicenseChecklist();
+        }
+
+        private void UpdateLicenseChecklist()
+        {
+            var licenses = _dbContext.GiayPheps.Where(gp => gp.IdTau == _idTau).ToList();
+            // 1. Giấy chứng nhận đăng ký tàu cá
+            txtCheck_DangKyTauCa.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("đăng ký tàu cá", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
+            // 2. Giấy phép khai thác thủy sản (or Giấy phép khai thác)
+            txtCheck_KhaiThac.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("khai thác", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
+            // 3. Giấy chứng nhận an toàn kỹ thuật tàu cá
+            txtCheck_AnToanKyThuat.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("an toàn kỹ thuật", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
+            // 4. Giấy chứng nhận vệ sinh an toàn thực phẩm
+            txtCheck_VeSinhATTP.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("vệ sinh an toàn thực phẩm", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
         }
 
         private void btnThem_Click(object sender, RoutedEventArgs e)

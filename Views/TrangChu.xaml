@@ -78,7 +78,6 @@
                 </Grid>
             </Border>
 
-            <!--  Quick Access Toolbar  -->
             <Border
                 Height="60"
                 Margin="0,60,0,0"

@@ -40,15 +40,14 @@
                 SelectionChanged="dataGridBoats_SelectionChanged"
                 SelectionMode="Single">
                 <DataGrid.Columns>
-
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding SoDangKy}"
                         Header="Mã Tàu" />
                     <DataGridTextColumn
                         Width="*"
-                        Binding="{Binding ChuTau.HoTen}"
-                        Header="Chủ Tàu" />
+                        Binding="{Binding TenChuTau}"
+                        Header="Chủ Tàu " />
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding Nghe}"
@@ -60,7 +59,26 @@
                     <DataGridTextColumn
                         Width="*"
                         Binding="{Binding TrangThaiTau}"
-                        Header="Trạng Thái" />
+                        Header="Trạng Thái">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding TrangThaiTau}" Value="Đang hoạt động">
+                                        <Setter Property="Foreground" Value="Green" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding TrangThaiTau}" Value="Sẵn sàng hoạt động">
+                                        <Setter Property="Foreground" Value="Blue" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding TrangThaiTau}" Value="Đang bảo trì">
+                                        <Setter Property="Foreground" Value="Orange" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding TrangThaiTau}" Value="Ngừng hoạt động">
+                                        <Setter Property="Foreground" Value="Red" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -70,12 +88,6 @@
                 Margin="0,0,0,10"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal">
-
-                <Button
-                    x:Name="btnLicense"
-                    Width="90"
-                    Click="btnLicense_Click"
-                    Content="Giấy phép của Tàu" />
 
                 <Button
                     x:Name="btnAddBoat"
@@ -103,5 +115,17 @@
                     Content="Xóa" />
             </StackPanel>
         </Grid>
+
+        <!--  License Button in bottom left  -->
+        <Button
+            x:Name="btnLicense"
+            Grid.Row="1"
+            Width="130"
+            Height="30"
+            Margin="10,0,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Bottom"
+            Click="btnLicense_Click"
+            Content="Giấy phép của Tàu" />
     </Grid>
 </Page>

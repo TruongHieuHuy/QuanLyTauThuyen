@@ -33,7 +33,7 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                 var userTrips = _dbContext.ChuyenDis
                     .Include(c => c.ConTau)
                     .Include(c => c.ThuyenTruong)
-                    .Where(c => c.ConTau.IdNguoiDung_ChuTau == currentUserId)
+                    .Where(c => c.ConTau.IdNguoiDung == currentUserId)
                     .OrderByDescending(c => c.NgayXuatBen)
                     .ToList();
 

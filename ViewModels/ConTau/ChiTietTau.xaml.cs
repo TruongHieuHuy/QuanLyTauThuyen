@@ -16,12 +16,12 @@ namespace QuanLyTauThuyen.Views.ConTau
         public ChiTietTau(QuanLyTauThuyen.Models.ConTau boat = null)
         {
             InitializeComponent();
-            txtOwner.IsReadOnly = true;
             if (boat != null)
             {
                 isEditMode = true;
                 Boat = boat;
                 txtSoDangKy.Text = boat.SoDangKy;
+                txtOwnerId.Text = boat.TenChuTau;
                 txtType.Text = boat.Nghe;
                 txtCapacity.Text = boat.CongSuatMay;
                 txtLength.Text = boat.ChieuDai?.ToString() ?? "";
@@ -33,8 +33,6 @@ namespace QuanLyTauThuyen.Views.ConTau
                                         boat.TrangThaiTau == "Sẵn sàng hoạt động" ? 1 : 0;
                 txtArea.Text = boat.VungHoatDong;
                 txtNote.Text = boat.GhiChuTau;
-                // Set owner name if available
-                txtOwner.Text = boat.ChuTau != null ? boat.ChuTau.HoTen : string.Empty;
 
                 // Load image preview if exists
                 if (boat.HinhAnhTau != null && boat.HinhAnhTau.Length > 0)
@@ -55,9 +53,6 @@ namespace QuanLyTauThuyen.Views.ConTau
             {
                 isEditMode = false;
                 Boat = new QuanLyTauThuyen.Models.ConTau();
-                // Set owner name to current user
-                var currentUser = App.Current.Properties["CurrentUser"] as NguoiDung;
-                txtOwner.Text = currentUser != null ? currentUser.HoTen : string.Empty;
             }
         }
 
@@ -87,12 +82,14 @@ namespace QuanLyTauThuyen.Views.ConTau
             // Validate required fields
             if (string.IsNullOrWhiteSpace(txtSoDangKy.Text) ||
                 string.IsNullOrWhiteSpace(txtType.Text) ||
-                string.IsNullOrWhiteSpace(txtCapacity.Text))
+                string.IsNullOrWhiteSpace(txtCapacity.Text) ||
+                string.IsNullOrWhiteSpace(txtOwnerId.Text))
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin bắt buộc!", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             Boat.SoDangKy = txtSoDangKy.Text.Trim();
+            Boat.TenChuTau = txtOwnerId.Text.Trim();
             Boat.Nghe = txtType.Text.Trim();
             Boat.CongSuatMay = txtCapacity.Text.Trim();
             Boat.ChieuDai = decimal.TryParse(txtLength.Text, out var chieuDai) ? chieuDai : null;

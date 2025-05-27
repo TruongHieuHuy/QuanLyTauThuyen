@@ -1,7 +1,9 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
 using System.Text;
 
 namespace QuanLyTauThuyen.Models
@@ -16,9 +18,8 @@ namespace QuanLyTauThuyen.Models
         public string SoDangKy { get; set; } = null!;
 
         [Required]
-        public int IdNguoiDung_ChuTau { get; set; }
-        [ForeignKey(nameof(IdNguoiDung_ChuTau))]
-        public virtual NguoiDung ChuTau { get; set; } = null!;
+        [MaxLength(100)]
+        public string TenChuTau { get; set; } = null!;
 
         [MaxLength(255)]
         public string? Nghe { get; set; }
@@ -47,6 +48,12 @@ namespace QuanLyTauThuyen.Models
         [MaxLength(255)]
         public string? GhiChuTau { get; set; }
 
+        // Thêm trường để lưu user đã thêm tàu
+        public int IdNguoiDung { get; set; }
+
+        [ForeignKey(nameof(IdNguoiDung))]
+        public NguoiDung NguoiDung { get; set; }
+
         public string LoaiHinhThuc
         {
             get
@@ -61,20 +68,22 @@ namespace QuanLyTauThuyen.Models
         public virtual ICollection<GiayPhep> GiayPheps { get; set; } = new List<GiayPhep>();
 
         public void SetHinhAnhTauFromString(string base64String)
-{
-    if (!string.IsNullOrEmpty(base64String))
-    {
-        HinhAnhTau = Convert.FromBase64String(base64String);
-    }
-    else
-    {
-        HinhAnhTau = null;
-    }
-}
+        {
+            if (!string.IsNullOrEmpty(base64String))
+            {
+                HinhAnhTau = Convert.FromBase64String(base64String);
+            }
+            else
+            {
+                HinhAnhTau = null;
+            }
+        }
 
-public string? GetHinhAnhTauAsString()
-{
-    return HinhAnhTau != null ? Convert.ToBase64String(HinhAnhTau) : null;
-}
+        public string? GetHinhAnhTauAsString()
+        {
+            return HinhAnhTau != null ? Convert.ToBase64String(HinhAnhTau) : null;
+        }
+
+
     }
 }

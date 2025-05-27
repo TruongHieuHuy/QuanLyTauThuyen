@@ -1,0 +1,171 @@
+﻿<Page
+    x:Class="QuanLyTauThuyen.Views.ThuyenVien.DanhSachChungChi"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ThuyenVien"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="DanhSachChungChi"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Background="AliceBlue"
+    mc:Ignorable="d">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Margin="0,0,0,20"
+            HorizontalAlignment="Center"
+            FontSize="22"
+            FontWeight="Bold"
+            Text="DANH SÁCH CHỨNG CHỈ THUYỀN VIÊN" />
+
+        <DataGrid
+            x:Name="dgChungChi"
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="60"
+                    Binding="{Binding IdChungChiTV}"
+                    Header="ID" />
+                <DataGridTextColumn
+                    Width="200"
+                    Binding="{Binding TenChungChi}"
+                    Header="Tên chứng chỉ" />
+                <DataGridTextColumn
+                    Width="120"
+                    Binding="{Binding SoChungChi}"
+                    Header="Số chứng chỉ" />
+                <DataGridTextColumn
+                    Width="150"
+                    Binding="{Binding NoiCapChungChi}"
+                    Header="Nơi cấp" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding NgayCapChungChi, StringFormat=dd/MM/yyyy}"
+                    Header="Ngày cấp" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding NgayHetHanChungChi, StringFormat=dd/MM/yyyy}"
+                    Header="Ngày hết hạn" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding GhiChu}"
+                    Header="Ghi chú" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <GroupBox
+            Grid.Row="2"
+            Margin="0,10,0,0"
+            Header="Thông tin chứng chỉ">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Content="Tên chứng chỉ:" />
+                <TextBox
+                    x:Name="txtTenChungChi"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5" />
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Content="Số chứng chỉ:" />
+                <TextBox
+                    x:Name="txtSoChungChi"
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    Margin="5" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Content="Nơi cấp:" />
+                <TextBox
+                    x:Name="txtNoiCapChungChi"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5" />
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Content="Ngày cấp:" />
+                <DatePicker
+                    x:Name="dpNgayCapChungChi"
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Margin="5" />
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Content="Ngày hết hạn:" />
+                <DatePicker
+                    x:Name="dpNgayHetHanChungChi"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="5" />
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Content="Ghi chú:" />
+                <TextBox
+                    x:Name="txtGhiChu"
+                    Grid.Row="2"
+                    Grid.Column="3"
+                    Margin="5" />
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Content="Ảnh scan:" />
+                <StackPanel
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <TextBox
+                        x:Name="txtHinhAnhScan"
+                        Width="250"
+                        Margin="0,0,5,0" />
+                    <Button
+                        x:Name="btnChonAnhScan"
+                        Width="60"
+                        Margin="0,0,5,0"
+                        Content="Chọn..." />
+                    <Image
+                        x:Name="imgPreviewScan"
+                        Width="60"
+                        Height="40"
+                        Stretch="Uniform" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Page>

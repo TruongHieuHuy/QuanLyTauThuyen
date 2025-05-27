@@ -9,81 +9,118 @@
     d:DesignHeight="600"
     d:DesignWidth="1000"
     Background="AliceBlue"
-    mc:Ignorable="d"
-    WindowStartupLocation="CenterScreen">
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <!--  New: License checklist row  -->
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Input Fields for GiayPhep -->
-        <Grid Grid.Row="0" Margin="0,0,0,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
+        <!--  Input Fields for GiayPhep  -->
 
-            <Label Content="ID Tàu:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-            <TextBox x:Name="txtIdTau" Grid.Row="0" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#eee"/>
+        <!--  License Checklist Section  -->
+        <GroupBox
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Header="Giấy phép cần có / nên có">
+            <StackPanel x:Name="spLicenseChecklist" Orientation="Vertical">
+                <StackPanel Margin="2" Orientation="Horizontal">
+                    <TextBlock Width="300" Text="Giấy chứng nhận đăng ký tàu cá:" />
+                    <TextBlock x:Name="txtCheck_DangKyTauCa" FontSize="16" />
+                </StackPanel>
+                <StackPanel Margin="2" Orientation="Horizontal">
+                    <TextBlock Width="300" Text="Giấy phép khai thác thủy sản:" />
+                    <TextBlock x:Name="txtCheck_KhaiThac" FontSize="16" />
+                </StackPanel>
+                <StackPanel Margin="2" Orientation="Horizontal">
+                    <TextBlock Width="300" Text="Giấy chứng nhận an toàn kỹ thuật tàu cá:" />
+                    <TextBlock x:Name="txtCheck_AnToanKyThuat" FontSize="16" />
+                </StackPanel>
+                <StackPanel Margin="2" Orientation="Horizontal">
+                    <TextBlock Width="300" Text="Giấy chứng nhận vệ sinh an toàn thực phẩm:" />
+                    <TextBlock x:Name="txtCheck_VeSinhATTP" FontSize="16" />
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
 
-            <Label Content="Tên Giấy Phép:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
-            <TextBox x:Name="txtTenGiayPhep" Grid.Row="0" Grid.Column="3" Margin="5" />
-
-            <Label Content="Số Giấy Phép:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-            <TextBox x:Name="txtSoGiayPhep" Grid.Row="1" Grid.Column="1" Margin="5" />
-
-            <Label Content="Nơi Cấp:" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
-            <TextBox x:Name="txtNoiCap" Grid.Row="1" Grid.Column="3" Margin="5" />
-
-            <Label Content="Ngày Cấp:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-            <DatePicker x:Name="dpNgayCap" Grid.Row="2" Grid.Column="1" Margin="5" />
-
-            <Label Content="Ngày Hết Hạn:" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="5"/>
-            <DatePicker x:Name="dpNgayHetHan" Grid.Row="2" Grid.Column="3" Margin="5" />
-            
-            <Label Content="Hình Ảnh (URL/Path):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-            <TextBox x:Name="txtHinhAnh" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="5" />
-
-            <Label Content="Mô Tả Giấy Phép:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Top" Margin="5"/>
-            <TextBox x:Name="txtMoTaGiayPhep" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="5" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
-        </Grid>
-
-        <!-- ListView to Display GiayPhep -->
-        <ListView x:Name="lvGiayPhep" Grid.Row="1" Margin="0,0,0,10" SelectionChanged="lvGiayPhep_SelectionChanged">
+        <!--  ListView to Display GiayPhep  -->
+        <ListView
+            x:Name="lvGiayPhep"
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            SelectionChanged="lvGiayPhep_SelectionChanged">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="ID Giấy Phép" Width="80" DisplayMemberBinding="{Binding IdGiayPhep}" />
-                    <GridViewColumn Header="ID Tàu" Width="60" DisplayMemberBinding="{Binding IdTau}" />
-                    <GridViewColumn Header="Tên Giấy Phép" Width="150" DisplayMemberBinding="{Binding TenGiayPhep}" />
-                    <GridViewColumn Header="Số Giấy Phép" Width="120" DisplayMemberBinding="{Binding SoGiayPhep}" />
-                    <GridViewColumn Header="Nơi Cấp" Width="120" DisplayMemberBinding="{Binding NoiCap}" />
-                    <GridViewColumn Header="Ngày Cấp" Width="100" DisplayMemberBinding="{Binding NgayCap, StringFormat='dd/MM/yyyy'}" />
-                    <GridViewColumn Header="Ngày Hết Hạn" Width="100" DisplayMemberBinding="{Binding NgayHetHan, StringFormat='dd/MM/yyyy'}" />
-                    <GridViewColumn Header="Hình Ảnh" Width="100" DisplayMemberBinding="{Binding HinhAnh}" />
-                    <GridViewColumn Header="Mô Tả" Width="150" DisplayMemberBinding="{Binding MoTaGiayPhep}" />
+                    <GridViewColumn
+                        Width="80"
+                        DisplayMemberBinding="{Binding IdGiayPhep}"
+                        Header="ID Giấy Phép" />
+                    <GridViewColumn
+                        Width="60"
+                        DisplayMemberBinding="{Binding SoDangKy}"
+                        Header="Biển số Tàu" />
+                    <GridViewColumn
+                        Width="150"
+                        DisplayMemberBinding="{Binding TenGiayPhep}"
+                        Header="Tên Giấy Phép" />
+                    <GridViewColumn
+                        Width="120"
+                        DisplayMemberBinding="{Binding SoGiayPhep}"
+                        Header="Số Giấy Phép" />
+                    <GridViewColumn
+                        Width="120"
+                        DisplayMemberBinding="{Binding NoiCap}"
+                        Header="Nơi Cấp" />
+                    <GridViewColumn
+                        Width="100"
+                        DisplayMemberBinding="{Binding NgayCap, StringFormat='dd/MM/yyyy'}"
+                        Header="Ngày Cấp" />
+                    <GridViewColumn
+                        Width="100"
+                        DisplayMemberBinding="{Binding NgayHetHan, StringFormat='dd/MM/yyyy'}"
+                        Header="Ngày Hết Hạn" />
+                    <GridViewColumn
+                        Width="150"
+                        DisplayMemberBinding="{Binding MoTaGiayPhep}"
+                        Header="Mô Tả" />
                 </GridView>
             </ListView.View>
         </ListView>
 
-        <!-- Action Buttons -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="btnThem" Content="Thêm" Width="80" Margin="5" Click="btnThem_Click"/>
-            <Button x:Name="btnSua" Content="Sửa" Width="80" Margin="5" Click="btnSua_Click"/>
-            <Button x:Name="btnXoa" Content="Xóa" Width="80" Margin="5" Click="btnXoa_Click"/>
-            <Button x:Name="btnThoat" Content="Thoát" Width="80" Margin="5" Click="btnThoat_Click"/>
+        <!--  Action Buttons  -->
+        <StackPanel
+            Grid.Row="3"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnThem"
+                Width="80"
+                Margin="5"
+                Click="btnThem_Click"
+                Content="Thêm" />
+            <Button
+                x:Name="btnSua"
+                Width="80"
+                Margin="5"
+                Click="btnSua_Click"
+                Content="Sửa" />
+            <Button
+                x:Name="btnXoa"
+                Width="80"
+                Margin="5"
+                Click="btnXoa_Click"
+                Content="Xóa" />
+            <Button
+                x:Name="btnThoat"
+                Width="80"
+                Margin="5"
+                Click="btnThoat_Click"
+                Content="Thoát" />
         </StackPanel>
     </Grid>
 </Window>

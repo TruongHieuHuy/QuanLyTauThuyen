@@ -142,6 +142,7 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             btnLuu.Visibility = Visibility.Collapsed;
         }
 
+
         private void btnLuu_Click(object sender, RoutedEventArgs e)
         {
             var hoTen = txtHoTen.Text.Trim();
@@ -270,6 +271,40 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
         {
             this.DialogResult = false;
             this.Close();
+        }
+
+        private void btnXemChungChi_Click(object sender, RoutedEventArgs e)
+        {
+            if (_thuyenVien == null)
+            {
+                MessageBox.Show("Vui lòng lưu thuyền viên trước khi xem chứng chỉ.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // Ensure ChungChis is loaded (if using lazy loading, you may need to include it)
+            var chungChis = _contextdb.Entry(_thuyenVien)
+                .Collection(tv => tv.ChungChis)
+                .Query()
+                .ToList();
+
+            if (chungChis.Count == 0)
+            {
+                MessageBox.Show("Thuyền viên này chưa có chứng chỉ nào.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // DanhSachChungChi is a Page, so show it in a new Window
+            var chungChiPage = new DanhSachChungChi(_thuyenVien.IdThuyenVien);
+            var window = new Window
+            {
+                Title = "Danh sách chứng chỉ",
+                Content = chungChiPage,
+                Owner = this,
+                Width = 800,
+                Height = 600,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            window.ShowDialog();
         }
     }
 }

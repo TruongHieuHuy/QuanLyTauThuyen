@@ -1,13 +1,16 @@
-﻿<Window x:Class="QuanLyTauThuyen.Views.ConTau.ChiTietGiayPhep"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ConTau"
-        mc:Ignorable="d"
-        Title="Chi Tiết Giấy Phép" Height="500" Width="700"
-        Background="AliceBlue"
-        WindowStartupLocation="CenterScreen">
+﻿<Window
+    x:Class="QuanLyTauThuyen.Views.ConTau.ChiTietGiayPhep"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ConTau"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Chi Tiết Giấy Phép"
+    Width="700"
+    Height="500"
+    Background="AliceBlue"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -26,37 +29,126 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <Label Content="ID Giấy Phép:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <TextBox x:Name="txtIdGiayPhep" Grid.Row="0" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#eee"/>
+        <Label
+            Grid.Row="2"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Center"
+            Content="Tên Giấy Phép:" />
+        <TextBox
+            x:Name="txtTenGiayPhep"
+            Grid.Row="2"
+            Grid.Column="1"
+            Margin="5" />
 
-        <Label Content="ID Tàu:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <TextBox x:Name="txtIdTau" Grid.Row="1" Grid.Column="1" Margin="5" IsReadOnly="True" Background="#eee"/>
+        <Label
+            Grid.Row="3"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Center"
+            Content="Số Giấy Phép:" />
+        <TextBox
+            x:Name="txtSoGiayPhep"
+            Grid.Row="3"
+            Grid.Column="1"
+            Margin="5" />
 
-        <Label Content="Tên Giấy Phép:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <TextBox x:Name="txtTenGiayPhep" Grid.Row="2" Grid.Column="1" Margin="5" />
+        <Label
+            Grid.Row="4"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Center"
+            Content="Nơi Cấp:" />
+        <TextBox
+            x:Name="txtNoiCap"
+            Grid.Row="4"
+            Grid.Column="1"
+            Margin="5" />
 
-        <Label Content="Số Giấy Phép:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <TextBox x:Name="txtSoGiayPhep" Grid.Row="3" Grid.Column="1" Margin="5" />
+        <Label
+            Grid.Row="5"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Center"
+            Content="Ngày Cấp:" />
+        <DatePicker
+            x:Name="dpNgayCap"
+            Grid.Row="5"
+            Grid.Column="1"
+            Margin="5" />
 
-        <Label Content="Nơi Cấp:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <TextBox x:Name="txtNoiCap" Grid.Row="4" Grid.Column="1" Margin="5" />
+        <Label
+            Grid.Row="6"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Center"
+            Content="Ngày Hết Hạn:" />
+        <DatePicker
+            x:Name="dpNgayHetHan"
+            Grid.Row="6"
+            Grid.Column="1"
+            Margin="5" />
 
-        <Label Content="Ngày Cấp:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <DatePicker x:Name="dpNgayCap" Grid.Row="5" Grid.Column="1" Margin="5" />
+        <Label
+            Grid.Row="7"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Center"
+            Content="Hình Ảnh (URL/Path):" />
+        <StackPanel
+            Grid.Row="7"
+            Grid.Column="1"
+            Margin="5,0,5,0"
+            Orientation="Horizontal">
+            <TextBox
+                x:Name="txtHinhAnh"
+                Width="300"
+                Margin="0,0,5,0" />
+            <Button
+                x:Name="btnChonHinhAnh"
+                Width="60"
+                Margin="0,0,5,0"
+                Content="Chọn..." />
+            <Image
+                x:Name="imgPreview"
+                Width="60"
+                Height="40"
+                Stretch="Uniform" />
+        </StackPanel>
 
-        <Label Content="Ngày Hết Hạn:" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <DatePicker x:Name="dpNgayHetHan" Grid.Row="6" Grid.Column="1" Margin="5" />
-        
-        <Label Content="Hình Ảnh (URL/Path):" Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
-        <TextBox x:Name="txtHinhAnh" Grid.Row="7" Grid.Column="1" Margin="5" />
+        <Label
+            Grid.Row="8"
+            Grid.Column="0"
+            Margin="5"
+            VerticalAlignment="Top"
+            Content="Mô Tả Giấy Phép:" />
+        <TextBox
+            x:Name="txtMoTaGiayPhep"
+            Grid.Row="8"
+            Grid.Column="1"
+            Height="80"
+            Margin="5"
+            AcceptsReturn="True"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto" />
 
-        <Label Content="Mô Tả Giấy Phép:" Grid.Row="8" Grid.Column="0" VerticalAlignment="Top" Margin="5"/>
-        <TextBox x:Name="txtMoTaGiayPhep" Grid.Row="8" Grid.Column="1" Margin="5" Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
-
-        <!-- Action Buttons -->
-        <StackPanel Grid.Row="9" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <Button x:Name="btnLuu" Content="Lưu" Width="80" Margin="5" />
-            <Button x:Name="btnDong" Content="Đóng" Width="80" Margin="5" />
+        <!--  Action Buttons  -->
+        <StackPanel
+            Grid.Row="9"
+            Grid.ColumnSpan="2"
+            Margin="0,15,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btnLuu"
+                Width="80"
+                Margin="5"
+                Content="Lưu" />
+            <Button
+                x:Name="btnDong"
+                Width="80"
+                Margin="5"
+                Content="Đóng" />
         </StackPanel>
     </Grid>
 </Window>
