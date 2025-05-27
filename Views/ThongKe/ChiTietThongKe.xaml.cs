@@ -7,8 +7,6 @@ using System.Windows;
 using System.Windows.Controls;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
-using LiveCharts;
-using LiveCharts.Wpf;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Win32;
 using QuanLyTauThuyen.Data;

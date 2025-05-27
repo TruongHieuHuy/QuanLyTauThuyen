@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using QuanLyTauThuyen.Models;
+using QuanLyTauThuyen.ViewModels.ThuysanPham;
 using QuanLyTauThuyen.Views;
 using QuanLyTauThuyen.Views.ChuyenDi;
 using QuanLyTauThuyen.Views.Nha;
@@ -28,7 +29,6 @@ namespace QuanLyTauThuyen
                 btnQuanLyThuyenVien.Visibility = Visibility.Collapsed;
                 btnQuanLyChuyenDi.Visibility = Visibility.Collapsed;
                 btnThongKe.Visibility = Visibility.Collapsed;
-                btnDanhSachPhieu.Visibility = Visibility.Collapsed;
                 btnViTri.Visibility = Visibility.Collapsed;
                 btnSystemSettings.Visibility = Visibility.Collapsed;
 
@@ -44,10 +44,9 @@ namespace QuanLyTauThuyen
                     btnQuanLyThuyenVien.Visibility = Visibility.Visible;
                     btnQuanLyChuyenDi.Visibility = Visibility.Visible;
                     btnThongKe.Visibility = Visibility.Visible;
-                    btnDanhSachPhieu.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     btnSystemSettings.Visibility = Visibility.Visible;
-                    
+
                     // Show all quick access buttons for admin
                     btnThemChuyenDi.Visibility = Visibility.Visible;
                     btnGhiNhatKy.Visibility = Visibility.Visible;
@@ -61,10 +60,9 @@ namespace QuanLyTauThuyen
                     btnQuanLyThuyenVien.Visibility = Visibility.Visible;
                     btnQuanLyChuyenDi.Visibility = Visibility.Visible;
                     btnThongKe.Visibility = Visibility.Visible;
-                    btnDanhSachPhieu.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     // btnSystemSettings remains hidden
-                    
+
                     // Show quick access buttons for managers except system settings
                     btnThemChuyenDi.Visibility = Visibility.Visible;
                     btnGhiNhatKy.Visibility = Visibility.Visible;
@@ -77,7 +75,7 @@ namespace QuanLyTauThuyen
                     btnViTri.Visibility = Visibility.Visible;
                     btnThongKe.Visibility = Visibility.Collapsed;
                     // Other buttons remain hidden
-                    
+
                     // Show only relevant quick access buttons
                     btnGhiNhatKy.Visibility = Visibility.Visible;
                 }
@@ -116,14 +114,50 @@ namespace QuanLyTauThuyen
             NavigateToPage(new DanhSachChuyenDi(), "Quản Lý Chuyến Đi");
         }
 
-        private void BtnStatistics_Click(object sender, RoutedEventArgs e)
+        private void BtnDanhmucDoiTac_Click(object sender, RoutedEventArgs e)
         {
-            NavigateToPage(new DanhSachNhaThuMua(), "Nhà thu mua");
+            var contextMenu = new ContextMenu();
+
+            var menuNhaThuMua = new MenuItem { Header = "Nhà Thu Mua" };
+            menuNhaThuMua.Click += (s, args) =>
+            {
+                NavigateToPage(new DanhSachNhaThuMua(), "Nhà Thu Mua");
+            };
+
+            var menuNhaCungCap = new MenuItem { Header = "Nhà Cung Cấp" };
+            menuNhaCungCap.Click += (s, args) =>
+            {
+                NavigateToPage(new DanhSachNhaCungCap(), "Nhà Cung Cấp");
+            };
+
+            var menuKhachHang = new MenuItem { Header = "Danh Sách Thủy Sản" };
+            menuKhachHang.Click += (s, args) =>
+            {
+                NavigateToPage(new DanhSachThuySan(), "Danh Sách Thủy Sản");
+            };
+
+            var menuDoiTacKhac = new MenuItem { Header = "Danh Sách Sản Phẩm" };
+            menuDoiTacKhac.Click += (s, args) =>
+            {
+                NavigateToPage(new DanhSachSanPham(), "Sản Phẩm");
+            };
+
+            contextMenu.Items.Add(menuNhaThuMua);
+            contextMenu.Items.Add(menuNhaCungCap);
+            contextMenu.Items.Add(menuKhachHang);
+            contextMenu.Items.Add(menuDoiTacKhac);
+
+            if (sender is FrameworkElement fe)
+            {
+                contextMenu.PlacementTarget = fe;
+                contextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+                contextMenu.IsOpen = true;
+            }
         }
 
-        private void BtnDanhSachPhieu_Click(object sender, RoutedEventArgs e)
+        private void btnThongKe_click(object sender, RoutedEventArgs e)
         {
-            NavigateToPage(new DanhSachPhieuThu(), "Danh Sách Phiếu Thu");
+            NavigateToPage(new DanhSachThongKe(), "Thống Kê & Báo Cáo");
         }
 
         private void BtnViTri_Click(object sender, RoutedEventArgs e)
@@ -150,32 +184,28 @@ namespace QuanLyTauThuyen
                 settingsPane.IsOpen = !settingsPane.IsOpen;
             }
         }
-        
+
         private void BtnUserProfile_Click(object sender, RoutedEventArgs e)
         {
-            // Close the settings popup
             var settingsPane = FindName("settingsPane") as Popup;
             if (settingsPane != null)
             {
                 settingsPane.IsOpen = false;
             }
-            
-            // Navigate to user profile page or show dialog
-            MessageBox.Show("Chức năng hồ sơ người dùng đang được phát triển.", 
+
+            MessageBox.Show("Chức năng hồ sơ người dùng đang được phát triển.",
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void BtnSystemSettings_Click(object sender, RoutedEventArgs e)
         {
-            // Close the settings popup
             var settingsPane = FindName("settingsPane") as Popup;
             if (settingsPane != null)
             {
                 settingsPane.IsOpen = false;
             }
-            
-            // Navigate to system settings page or show dialog
-            MessageBox.Show("Chức năng tùy chỉnh hệ thống đang được phát triển.", 
+
+            MessageBox.Show("Chức năng tùy chỉnh hệ thống đang được phát triển.",
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -187,100 +217,9 @@ namespace QuanLyTauThuyen
             {
                 settingsPane.IsOpen = false;
             }
-            
-            // Navigate to help center page or show dialog
-            MessageBox.Show("Chức năng trung tâm trợ giúp đang được phát triển.", 
-                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-        }
 
-        // Handler for the Danhmuc button
-        private void BtnDanhmucDoiTac_Click(object sender, RoutedEventArgs e)
-        {
-            NavigateToPage(new DanhSachNhaThuMua(), "Danh Mục và Đối Tác");
-        }
-
-        // Event handlers for the new quick access toolbar buttons
-        
-        private void BtnThemChuyenDi_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                var detailWindow = new QuanLyTauThuyen.Views.ChiTietChuyenDi();
-                if (detailWindow.ShowDialog() == true)
-                {
-                    NavigateToPage(new DanhSachChuyenDi(), "Quản Lý Chuyến Đi");
-                    MessageBox.Show("Thêm chuyến đi mới thành công!", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void BtnGhiNhatKy_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                // Using a sample ID for now
-                int idNhatKyKhaiThac = 1;
-                var nhatKyWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(idNhatKyKhaiThac);
-                if (nhatKyWindow.ShowDialog() == true)
-                {
-                    NavigateToPage(new QuanLyTauThuyen.Views.DanhSachNhatKyKhaiThac(), "Nhật Ký Khai Thác");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void BtnTaoPhieuThu_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                var phieuThuWindow = new QuanLyTauThuyen.Views.PhieuThu.ChiTietPhieuThu();
-                if (phieuThuWindow.ShowDialog() == true)
-                {
-                    NavigateToPage(new QuanLyTauThuyen.Views.PhieuThu.DanhSachPhieuThu(), "Danh Sách Phiếu Thu");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void BtnTaoPhieuChi_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                // Show a message since the PhieuChi module seems to have issues
-                MessageBox.Show("Chức năng tạo phiếu chi đang được hoàn thiện.", 
-                    "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                
-                // When the module is ready, we can uncomment and adapt this code:
-                /*
-                var phieuChiWindow = new QuanLyTauThuyen.Views.PhieuChi.ChiTietPhieuChi();
-                if (phieuChiWindow.ShowDialog() == true)
-                {
-                    NavigateToPage(new QuanLyTauThuyen.Views.PhieuChi.DanhSachPhieuChi(), "Danh Sách Phiếu Chi");
-                }
-                */
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Lỗi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
-        private void BtnTimKiemChung_Click(object sender, RoutedEventArgs e)
-        {
-            // This could open a unified search dialog or navigate to a search page
-            MessageBox.Show("Chức năng tìm kiếm chung đang được phát triển.", 
+            MessageBox.Show("Chức năng trung tâm trợ giúp đang được phát triển.",
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
-    
 }

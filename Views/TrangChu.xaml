@@ -97,7 +97,6 @@
                         Margin="15,0"
                         Background="#4CAF50"
                         BorderThickness="0"
-                        Click="BtnThemChuyenDi_Click"
                         Foreground="White"
                         Style="{StaticResource {x:Type Button}}">
                         <StackPanel Orientation="Horizontal">
@@ -122,7 +121,6 @@
                         Margin="15,0"
                         Background="#2196F3"
                         BorderThickness="0"
-                        Click="BtnGhiNhatKy_Click"
                         Foreground="White"
                         Style="{StaticResource {x:Type Button}}">
                         <StackPanel Orientation="Horizontal">
@@ -147,7 +145,6 @@
                         Margin="15,0"
                         Background="#FF9800"
                         BorderThickness="0"
-                        Click="BtnTaoPhieuThu_Click"
                         Foreground="White"
                         Style="{StaticResource {x:Type Button}}">
                         <StackPanel Orientation="Horizontal">
@@ -172,7 +169,6 @@
                         Margin="15,0"
                         Background="#F44336"
                         BorderThickness="0"
-                        Click="BtnTaoPhieuChi_Click"
                         Foreground="White"
                         Style="{StaticResource {x:Type Button}}">
                         <StackPanel Orientation="Horizontal">
@@ -190,7 +186,7 @@
                         </StackPanel>
                     </Button>
 
-                    
+
                 </StackPanel>
             </Border>
 
@@ -332,26 +328,6 @@
                         </StackPanel>
                     </Button>
 
-                    <!--  Danh sách Phiếu  -->
-                    <Button
-                        x:Name="btnDanhSachPhieu"
-                        Margin="0,5,0,5"
-                        Padding="10,8"
-                        HorizontalContentAlignment="Left"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="BtnDanhSachPhieu_Click"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,10,0"
-                                FontSize="16"
-                                Text="📄" />
-                            <TextBlock FontSize="14" Text="Danh Sách Phiếu" />
-                        </StackPanel>
-                    </Button>
-
                     <!--  Danh mục và đối tác  -->
                     <Button
                         x:Name="btnDanhmucDoiTac"
@@ -373,6 +349,7 @@
                     </Button>
 
 
+                    <!--  Thống kê  -->
                     <Button
                         x:Name="btnThongKe"
                         Margin="0,5,0,5"
@@ -380,7 +357,7 @@
                         HorizontalContentAlignment="Left"
                         Background="Transparent"
                         BorderThickness="0"
-                        Click="BtnStatistics_Click"
+                        Click="btnThongKe_click"
                         Foreground="White"
                         Style="{StaticResource {x:Type Button}}">
                         <StackPanel Orientation="Horizontal">
