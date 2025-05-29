@@ -5,6 +5,8 @@ using System.Windows.Controls;
 using QuanLyTauThuyen.Data;
 using QuanLyTauThuyen.Models;
 using Microsoft.EntityFrameworkCore;
+using QuanLyTauThuyen.Views.PhieuThu;
+using QuanLyTauThuyen.Views;
 
 namespace QuanLyTauThuyen.Views.ChuyenDi
 {
@@ -16,12 +18,17 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
         {
             InitializeComponent();
             _dbContext = App.DbContext ?? new ContextTauCaDb(new DbContextOptions<ContextTauCaDb>());
-            
+
             // Set up event handlers
             btnAddTrip.Click += BtnAddTrip_Click;
             btnEditTrip.Click += BtnEditTrip_Click;
             btnDeleteTrip.Click += BtnDeleteTrip_Click;
-            
+
+            // Set up main function button event handlers
+            btnAddLog.Click += btnAddLog_Click;
+            btnAddReceipt.Click += btnAddReceipt_Click;
+            btnAddExpense.Click += btnAddExpense_Click;
+
             LoadUserTrips();
         }
 
@@ -94,7 +101,7 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                         .ThenInclude(cd => cd.ThuyenVien)
                             .ThenInclude(tv => tv.ChucVu)
                     .FirstOrDefault(c => c.IdChuyenDi == selectedTrip.IdChuyenDi);
-                
+
                 if (trip != null)
                 {
                     // Using the fully qualified class name to avoid ambiguity
@@ -158,6 +165,119 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             else
             {
                 MessageBox.Show("Vui lòng chọn chuyến đi để xóa!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        // Main function button handlers
+        private void btnAddLog_Click(object sender, RoutedEventArgs e)
+        {
+            /*
+            if (dataGridTrips.SelectedItem is QuanLyTauThuyen.Models.ChuyenDi selectedTrip)
+            {
+                try
+                {
+                    // Check if the trip status allows adding a fishing log
+                    if (selectedTrip.TrangThaiChuyenDi != "Đang đi" && selectedTrip.TrangThaiChuyenDi != "Đã hoàn thành")
+                    {
+                        MessageBox.Show("Chỉ có thể thêm nhật ký khai thác cho chuyến đi đang diễn ra hoặc đã hoàn thành.",
+                            "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                        return;
+                    }
+
+                    // Check if there's already a fishing log for this trip
+                    // Use the navigation property from ChuyenDi
+                    var existingLog = selectedTrip.NhatKyKhaiThacs?.FirstOrDefault();
+
+                    if (existingLog != null)
+                    {
+                        var result = MessageBox.Show(
+                            "Đã tồn tại nhật ký khai thác cho chuyến đi này. Bạn có muốn xem chi tiết không?",
+                            "Thông báo", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                        if (result == MessageBoxResult.Yes)
+                        {
+                            // ChiTietNhatKyKhaiThac is a Window, so use Window wrapper
+                            var logDetailWindow = new ChiTietNhatKyKhaiThac(existingLog.IdNhatKyKhaiThac);
+                            logDetailWindow.Owner = Window.GetWindow(this);
+                            logDetailWindow.ShowDialog();
+                        }
+                    }
+                    else
+                    {
+                        // Open DanhSachNhatKyKhaiThac as a new window and pass the selected trip
+                        var logWindow = new Window
+                        {
+                            Title = "Nhật Ký Khai Thác",
+                            Content = new DanhSachNhatKyKhaiThac { DataContext = selectedTrip },
+                            Width = 1000,
+                            Height = 700,
+                            WindowStartupLocation = WindowStartupLocation.CenterScreen
+                        };
+                        logWindow.ShowDialog();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi mở nhật ký khai thác: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm nhật ký khai thác.",
+                    "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            */
+        }
+
+        private void btnAddReceipt_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGridTrips.SelectedItem is QuanLyTauThuyen.Models.ChuyenDi selectedTrip)
+            {
+                try
+                {
+                    var receiptWindow = new QuanLyTauThuyen.Views.PhieuThu.DanhSachPhieuThu
+                    {
+                        DataContext = selectedTrip,
+                        Owner = Window.GetWindow(this)
+                    };
+                    receiptWindow.ShowDialog();
+                    LoadUserTrips();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi mở trang phiếu thu: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm phiếu thu.",
+                    "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        private void btnAddExpense_Click(object sender, RoutedEventArgs e)
+        {
+            if (dataGridTrips.SelectedItem is QuanLyTauThuyen.Models.ChuyenDi selectedTrip)
+            {
+                try
+                {
+                    var receiptWindow = new QuanLyTauThuyen.Views.PhieuChi.DanhSachPhieuChi
+                    {
+                        DataContext = selectedTrip,
+                        Owner = Window.GetWindow(this)
+                    };
+                    receiptWindow.ShowDialog();
+                    LoadUserTrips();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi mở trang phiếu chi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm phiếu chi.",
+                    "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
     }

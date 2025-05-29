@@ -17,7 +17,8 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <!--  Right Content Panel  -->
-        <Grid Grid.Column="1">
+        <Grid Grid.Column="1" Background="#f7f9fb">
+
             <!--  Header  -->
             <Border
                 Height="60"
@@ -78,141 +79,121 @@
                 </Grid>
             </Border>
 
-            <Border
-                Height="60"
-                Margin="0,60,0,0"
-                VerticalAlignment="Top"
-                Background="#F0F8FF"
-                BorderBrush="#DDDDDD"
-                BorderThickness="0,0,0,1">
-                <StackPanel
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <Button
-                        x:Name="btnThemChuyenDi"
-                        Width="135"
-                        Height="40"
-                        Margin="15,0"
-                        Background="#4CAF50"
-                        BorderThickness="0"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,5,0"
-                                VerticalAlignment="Center"
-                                FontSize="14"
-                                Text="🚢" />
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Text="Thêm Chuyến đi"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        x:Name="btnGhiNhatKy"
-                        Width="105"
-                        Height="40"
-                        Margin="15,0"
-                        Background="#2196F3"
-                        BorderThickness="0"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,5,0"
-                                VerticalAlignment="Center"
-                                FontSize="14"
-                                Text="📝" />
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Text="Ghi Nhật ký"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        x:Name="btnTaoPhieuThu"
-                        Width="105"
-                        Height="40"
-                        Margin="15,0"
-                        Background="#FF9800"
-                        BorderThickness="0"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,5,0"
-                                VerticalAlignment="Center"
-                                FontSize="14"
-                                Text="📥" />
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Text="Tạo Phiếu Thu"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Button>
-
-                    <Button
-                        x:Name="btnTaoPhieuChi"
-                        Width="105"
-                        Height="40"
-                        Margin="15,0"
-                        Background="#F44336"
-                        BorderThickness="0"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,5,0"
-                                VerticalAlignment="Center"
-                                FontSize="14"
-                                Text="📤" />
-                            <TextBlock
-                                VerticalAlignment="Center"
-                                FontSize="12"
-                                Text="Tạo Phiếu Chi"
-                                TextAlignment="Center"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Button>
+            <!--  Main Content Layout  -->
+            <Grid Margin="0,60,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
 
-                </StackPanel>
-            </Border>
 
-            <!--  Main Content Area  -->
-            <Frame
-                x:Name="mainContentFrame"
-                Margin="0,120,0,0"
-                Background="#e6e6e6"
-                NavigationUIVisibility="Hidden" />
+                <!--    -->
+                <Frame
+                    x:Name="mainContentFrame"
+                    Grid.RowSpan="3"
+                    Margin="0,0,0,0"
+                    Background="#e6e6e6"
+                    NavigationUIVisibility="Hidden" />
+
+            </Grid>
 
             <!--  Welcome Screen (shown when no page is loaded)  -->
             <Grid
                 x:Name="welcomePanel"
-                Margin="0,120,0,0"
+                Margin="0,70,0,0"
                 Background="#FAFAFA">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                     <TextBlock
-                        HorizontalAlignment="Center"
                         FontSize="28"
                         FontWeight="Bold"
                         Text="Hệ Thống Quản Lý Ngư Dân" />
-                    <TextBlock
-                        Margin="0,20,0,0"
+                    <StackPanel
+                        Margin="0,40,0,0"
                         HorizontalAlignment="Center"
-                        FontSize="16"
-                        Foreground="#666666"
-                        Text="Chọn một chức năng từ menu bên trái để bắt đầu" />
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="btnThemChuyenDi"
+                            Width="160"
+                            Height="48"
+                            Margin="0,0,10,0"
+                            Background="#1976D2"
+                            Content="➕ Thêm chuyến đi"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="White" />
+                        <Button
+                            x:Name="btnThemPhieuThu"
+                            Width="160"
+                            Height="48"
+                            Margin="0,0,10,0"
+                            Background="#388E3C"
+                            Content="➕ Thêm phiếu thu"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="White" />
+                        <Button
+                            x:Name="btnThemPhieuChi"
+                            Width="160"
+                            Height="48"
+                            Margin="0,0,10,0"
+                            Background="#F57C00"
+                            Content="➕ Thêm phiếu chi"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="White" />
+                        <Button
+                            x:Name="btnThemNhatKyKhaiThac"
+                            Width="180"
+                            Height="48"
+                            Background="#7B1FA2"
+                            Content="➕ Thêm nhật ký khai thác"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="White" />
+                    </StackPanel>
+
+                    <!--  Danh sách chuyến đi đang hoạt động  -->
+                    <TextBlock
+                        Margin="0,40,0,10"
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="Danh sách chuyến đi đang hoạt động" />
+                    <DataGrid
+                        x:Name="dataGridActiveTrips"
+                        Width="900"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        IsReadOnly="True"
+                        ItemsSource="{Binding ActiveTrips}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="60"
+                                Binding="{Binding IdChuyenDi}"
+                                Header="ID" />
+                            <DataGridTextColumn
+                                Width="150"
+                                Binding="{Binding ConTau.SoDangKy}"
+                                Header="Số Đăng Ký Tàu" />
+                            <DataGridTextColumn
+                                Width="150"
+                                Binding="{Binding ThuyenTruong.HoTenThuyenVien}"
+                                Header="Thuyền Trưởng" />
+                            <DataGridTextColumn
+                                Width="150"
+                                Binding="{Binding CangXuatBen}"
+                                Header="Cảng Xuất Bến" />
+                            <DataGridTextColumn
+                                Width="120"
+                                Binding="{Binding NgayXuatBen, StringFormat={}{0:dd/MM/yyyy}}"
+                                Header="Ngày Xuất Bến" />
+                            <DataGridTextColumn
+                                Width="120"
+                                Binding="{Binding TrangThaiChuyenDi}"
+                                Header="Trạng Thái" />
+                        </DataGrid.Columns>
+                    </DataGrid>
                 </StackPanel>
             </Grid>
         </Grid>

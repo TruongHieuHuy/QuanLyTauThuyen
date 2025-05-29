@@ -32,11 +32,6 @@ namespace QuanLyTauThuyen
                 btnViTri.Visibility = Visibility.Collapsed;
                 btnSystemSettings.Visibility = Visibility.Collapsed;
 
-                // Also hide quick access buttons by default
-                btnThemChuyenDi.Visibility = Visibility.Collapsed;
-                btnGhiNhatKy.Visibility = Visibility.Collapsed;
-                btnTaoPhieuThu.Visibility = Visibility.Collapsed;
-                btnTaoPhieuChi.Visibility = Visibility.Collapsed;
 
                 if (roles.Contains("Admin"))
                 {
@@ -47,12 +42,9 @@ namespace QuanLyTauThuyen
                     btnViTri.Visibility = Visibility.Visible;
                     btnSystemSettings.Visibility = Visibility.Visible;
 
-                    // Show all quick access buttons for admin
-                    btnThemChuyenDi.Visibility = Visibility.Visible;
-                    btnGhiNhatKy.Visibility = Visibility.Visible;
-                    btnTaoPhieuThu.Visibility = Visibility.Visible;
-                    btnTaoPhieuChi.Visibility = Visibility.Visible;
                 }
+
+
                 else if (roles.Contains("Người Quản Lý"))
                 {
                     // Quản Lý: show all management functions except system settings
@@ -63,11 +55,6 @@ namespace QuanLyTauThuyen
                     btnViTri.Visibility = Visibility.Visible;
                     // btnSystemSettings remains hidden
 
-                    // Show quick access buttons for managers except system settings
-                    btnThemChuyenDi.Visibility = Visibility.Visible;
-                    btnGhiNhatKy.Visibility = Visibility.Visible;
-                    btnTaoPhieuThu.Visibility = Visibility.Visible;
-                    btnTaoPhieuChi.Visibility = Visibility.Visible;
                 }
                 else if (roles.Contains("Thuyền viên"))
                 {
@@ -77,7 +64,6 @@ namespace QuanLyTauThuyen
                     // Other buttons remain hidden
 
                     // Show only relevant quick access buttons
-                    btnGhiNhatKy.Visibility = Visibility.Visible;
                 }
             }
         }

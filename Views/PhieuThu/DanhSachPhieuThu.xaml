@@ -1,4 +1,4 @@
-﻿<Page
+﻿<Window
     x:Class="QuanLyTauThuyen.Views.PhieuThu.DanhSachPhieuThu"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -90,14 +90,14 @@
                 x:Name="btnEdit"
                 Width="100"
                 Margin="5"
-                Content="Sửa Phiếu Thu" 
-                Click="btnEdit_Click" />
+                Click="btnEdit_Click"
+                Content="Sửa Phiếu Thu" />
             <Button
                 x:Name="btnDelete"
                 Width="100"
                 Margin="5"
-                Content="Xóa Phiếu Thu" 
-                Click="btnDelete_Click" />
+                Click="btnDelete_Click"
+                Content="Xóa Phiếu Thu" />
         </StackPanel>
     </Grid>
-</Page>
+</Window>

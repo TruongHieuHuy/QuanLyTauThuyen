@@ -8,7 +8,7 @@ using QuanLyTauThuyen.Models;
 
 namespace QuanLyTauThuyen.Views.PhieuThu
 {
-    public partial class DanhSachPhieuThu : Page
+    public partial class DanhSachPhieuThu : Window
     {
         private readonly ContextTauCaDb _context = new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
 

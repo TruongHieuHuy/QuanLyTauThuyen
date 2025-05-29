@@ -13,6 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!--  Header  -->
@@ -54,12 +55,10 @@
                     Width="150"
                     Binding="{Binding CangXuatBen}"
                     Header="Cảng Xuất Bến" />
-
                 <DataGridTextColumn
                     Width="120"
                     Binding="{Binding NgayXuatBen, StringFormat={}{0:dd/MM/yyyy}}"
                     Header="Ngày Xuất Bến" />
-
                 <DataGridTextColumn
                     Width="150"
                     Binding="{Binding TrangThaiChuyenDi}"
@@ -67,9 +66,73 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <!--  Buttons  -->
-        <StackPanel
+        <!--  Main Function Buttons  -->
+        <Border
             Grid.Row="2"
+            Margin="0,0,0,10"
+            Padding="0,10,0,10"
+            Background="#F0F8FF"
+            BorderBrush="#DDDDDD"
+            BorderThickness="0,1,0,1">
+            <StackPanel>
+                <TextBlock
+                    Margin="0,0,0,8"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Text="Chức năng chính" />
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                    <Button
+                        x:Name="btnAddLog"
+                        Width="180"
+                        Height="40"
+                        Margin="5"
+                        Background="#2E8B57"
+                        Content="Danh sách Ký Khai Thác"
+                        FontWeight="SemiBold"
+                        Foreground="White">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5" />
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button
+                        x:Name="btnAddReceipt"
+                        Width="180"
+                        Height="40"
+                        Margin="5"
+                        Background="#4682B4"
+                        Content="Danh Sách Phiếu Thu"
+                        FontWeight="SemiBold"
+                        Foreground="White">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5" />
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button
+                        x:Name="btnAddExpense"
+                        Width="180"
+                        Height="40"
+                        Margin="5"
+                        Background="#CD5C5C"
+                        Content="Danh Sách Phiếu Chi"
+                        FontWeight="SemiBold"
+                        Foreground="White">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5" />
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!--  Trip Management Buttons  -->
+        <StackPanel
+            Grid.Row="3"
             HorizontalAlignment="Right"
             Orientation="Horizontal">
             <Button

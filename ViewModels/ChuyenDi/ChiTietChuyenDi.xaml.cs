@@ -336,7 +336,28 @@ namespace QuanLyTauThuyen.Views
                 }
 
                 // Update trip with form data
-                _trip.IdTau = (int)cboShip.SelectedValue;
+                // Fix: Use SelectedValuePath = "IdTau" and cast to int, or get the selected ship object and use its IdTau
+                int? selectedShipId = null;
+                if (cboShip.SelectedItem is QuanLyTauThuyen.Models.ConTau selectedShip)
+                {
+                    selectedShipId = selectedShip.IdTau;
+                }
+                else if (cboShip.SelectedValue is int idTau)
+                {
+                    selectedShipId = idTau;
+                }
+                else if (int.TryParse(cboShip.SelectedValue?.ToString(), out int parsedIdTau))
+                {
+                    selectedShipId = parsedIdTau;
+                }
+
+                if (selectedShipId == null)
+                {
+                    MessageBox.Show("Vui lòng chọn tàu cho chuyến đi.", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                _trip.IdTau = selectedShipId.Value;
                 _trip.CangXuatBen = txtDeparturePort.Text;
                 _trip.CangCapBen = txtArrivalPort.Text;
                 _trip.NgayXuatBen = dpDepartureDate.SelectedDate;
@@ -359,7 +380,7 @@ namespace QuanLyTauThuyen.Views
                             // Add new trip
                             _dbContext.ChuyenDis.Add(_trip);
                             _dbContext.SaveChanges();
-                            
+
                             // Add crew details with the newly created trip ID
                             foreach (var crewDetail in _crewMembers)
                             {
@@ -371,22 +392,22 @@ namespace QuanLyTauThuyen.Views
                         {
                             // Update existing trip
                             _dbContext.ChuyenDis.Update(_trip);
-                            
+
                             var existingCrewDetails = _dbContext.ChiTietChuyenDis
                                 .Where(cd => cd.IdChuyenDi == _trip.IdChuyenDi)
                                 .ToList();
-                            
+
                             _dbContext.ChiTietChuyenDis.RemoveRange(existingCrewDetails);
-                            
+
                             foreach (var crewDetail in _crewMembers)
                             {
                                 _dbContext.ChiTietChuyenDis.Add(crewDetail);
                             }
                         }
-                        
+
                         _dbContext.SaveChanges();
                         transaction.Commit();
-                        
+
                         DialogResult = true;
                         Close();
                     }
