@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +15,7 @@ namespace QuanLyTauThuyen.Views
         public DanhSachPhieuChi()
         {
             InitializeComponent();
-            LoadExpenseList();
+            LoadExpenditureList();
             LoadTripList();
             btnAdd.Click += BtnAdd_Click;
             btnEdit.Click += BtnEdit_Click;
@@ -23,7 +24,7 @@ namespace QuanLyTauThuyen.Views
             datePickerTrip.SelectedDateChanged += datePickerTrip_SelectedDateChanged;
         }
 
-        private void LoadExpenseList()
+        private void LoadExpenditureList()
         {
             var list = _context.PhieuChis
                 .Select(pc => new
@@ -51,7 +52,7 @@ namespace QuanLyTauThuyen.Views
             var detailWindow = new ChiTietPhieuChi();
             if (detailWindow.ShowDialog() == true)
             {
-                LoadExpenseList();
+                LoadExpenditureList();
             }
         }
 
@@ -66,10 +67,11 @@ namespace QuanLyTauThuyen.Views
             dynamic selected = dataGridExpenditure.SelectedItem;
             int idPhieuChi = selected.IdExpenditure;
 
+            // Mở cửa sổ ChiTietPhieuChi và truyền id để hiển thị dữ liệu
             var detailWindow = new ChiTietPhieuChi(idPhieuChi);
             if (detailWindow.ShowDialog() == true)
             {
-                LoadExpenseList();
+                LoadExpenditureList();
             }
         }
 
@@ -101,7 +103,7 @@ namespace QuanLyTauThuyen.Views
                         _context.SaveChanges();
 
                         MessageBox.Show("Xóa phiếu chi thành công.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
-                        LoadExpenseList();
+                        LoadExpenditureList();
                     }
                 }
                 catch (Exception ex)
@@ -142,14 +144,4 @@ namespace QuanLyTauThuyen.Views
                 .Select(pc => new
                 {
                     IdExpenditure = pc.IdPhieuChi,
-                    Date = pc.NgayLapPhieuChi,
-                    Amount = pc.TongTienChi,
-                    Description = pc.GhiChuPhieuChi
-                })
-                .OrderByDescending(x => x.Date)
-                .ToList();
-
-            dataGridExpenditure.ItemsSource = filteredList;
-        }
-    }
-}
+                    Date = pc.NgayLapPh

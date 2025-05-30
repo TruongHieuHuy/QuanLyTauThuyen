@@ -139,7 +139,7 @@
                         <TextBox
                             x:Name="txtSoLuong"
                             Height="25"
-                            PreviewTextInput="NumberValidationTextBox" />
+                            PreviewTextInput="NumberValidationTextBox" />   
                     </StackPanel>
 
                     <StackPanel

@@ -40,11 +40,30 @@
                 SelectionChanged="cmbTrip_SelectionChanged" />
 
             <TextBlock VerticalAlignment="Center" Text="Thời gian đi:" />
+
             <DatePicker
                 x:Name="datePickerTrip"
                 Width="150"
                 Margin="5,0,0,0"
                 SelectedDateChanged="datePickerTrip_SelectedDateChanged" />
+
+            <Button
+                x:Name="btnAdd"
+                Width="100"
+                Margin="5"
+                Content="Thêm Phiếu Thu" />
+            <Button
+                x:Name="btnEdit"
+                Width="100"
+                Margin="5"
+                Click="btnEdit_Click"
+                Content="Sửa Phiếu Thu" />
+            <Button
+                x:Name="btnDelete"
+                Width="100"
+                Margin="5"
+                Click="btnDelete_Click"
+                Content="Xóa Phiếu Thu" />
         </StackPanel>
 
         <!--  Revenue List  -->
@@ -74,30 +93,5 @@
                     Header="Mô Tả" />
             </DataGrid.Columns>
         </DataGrid>
-
-        <!--  CRUD Buttons  -->
-        <StackPanel
-            Grid.Row="3"
-            Margin="0,10,0,0"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal">
-            <Button
-                x:Name="btnAdd"
-                Width="100"
-                Margin="5"
-                Content="Thêm Phiếu Thu" />
-            <Button
-                x:Name="btnEdit"
-                Width="100"
-                Margin="5"
-                Click="btnEdit_Click"
-                Content="Sửa Phiếu Thu" />
-            <Button
-                x:Name="btnDelete"
-                Width="100"
-                Margin="5"
-                Click="btnDelete_Click"
-                Content="Xóa Phiếu Thu" />
-        </StackPanel>
     </Grid>
 </Window>

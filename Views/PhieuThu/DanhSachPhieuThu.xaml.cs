@@ -66,7 +66,11 @@ namespace QuanLyTauThuyen.Views.PhieuThu
             dynamic selected = dataGridRevenue.SelectedItem;
             int idPhieuThu = selected.IdRevenue;
 
-            MessageBox.Show("Chức năng chỉnh sửa phiếu thu sẽ được phát triển trong phiên bản tiếp theo.", 
+            var detailWindow = new ChiTietPhieuThu(idPhieuThu);
+            if (detailWindow.ShowDialog() == true)
+            {
+                LoadRevenueList();
+            }
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 

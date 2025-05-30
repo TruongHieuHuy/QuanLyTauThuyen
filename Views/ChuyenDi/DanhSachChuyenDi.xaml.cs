@@ -261,12 +261,12 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             {
                 try
                 {
-                    var receiptWindow = new QuanLyTauThuyen.Views.PhieuChi.DanhSachPhieuChi
+                    var expenseWindow = new ChiTietPhieuChi
                     {
                         DataContext = selectedTrip,
                         Owner = Window.GetWindow(this)
                     };
-                    receiptWindow.ShowDialog();
+                    expenseWindow.ShowDialog();
                     LoadUserTrips();
                 }
                 catch (Exception ex)
