@@ -56,13 +56,11 @@
                 x:Name="btnEdit"
                 Width="100"
                 Margin="5"
-                Click="btnEdit_Click"
                 Content="Sửa Phiếu Thu" />
             <Button
                 x:Name="btnDelete"
                 Width="100"
                 Margin="5"
-                Click="btnDelete_Click"
                 Content="Xóa Phiếu Thu" />
         </StackPanel>
 

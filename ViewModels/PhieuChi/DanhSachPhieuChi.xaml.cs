@@ -144,4 +144,14 @@ namespace QuanLyTauThuyen.Views
                 .Select(pc => new
                 {
                     IdExpenditure = pc.IdPhieuChi,
-                    Date = pc.NgayLapPh
+                    Date = pc.NgayLapPhieuChi,
+                    Amount = pc.TongTienChi,
+                    Description = pc.GhiChuPhieuChi
+                })
+                .OrderByDescending(x => x.Date)
+                .ToList();
+
+            dataGridExpenditure.ItemsSource = filteredList;
+        }
+    }
+}

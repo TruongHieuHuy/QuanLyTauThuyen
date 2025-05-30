@@ -15,6 +15,7 @@ namespace QuanLyTauThuyen.Views.PhieuThu
         public ObservableCollection<ThuySan> ThuySanList { get; set; } = new();
         public ObservableCollection<Models.ChuyenDi> ChuyenDiList { get; set; } = new();
 
+        // Constructor for creating a new receipt
         public ChiTietPhieuThu()
         {
             InitializeComponent();
@@ -26,6 +27,54 @@ namespace QuanLyTauThuyen.Views.PhieuThu
 
             // Set default date to today
             dpNgayLap.SelectedDate = DateTime.Now;
+        }
+
+        // Constructor for editing an existing receipt
+        public ChiTietPhieuThu(int idPhieuThu)
+        {
+            InitializeComponent();
+            LoadThuySanList();
+            LoadChuyenDiList();
+
+            // Load the existing receipt
+            var phieuThu = _context.PhieuThus.Find(idPhieuThu);
+            if (phieuThu != null)
+            {
+                // Select the trip
+                var chuyenDi = ChuyenDiList.FirstOrDefault(cd => cd.IdChuyenDi == phieuThu.IdChuyenDi);
+                if (chuyenDi != null)
+                {
+                    cmbChuyenDi.SelectedItem = chuyenDi;
+                }
+
+                // Set date and note
+                dpNgayLap.SelectedDate = phieuThu.NgayLapPhieuThu;
+                txtGhiChu.Text = phieuThu.GhiChuPhieuThu;
+
+                // Load detail items
+                var chiTietList = _context.Set<Models.ChiTietPhieuThu>()
+                    .Where(ct => ct.IdPhieuThu == idPhieuThu)
+                    .ToList();
+
+                foreach (var chiTiet in chiTietList)
+                {
+                    var thuySan = ThuySanList.FirstOrDefault(ts => ts.IdThuySan == chiTiet.IdThuySan);
+                    if (thuySan != null)
+                    {
+                        ChiTietList.Add(new ChiTietPhieuThuViewModel
+                        {
+                            ThuySan = thuySan,
+                            SoLuongBan = chiTiet.SoLuongBan,
+                            DonGiaBan = chiTiet.DonGiaBan,
+                            ThanhTienThu = chiTiet.ThanhTienThu,
+                            GhiChuChiTietThu = chiTiet.GhiChuChiTietThu
+                        });
+                    }
+                }
+            }
+
+            dgDetailRevenue.ItemsSource = ChiTietList;
+            cmbThuySan.ItemsSource = ThuySanList;
         }
 
         private void LoadThuySanList()
@@ -99,7 +148,7 @@ namespace QuanLyTauThuyen.Views.PhieuThu
                     DonGiaBan = ct.DonGiaBan,
                     ThanhTienThu = ct.ThanhTienThu,
                     GhiChuChiTietThu = ct.GhiChuChiTietThu
-                }; 
+                };
                 _context.Add(chiTiet);
             }
             _context.SaveChanges();

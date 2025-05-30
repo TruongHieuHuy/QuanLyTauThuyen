@@ -7,15 +7,179 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using QuanLyTauThuyen.Data;
 using QuanLyTauThuyen.Views.NhatKyKhaiThac;
+using QuanLyTauThuyen.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace QuanLyTauThuyen.Views
 {
     public partial class DanhSachNhatKyKhaiThac : Page
     {
+        private readonly ContextTauCaDb _dbContext;
+        private NguoiDung _currentUser;
+        private Models.ConTau _selectedTau;
+        private Models.ThuyenVien _selectedThuyenTruong;
 
         public DanhSachNhatKyKhaiThac()
         {
             InitializeComponent();
+            _dbContext = App.DbContext ?? new ContextTauCaDb(new DbContextOptions<ContextTauCaDb>());
+            LoadUserData();
+        }
+
+        private void LoadUserData()
+        {
+            try
+            {
+                // Load current user information
+                _currentUser = _dbContext.NguoiDungs
+                    .FirstOrDefault(u => u.IdNguoiDung == App.CurrentUserId);
+
+                if (_currentUser == null)
+                {
+                    MessageBox.Show("Không thể tải thông tin người dùng. Vui lòng đăng nhập lại.",
+                        "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Get user's boats
+                var userBoats = _dbContext.ConTaus
+                    .Where(t => t.IdNguoiDung == App.CurrentUserId)
+                    .ToList();
+
+                if (userBoats.Count > 0)
+                {
+                    _selectedTau = userBoats.FirstOrDefault();
+
+                    // Fill in boat owner info
+                    var txtHoTenChuTau = FindTextBoxInGrid(0, 1);
+                    if (txtHoTenChuTau != null)
+                    {
+                        txtHoTenChuTau.Text = _currentUser.HoTen;
+                    }
+
+                    // Fill in boat registration number
+                    var txtSoDangKyTau = FindTextBoxInGrid(1, 1);
+                    if (txtSoDangKyTau != null && _selectedTau != null)
+                    {
+                        txtSoDangKyTau.Text = _selectedTau.SoDangKy;
+                    }
+
+                    // Fill in boat length
+                    var txtChieuDaiTau = FindTextBoxInGrid(1, 3);
+                    if (txtChieuDaiTau != null && _selectedTau != null)
+                    {
+                        txtChieuDaiTau.Text = _selectedTau.ChieuDai?.ToString();
+                    }
+
+                    // Fill in engine power
+                    var txtCongSuatMayChinh = FindTextBoxInGrid(2, 1);
+                    if (txtCongSuatMayChinh != null && _selectedTau != null)
+                    {
+                        txtCongSuatMayChinh.Text = _selectedTau.CongSuatMay;
+                    }
+
+                    // Fill in license number if available
+                    var latestLicense = _dbContext.GiayPheps
+                        .Where(gp => gp.IdTau == _selectedTau.IdTau)
+                        .OrderByDescending(gp => gp.NgayHetHan)
+                        .FirstOrDefault();
+
+                    if (latestLicense != null)
+                    {
+                        var txtSoGiayPhep = FindTextBoxInGrid(2, 3);
+                        if (txtSoGiayPhep != null)
+                        {
+                            txtSoGiayPhep.Text = latestLicense.SoGiayPhep;
+                        }
+
+                        var dateLicenseExpiry = FindDatePickerInGrid(3, 1);
+                        if (dateLicenseExpiry != null)
+                        {
+                            dateLicenseExpiry.SelectedDate = latestLicense.NgayHetHan;
+                        }
+                    }
+
+                    // Find captain (ThuyenTruong) for the selected boat
+                    var captains = _dbContext.ThuyenViens
+                        .Include(tv => tv.ChucVu)
+                        .Where(tv => tv.IdNguoiDung_ThuyenVien == App.CurrentUserId &&
+                               tv.ChucVu != null && tv.ChucVu.TenChucVu.Contains("Trưởng"))
+                        .ToList();
+
+                    if (captains.Count > 0)
+                    {
+                        _selectedThuyenTruong = captains.FirstOrDefault();
+
+                        var txtHoTenThuyenTruong = FindTextBoxInGrid(0, 3);
+                        if (txtHoTenThuyenTruong != null && _selectedThuyenTruong != null)
+                        {
+                            txtHoTenThuyenTruong.Text = _selectedThuyenTruong.HoTenThuyenVien;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi tải dữ liệu: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private TextBox FindTextBoxInGrid(int row, int column)
+        {
+            var grid = FindFirstDescendant<Grid>(this);
+            if (grid == null) return null;
+
+            foreach (UIElement element in grid.Children)
+            {
+                if (element is TextBox textBox &&
+                    Grid.GetRow(element) == row &&
+                    Grid.GetColumn(element) == column)
+                {
+                    return textBox;
+                }
+            }
+            return null;
+        }
+
+        private DatePicker FindDatePickerInGrid(int row, int column)
+        {
+            var grid = FindFirstDescendant<Grid>(this);
+            if (grid == null) return null;
+
+            foreach (UIElement element in grid.Children)
+            {
+                if (element is DatePicker datePicker &&
+                    Grid.GetRow(element) == row &&
+                    Grid.GetColumn(element) == column)
+                {
+                    return datePicker;
+                }
+            }
+            return null;
+        }
+
+        private static T FindFirstDescendant<T>(DependencyObject parent) where T : DependencyObject
+        {
+            if (parent == null) return null;
+
+            int childCount = VisualTreeHelper.GetChildrenCount(parent);
+            for (int i = 0; i < childCount; i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+
+                if (child is T found)
+                {
+                    return found;
+                }
+
+                var result = FindFirstDescendant<T>(child);
+                if (result != null)
+                {
+                    return result;
+                }
+            }
+
+            return null;
         }
 
         private void TextBox_GotFocus(object sender, RoutedEventArgs e)
@@ -83,9 +247,6 @@ namespace QuanLyTauThuyen.Views
                 MessageBox.Show("Vui lòng nhập số lượng hợp lệ.", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-
-
-
         }
 
         private TextBox FindTongSanLuongTextBox()
@@ -297,6 +458,4 @@ namespace QuanLyTauThuyen.Views
             chiTietWindow.ShowDialog();
         }
     }
-
-    
 }

@@ -71,7 +71,6 @@ namespace QuanLyTauThuyen.Views.PhieuThu
             {
                 LoadRevenueList();
             }
-                "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)

@@ -40,16 +40,6 @@
             </Grid.RowDefinitions>
 
             <!--  Left Column  -->
-            <StackPanel
-                Grid.Row="0"
-                Grid.Column="0"
-                Margin="0,0,10,0">
-                <TextBlock Margin="0,0,0,5" Text="Mã phiếu chi:" />
-                <TextBox
-                    x:Name="txtIdPhieuChi"
-                    Height="25"
-                    IsEnabled="False" />
-            </StackPanel>
 
             <StackPanel
                 Grid.Row="1"
@@ -139,7 +129,7 @@
                         <TextBox
                             x:Name="txtSoLuong"
                             Height="25"
-                            PreviewTextInput="NumberValidationTextBox" />   
+                            PreviewTextInput="NumberValidationTextBox" />
                     </StackPanel>
 
                     <StackPanel

@@ -7,6 +7,7 @@ using QuanLyTauThuyen.Models;
 using Microsoft.EntityFrameworkCore;
 using QuanLyTauThuyen.Views.PhieuThu;
 using QuanLyTauThuyen.Views;
+using QuanLyTauThuyen.Views.NhatKyKhaiThac;
 
 namespace QuanLyTauThuyen.Views.ChuyenDi
 {
@@ -40,7 +41,7 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                 var userTrips = _dbContext.ChuyenDis
                     .Include(c => c.ConTau)
                     .Include(c => c.ThuyenTruong)
-                    .Where(c => c.ConTau.IdNguoiDung == currentUserId)
+                    .Where(c => c.ConTau != null && c.ConTau.IdNguoiDung == currentUserId)
                     .OrderByDescending(c => c.NgayXuatBen)
                     .ToList();
 
@@ -75,7 +76,6 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
         {
             try
             {
-                // Open the detail window for a new trip
                 var detailWindow = new QuanLyTauThuyen.Views.ChiTietChuyenDi();
                 if (detailWindow.ShowDialog() == true)
                 {
@@ -93,7 +93,6 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
         {
             if (dataGridTrips.SelectedItem is QuanLyTauThuyen.Models.ChuyenDi selectedTrip)
             {
-                // Get fresh data from database
                 var trip = _dbContext.ChuyenDis
                     .Include(c => c.ConTau)
                     .Include(c => c.ThuyenTruong)
@@ -104,7 +103,6 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
 
                 if (trip != null)
                 {
-                    // Using the fully qualified class name to avoid ambiguity
                     var detailWindow = new QuanLyTauThuyen.Views.ChiTietChuyenDi(trip);
                     if (detailWindow.ShowDialog() == true)
                     {
@@ -171,7 +169,6 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
         // Main function button handlers
         private void btnAddLog_Click(object sender, RoutedEventArgs e)
         {
-            /*
             if (dataGridTrips.SelectedItem is QuanLyTauThuyen.Models.ChuyenDi selectedTrip)
             {
                 try
@@ -185,8 +182,9 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                     }
 
                     // Check if there's already a fishing log for this trip
-                    // Use the navigation property from ChuyenDi
-                    var existingLog = selectedTrip.NhatKyKhaiThacs?.FirstOrDefault();
+                    var existingLog = _dbContext.Set<Models.NhatKyKhaiThac>()
+                        .Where(nk => nk.IdChuyenDi == selectedTrip.IdChuyenDi)
+                        .FirstOrDefault();
 
                     if (existingLog != null)
                     {
@@ -196,8 +194,8 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
 
                         if (result == MessageBoxResult.Yes)
                         {
-                            // ChiTietNhatKyKhaiThac is a Window, so use Window wrapper
-                            var logDetailWindow = new ChiTietNhatKyKhaiThac(existingLog.IdNhatKyKhaiThac);
+                            // ChiTietNhatKyKhaiThac is a Window, so open it directly
+                            var logDetailWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(existingLog.IdNhatKyKhaiThac);
                             logDetailWindow.Owner = Window.GetWindow(this);
                             logDetailWindow.ShowDialog();
                         }
@@ -211,9 +209,11 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                             Content = new DanhSachNhatKyKhaiThac { DataContext = selectedTrip },
                             Width = 1000,
                             Height = 700,
-                            WindowStartupLocation = WindowStartupLocation.CenterScreen
+                            WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                            Owner = Window.GetWindow(this)
                         };
                         logWindow.ShowDialog();
+                        LoadUserTrips();
                     }
                 }
                 catch (Exception ex)
@@ -226,7 +226,6 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                 MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm nhật ký khai thác.",
                     "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
-            */
         }
 
         private void btnAddReceipt_Click(object sender, RoutedEventArgs e)
@@ -235,11 +234,24 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             {
                 try
                 {
-                    var receiptWindow = new QuanLyTauThuyen.Views.PhieuThu.DanhSachPhieuThu
+                    var receiptWindow = new DanhSachPhieuThu();
+                    
+                    // Configure window properties
+                    receiptWindow.Owner = Window.GetWindow(this);
+                    receiptWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    
+                    if (receiptWindow.cmbTrip != null && receiptWindow.cmbTrip.Items.Count > 0)
                     {
-                        DataContext = selectedTrip,
-                        Owner = Window.GetWindow(this)
-                    };
+                        foreach (var item in receiptWindow.cmbTrip.Items)
+                        {
+                            if (item is Models.ChuyenDi trip && trip.IdChuyenDi == selectedTrip.IdChuyenDi)
+                            {
+                                receiptWindow.cmbTrip.SelectedItem = item;
+                                break;
+                            }
+                        }
+                    }
+                    
                     receiptWindow.ShowDialog();
                     LoadUserTrips();
                 }
@@ -250,7 +262,7 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             }
             else
             {
-                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm phiếu thu.",
+                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi xem phiếu thu.",
                     "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
@@ -261,11 +273,23 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             {
                 try
                 {
-                    var expenseWindow = new ChiTietPhieuChi
+                    var expenseWindow = new DanhSachPhieuChi();
+                    
+                    expenseWindow.Owner = Window.GetWindow(this);
+                    expenseWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    
+                    if (expenseWindow.cmbTrip != null && expenseWindow.cmbTrip.Items.Count > 0)
                     {
-                        DataContext = selectedTrip,
-                        Owner = Window.GetWindow(this)
-                    };
+                        foreach (var item in expenseWindow.cmbTrip.Items)
+                        {
+                            if (item is Models.ChuyenDi trip && trip.IdChuyenDi == selectedTrip.IdChuyenDi)
+                            {
+                                expenseWindow.cmbTrip.SelectedItem = item;
+                                break;
+                            }
+                        }
+                    }
+                    
                     expenseWindow.ShowDialog();
                     LoadUserTrips();
                 }
@@ -276,7 +300,7 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             }
             else
             {
-                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm phiếu chi.",
+                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi xem phiếu chi.",
                     "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
