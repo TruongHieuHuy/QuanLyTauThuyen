@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using QuanLyTauThuyen.Data;
 using QuanLyTauThuyen.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics.CodeAnalysis;
 
 namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
 {
@@ -17,17 +18,17 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
     {
         private readonly ContextTauCaDb _context;
         private readonly int _idNhatKyKhaiThac;
-        private QuanLyTauThuyen.Models.NhatKyKhaiThac _nhatKyKhaiThac;
+        private QuanLyTauThuyen.Models.NhatKyKhaiThac? _nhatKyKhaiThac; // Make nullable
         private ObservableCollection<MeKhaiThacViewModel> _meKhaiThacList = new();
         private ObservableCollection<SanLuongViewModel> _sanLuongList = new();
 
         public ChiTietNhatKyKhaiThac(int idNhatKyKhaiThac)
         {
             InitializeComponent();
-            
+
             _context = App.DbContext ?? throw new InvalidOperationException("Không thể kết nối đến cơ sở dữ liệu");
             _idNhatKyKhaiThac = idNhatKyKhaiThac;
-            
+
             LoadData();
             SetupDataBindings();
         }
@@ -36,10 +37,6 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
         {
             try
             {
-                // Trong thực tế, cần truy vấn từ cơ sở dữ liệu
-                // Hiện tại DbContext có thể chưa có thuộc tính NhatKyKhaiThacs, nên dùng mock data
-                // _nhatKyKhaiThac = _context.NhatKyKhaiThacs.FirstOrDefault(nk => nk.IdNhatKyKhaiThac == _idNhatKyKhaiThac);
-                
                 // Mock data cho nhật ký khai thác
                 _nhatKyKhaiThac = new QuanLyTauThuyen.Models.NhatKyKhaiThac
                 {
@@ -57,49 +54,9 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                     DieuKienThoiTiet = "Trời nắng, sóng nhỏ, gió nhẹ",
                     GhiChu = "Chuyến đánh bắt thành công, đạt sản lượng cao"
                 };
-                
-                // Hiển thị dữ liệu lên giao diện
-                this.txtMaNhatKy.Text = _nhatKyKhaiThac.IdNhatKyKhaiThac.ToString();
-                this.txtChuyenDi.Text = "Chuyến " + _idNhatKyKhaiThac.ToString(); // Thay bằng dữ liệu thực
-                this.txtMaSoTau.Text = _nhatKyKhaiThac.MaSoTauGhiNhan;
-                this.txtNguoiGhi.Text = "Nguyễn Văn A"; // Thay bằng dữ liệu thực
-                this.txtThoiGianBatDau.Text = _nhatKyKhaiThac.ThoiGianBatDauKT.ToString("HH:mm dd/MM/yyyy");
-                this.txtThoiGianKetThuc.Text = _nhatKyKhaiThac.ThoiGianKetThucKT.ToString("HH:mm dd/MM/yyyy");
-                
-                if (!string.IsNullOrEmpty(_nhatKyKhaiThac.ViDo) || !string.IsNullOrEmpty(_nhatKyKhaiThac.KinhDo))
-                {
-                    this.txtViTriKhaiThac.Text = $"Vĩ độ: {_nhatKyKhaiThac.ViDo}, Kinh độ: {_nhatKyKhaiThac.KinhDo}";
-                    if (!string.IsNullOrEmpty(_nhatKyKhaiThac.MoTaViTriKhaiThac))
-                    {
-                        this.txtViTriKhaiThac.Text += $" - {_nhatKyKhaiThac.MoTaViTriKhaiThac}";
-                    }
-                }
-                else if (!string.IsNullOrEmpty(_nhatKyKhaiThac.MoTaViTriKhaiThac))
-                {
-                    this.txtViTriKhaiThac.Text = _nhatKyKhaiThac.MoTaViTriKhaiThac;
-                }
-                else
-                {
-                    this.txtViTriKhaiThac.Text = "Không có thông tin";
-                }
 
-                var nguCuInfo = new List<string>();
-                if (!string.IsNullOrEmpty(_nhatKyKhaiThac.NguCu))
-                    nguCuInfo.Add(_nhatKyKhaiThac.NguCu);
-                if (_nhatKyKhaiThac.SoLuongNguCuSuDung.HasValue)
-                    nguCuInfo.Add($"Số lượng: {_nhatKyKhaiThac.SoLuongNguCuSuDung}");
-                if (!string.IsNullOrEmpty(_nhatKyKhaiThac.DoSauNguCu))
-                    nguCuInfo.Add($"Độ sâu: {_nhatKyKhaiThac.DoSauNguCu}");
-                if (!string.IsNullOrEmpty(_nhatKyKhaiThac.DoDaiNguCu))
-                    nguCuInfo.Add($"Độ dài: {_nhatKyKhaiThac.DoDaiNguCu}");
-
-                this.txtNguCu.Text = nguCuInfo.Count > 0 ? string.Join(", ", nguCuInfo) : "Không có thông tin";
-                this.txtThoiTiet.Text = !string.IsNullOrEmpty(_nhatKyKhaiThac.DieuKienThoiTiet) 
-                    ? _nhatKyKhaiThac.DieuKienThoiTiet 
-                    : "Không có thông tin";
-                this.txtGhiChu.Text = !string.IsNullOrEmpty(_nhatKyKhaiThac.GhiChu) 
-                    ? _nhatKyKhaiThac.GhiChu 
-                    : "Không có ghi chú";
+                // Set DataContext for binding
+                this.DataContext = _nhatKyKhaiThac;
 
                 // Mock data cho các mẻ khai thác
                 _meKhaiThacList.Clear();
@@ -113,8 +70,6 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
 
         private void LoadMockData()
         {
-            // Mock data cho các mẻ khai thác
-            // Trong thực tế, cần thay thế bằng dữ liệu từ database
             _meKhaiThacList.Add(new MeKhaiThacViewModel
             {
                 MeThu = 1,
@@ -132,7 +87,7 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                     new SanLuongViewModel { TenLoai = "Cá Hồng", SoLuong = 150, GhiChu = "" }
                 }
             });
-            
+
             _meKhaiThacList.Add(new MeKhaiThacViewModel
             {
                 MeThu = 2,
@@ -154,44 +109,17 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
 
         private void SetupDataBindings()
         {
-            this.dgMeKhaiThac.ItemsSource = _meKhaiThacList;
-            this.dgChiTietSanLuong.ItemsSource = _sanLuongList;
+            dgNhatKyKhaiThac.ItemsSource = _meKhaiThacList;
         }
 
         private void dgMeKhaiThac_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (this.dgMeKhaiThac.SelectedItem is MeKhaiThacViewModel selectedMe)
-            {
-                this.btnChiTietMe.IsEnabled = true;
-                this.txtMeSelected.Text = $"Chi tiết mẻ: {selectedMe.MeThu}";
-                
-                _sanLuongList.Clear();
-                foreach (var sanLuong in selectedMe.SanLuongLoai)
-                {
-                    _sanLuongList.Add(sanLuong);
-                }
-            }
-            else
-            {
-                this.btnChiTietMe.IsEnabled = false;
-                this.txtMeSelected.Text = "Chi tiết mẻ: [Chưa chọn]";
-                _sanLuongList.Clear();
-            }
+
         }
 
         private void btnChiTietMe_Click(object sender, RoutedEventArgs e)
         {
-            // Hiện thông tin chi tiết của mẻ (có thể thực hiện trong một cửa sổ mới)
-            if (this.dgMeKhaiThac.SelectedItem is MeKhaiThacViewModel selectedMe)
-            {
-                MessageBox.Show($"Chi tiết mẻ thứ {selectedMe.MeThu}\n" +
-                                $"Thời điểm thả: {selectedMe.ThoiDiemTha:HH:mm dd/MM/yyyy}\n" +
-                                $"Vị trí thả: {selectedMe.ViTriThaDisplay}\n" +
-                                $"Thời điểm thu: {selectedMe.ThoiDiemThu:HH:mm dd/MM/yyyy}\n" +
-                                $"Vị trí thu: {selectedMe.ViTriThuDisplay}\n" +
-                                $"Tổng sản lượng: {selectedMe.TongSanLuong} KG",
-                                "Chi tiết mẻ khai thác", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+
         }
 
         private void btnInNhatKy_Click(object sender, RoutedEventArgs e)
@@ -210,11 +138,11 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
     {
         public int MeThu { get; set; }
         public DateTime ThoiDiemTha { get; set; }
-        public string ViDoTha { get; set; }
-        public string KinhDoTha { get; set; }
+        public string ViDoTha { get; set; } = string.Empty;
+        public string KinhDoTha { get; set; } = string.Empty;
         public DateTime ThoiDiemThu { get; set; }
-        public string ViDoThu { get; set; }
-        public string KinhDoThu { get; set; }
+        public string ViDoThu { get; set; } = string.Empty;
+        public string KinhDoThu { get; set; } = string.Empty;
         public decimal TongSanLuong { get; set; }
         public List<SanLuongViewModel> SanLuongLoai { get; set; } = new List<SanLuongViewModel>();
 
@@ -236,8 +164,8 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
     // View model cho sản lượng từng loài
     public class SanLuongViewModel
     {
-        public string TenLoai { get; set; }
+        public string TenLoai { get; set; } = string.Empty;
         public decimal SoLuong { get; set; }
-        public string GhiChu { get; set; }
+        public string GhiChu { get; set; } = string.Empty;
     }
 }

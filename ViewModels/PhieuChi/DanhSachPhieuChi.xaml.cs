@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,21 +19,21 @@ namespace QuanLyTauThuyen.Views
             btnAdd.Click += BtnAdd_Click;
             btnEdit.Click += BtnEdit_Click;
             btnDelete.Click += BtnDelete_Click;
-            cmbTrip.SelectionChanged += cmbTrip_SelectionChanged;
-            datePickerTrip.SelectedDateChanged += datePickerTrip_SelectedDateChanged;
         }
 
         private void LoadExpenditureList()
         {
             var list = _context.PhieuChis
-                .Select(pc => new
+                .OrderByDescending(pc => pc.NgayLapPhieuChi)
+                .Select(pc => new PhieuChiViewModel
                 {
-                    IdExpenditure = pc.IdPhieuChi,
-                    Date = pc.NgayLapPhieuChi,
-                    Amount = pc.TongTienChi,
-                    Description = pc.GhiChuPhieuChi
+                    IdPhieuChi = pc.IdPhieuChi,
+                    NgayLapPhieuChi = pc.NgayLapPhieuChi,
+                    TongTienChi = pc.TongTienChi,
+                    TrangThaiPhieuChi = pc.TrangThaiPhieuChi,
+                    GhiChuPhieuChi = pc.GhiChuPhieuChi,
+                    IdChuyenDi = pc.IdChuyenDi
                 })
-                .OrderByDescending(x => x.Date)
                 .ToList();
             dataGridExpenditure.ItemsSource = list;
         }
@@ -50,6 +49,7 @@ namespace QuanLyTauThuyen.Views
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
             var detailWindow = new ChiTietPhieuChi();
+            detailWindow.Owner = this;
             if (detailWindow.ShowDialog() == true)
             {
                 LoadExpenditureList();
@@ -64,11 +64,26 @@ namespace QuanLyTauThuyen.Views
                 return;
             }
 
-            dynamic selected = dataGridExpenditure.SelectedItem;
-            int idPhieuChi = selected.IdExpenditure;
+            int idPhieuChi;
+            if (dataGridExpenditure.SelectedItem is PhieuChiViewModel selected)
+            {
+                idPhieuChi = selected.IdPhieuChi;
+            }
+            else
+            {
+                MessageBox.Show("Không thể xác định phiếu chi được chọn.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
-            // Mở cửa sổ ChiTietPhieuChi và truyền id để hiển thị dữ liệu
+            var phieuChi = _context.PhieuChis.FirstOrDefault(pc => pc.IdPhieuChi == idPhieuChi);
+            if (phieuChi == null)
+            {
+                MessageBox.Show("Phiếu chi không tồn tại trong cơ sở dữ liệu.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             var detailWindow = new ChiTietPhieuChi(idPhieuChi);
+            detailWindow.Owner = this;
             if (detailWindow.ShowDialog() == true)
             {
                 LoadExpenditureList();
@@ -83,8 +98,16 @@ namespace QuanLyTauThuyen.Views
                 return;
             }
 
-            dynamic selected = dataGridExpenditure.SelectedItem;
-            int idPhieuChi = selected.IdExpenditure;
+            int idPhieuChi;
+            if (dataGridExpenditure.SelectedItem is PhieuChiViewModel selected)
+            {
+                idPhieuChi = selected.IdPhieuChi;
+            }
+            else
+            {
+                MessageBox.Show("Không thể xác định phiếu chi được chọn.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
             var result = MessageBox.Show("Bạn có chắc chắn muốn xóa phiếu chi này không?",
                 "Xác nhận xóa", MessageBoxButton.YesNo, MessageBoxImage.Question);
@@ -127,13 +150,11 @@ namespace QuanLyTauThuyen.Views
         {
             var query = _context.PhieuChis.AsQueryable();
 
-            // Filter by trip
             if (cmbTrip.SelectedItem is Models.ChuyenDi selectedTrip)
             {
                 query = query.Where(pc => pc.IdChuyenDi == selectedTrip.IdChuyenDi);
             }
 
-            // Filter by date
             if (datePickerTrip.SelectedDate.HasValue)
             {
                 var selectedDate = datePickerTrip.SelectedDate.Value.Date;
@@ -141,17 +162,29 @@ namespace QuanLyTauThuyen.Views
             }
 
             var filteredList = query
-                .Select(pc => new
+                .Select(pc => new PhieuChiViewModel
                 {
-                    IdExpenditure = pc.IdPhieuChi,
-                    Date = pc.NgayLapPhieuChi,
-                    Amount = pc.TongTienChi,
-                    Description = pc.GhiChuPhieuChi
+                    IdPhieuChi = pc.IdPhieuChi,
+                    NgayLapPhieuChi = pc.NgayLapPhieuChi,
+                    TongTienChi = pc.TongTienChi,
+                    TrangThaiPhieuChi = pc.TrangThaiPhieuChi,
+                    GhiChuPhieuChi = pc.GhiChuPhieuChi,
+                    IdChuyenDi = pc.IdChuyenDi
                 })
-                .OrderByDescending(x => x.Date)
+                .OrderByDescending(x => x.NgayLapPhieuChi)
                 .ToList();
 
             dataGridExpenditure.ItemsSource = filteredList;
         }
+    }
+
+    public class PhieuChiViewModel
+    {
+        public int IdPhieuChi { get; set; }
+        public DateTime NgayLapPhieuChi { get; set; }
+        public decimal? TongTienChi { get; set; }
+        public string TrangThaiPhieuChi { get; set; } = string.Empty;
+        public string? GhiChuPhieuChi { get; set; }
+        public int IdChuyenDi { get; set; }
     }
 }

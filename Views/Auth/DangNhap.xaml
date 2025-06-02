@@ -14,14 +14,6 @@
 
     <Grid>
         <!--  Logo  -->
-        <Image
-            Width="150"
-            Height="148"
-            Margin="76,194,0,0"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Top"
-            Source="/Images/logo.png"
-            Stretch="Fill" />
 
         <!--  Title  -->
         <TextBlock
@@ -115,5 +107,14 @@
                 </StackPanel>
             </Grid>
         </GroupBox>
+        <Image
+            Width="150"
+            Height="148"
+            Margin="76,194,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Source="/Images/logo.png"
+            Stretch="Fill"
+            Visibility="Visible" />
     </Grid>
 </Window>

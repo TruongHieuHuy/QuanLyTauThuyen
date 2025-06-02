@@ -8,7 +8,7 @@
     Title="Quản Lý Doanh Thu"
     Width="1000"
     Height="600"
-    Background="#F5F5F5"
+    Background="#FAFAFA"
     mc:Ignorable="d">
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -25,6 +25,7 @@
             HorizontalAlignment="Center"
             FontSize="24"
             FontWeight="Bold"
+            Foreground="#444"
             Text="Danh Sách Phiếu Thu" />
 
         <!--  Filter Controls  -->
@@ -32,36 +33,48 @@
             Grid.Row="1"
             Margin="10"
             Orientation="Horizontal">
-            <TextBlock VerticalAlignment="Center" Text="Chuyến đi:" />
+            <TextBlock
+                VerticalAlignment="Center"
+                Foreground="#444"
+                Text="Chuyến đi:" />
             <ComboBox
                 x:Name="cmbTrip"
                 Width="150"
-                Margin="5,0,10,0"
+                Margin="20,0,30,0"
                 SelectionChanged="cmbTrip_SelectionChanged" />
 
-            <TextBlock VerticalAlignment="Center" Text="Thời gian đi:" />
+            <TextBlock
+                VerticalAlignment="Center"
+                Foreground="#444"
+                Text="Thời gian đi:" />
 
             <DatePicker
                 x:Name="datePickerTrip"
                 Width="150"
-                Margin="5,0,0,0"
+                Margin="20,0,80,0"
                 SelectedDateChanged="datePickerTrip_SelectedDateChanged" />
 
             <Button
                 x:Name="btnAdd"
                 Width="100"
-                Margin="5"
-                Content="Thêm Phiếu Thu" />
+                Margin="5,0,20,0"
+                Background="#B3C6E7"
+                Content="Thêm Phiếu Thu"
+                Foreground="#222" />
             <Button
                 x:Name="btnEdit"
                 Width="100"
-                Margin="5"
-                Content="Sửa Phiếu Thu" />
+                Margin="5,0,20,0"
+                Background="#E0E0E0"
+                Content="Sửa Phiếu Thu"
+                Foreground="#222" />
             <Button
                 x:Name="btnDelete"
                 Width="100"
-                Margin="5"
-                Content="Xóa Phiếu Thu" />
+                Margin="5,0,20,0"
+                Background="#E7B3B3"
+                Content="Xóa Phiếu Thu"
+                Foreground="#222" />
         </StackPanel>
 
         <!--  Revenue List  -->
@@ -69,26 +82,54 @@
             x:Name="dataGridRevenue"
             Grid.Row="2"
             Margin="10"
+            AlternatingRowBackground="#E8E8E8"
             AutoGenerateColumns="False"
+            Background="#F5F5F5"
             CanUserAddRows="False"
-            IsReadOnly="True">
+            Foreground="#444"
+            IsReadOnly="True"
+            RowBackground="#F0F0F0">
             <DataGrid.Columns>
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding IdRevenue}"
+                    Binding="{Binding IdPhieuThu}"
                     Header="Mã Phiếu Thu" />
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding Date, StringFormat=d}"
-                    Header="Ngày" />
+                    Binding="{Binding IdChuyenDi}"
+                    Header="Mã Chuyến Đi" />
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding Amount, StringFormat=N0}"
-                    Header="Số Tiền" />
+                    Binding="{Binding NgayLapPhieuThu, StringFormat=d}"
+                    Header="Ngày Lập" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding TongTienThu, StringFormat=N0}"
+                    Header="Tổng Tiền" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding TrangThaiPhieuThu}"
+                    Header="Trạng Thái">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TrangThaiPhieuThu}" Value="Đã thanh toán">
+                                    <Setter Property="Foreground" Value="Green" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding TrangThaiPhieuThu}" Value="Đã hủy">
+                                    <Setter Property="Foreground" Value="Red" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding TrangThaiPhieuThu}" Value="Chưa thanh toán">
+                                    <Setter Property="Foreground" Value="Orange" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
                 <DataGridTextColumn
                     Width="2*"
-                    Binding="{Binding Description}"
-                    Header="Mô Tả" />
+                    Binding="{Binding GhiChuPhieuThu}"
+                    Header="Ghi Chú" />
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

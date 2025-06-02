@@ -23,7 +23,7 @@ namespace QuanLyTauThuyen.Models
         public DateTime NgayLapPhieuThu { get; set; } = DateTime.Now;
 
         [MaxLength(50)]
-        public string? SoHoaDonThu { get; set; } // Unique if not null
+        public string? SoHoaDonThu { get; set; }
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]

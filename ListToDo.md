@@ -36,8 +36,6 @@ Trang chủ:
 - Cài đặt vẫn chưa có tính năng gì. 
 	- tùy chỉnh hệ thống:  hướng dẫn,...
 	- Yêu cầu: có thể chuyển qua 1 trang riêng.
-	- Thêm trang Notication để có thể dẽ dàng.
-- Trang chủ hơi thiếu : Cài đặt những cái hiện có ví dụ như chuyến đi , những phiếu gần nhất, thêm hoặt các chức năng tương tự.
 
 
 
@@ -50,9 +48,68 @@ Trang chủ:
 
 6. Ghi phiếu thu & chi
 
-7. Thống kê (Chưa kiểm duyệt)
+7. Thống kê (Chưa kiểm duyệ>
 
-8. vị trí (Tính năng cao / chưa cần làm)
+8. vị trí (Tính năng cao / chưa cần làm)Xử lý được phần thêm vào thuyền viên.
 
 
-Xử lý được phần thêm vào thuyền viên.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Cần làm gấp:
+- 3 chức năng chính trong chuyến đi:
+  - Ghi nhật ký khai thác
+  - Ghi phiếu thu
+  - Ghi phiếu chi
+
+- Thống kê được số liệu từ chuyến đi;
+
+
+
+
+
+Cần sửa bảng thêm thuyền viên mới = Hợp đồng lao động 
+Tạo ra các file in được PPF cho hợp đồng lao động, phiếu thu, phiếu chi, Thống kê
+Phân quyền cho thuyền viên  (CURD: Thêm phiếu chi, phiếu thu, nhật ký khai thác)
+
+
+
+
+
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

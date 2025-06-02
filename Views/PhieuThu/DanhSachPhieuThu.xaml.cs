@@ -25,14 +25,16 @@ namespace QuanLyTauThuyen.Views.PhieuThu
         private void LoadRevenueList()
         {
             var list = _context.PhieuThus
-                .Select(pt => new
+                .OrderByDescending(pt => pt.NgayLapPhieuThu)
+                .Select(pt => new PhieuThuViewModel
                 {
-                    IdRevenue = pt.IdPhieuThu,
-                    Date = pt.NgayLapPhieuThu,
-                    Amount = pt.TongTienThu,
-                    Description = pt.GhiChuPhieuThu
+                    IdPhieuThu = pt.IdPhieuThu,
+                    NgayLapPhieuThu = pt.NgayLapPhieuThu,
+                    TongTienThu = pt.TongTienThu,
+                    TrangThaiPhieuThu = pt.TrangThaiPhieuThu,
+                    GhiChuPhieuThu = pt.GhiChuPhieuThu,
+                    IdChuyenDi = pt.IdChuyenDi
                 })
-                .OrderByDescending(x => x.Date)
                 .ToList();
             dataGridRevenue.ItemsSource = list;
         }
@@ -48,6 +50,7 @@ namespace QuanLyTauThuyen.Views.PhieuThu
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
             var detailWindow = new ChiTietPhieuThu();
+            detailWindow.Owner = this;
             if (detailWindow.ShowDialog() == true)
             {
                 LoadRevenueList();
@@ -62,11 +65,27 @@ namespace QuanLyTauThuyen.Views.PhieuThu
                 return;
             }
 
-            // Get selected item
-            dynamic selected = dataGridRevenue.SelectedItem;
-            int idPhieuThu = selected.IdRevenue;
+            // Get the selected IdPhieuThu
+            int idPhieuThu;
+            if (dataGridRevenue.SelectedItem is PhieuThuViewModel selected)
+            {
+                idPhieuThu = selected.IdPhieuThu;
+            }
+            else
+            {
+                MessageBox.Show("Không thể xác định phiếu thu được chọn.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
+            var phieuThu = _context.PhieuThus.FirstOrDefault(pt => pt.IdPhieuThu == idPhieuThu);
+            if (phieuThu == null)
+            {
+                MessageBox.Show("Phiếu thu không tồn tại trong cơ sở dữ liệu.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            
             var detailWindow = new ChiTietPhieuThu(idPhieuThu);
+            detailWindow.Owner = this;
             if (detailWindow.ShowDialog() == true)
             {
                 LoadRevenueList();
@@ -82,8 +101,16 @@ namespace QuanLyTauThuyen.Views.PhieuThu
             }
 
             // Get selected item
-            dynamic selected = dataGridRevenue.SelectedItem;
-            int idPhieuThu = selected.IdRevenue;
+            int idPhieuThu;
+            if (dataGridRevenue.SelectedItem is PhieuThuViewModel selected)
+            {
+                idPhieuThu = selected.IdPhieuThu;
+            }
+            else
+            {
+                MessageBox.Show("Không thể xác định phiếu thu được chọn.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
 
             // Confirm deletion
             var result = MessageBox.Show("Bạn có chắc chắn muốn xóa phiếu thu này không?", 
@@ -145,17 +172,29 @@ namespace QuanLyTauThuyen.Views.PhieuThu
 
             // Apply filters and update grid
             var filteredList = query
-                .Select(pt => new
+                .Select(pt => new PhieuThuViewModel
                 {
-                    IdRevenue = pt.IdPhieuThu,
-                    Date = pt.NgayLapPhieuThu,
-                    Amount = pt.TongTienThu,
-                    Description = pt.GhiChuPhieuThu
+                    IdPhieuThu = pt.IdPhieuThu,
+                    NgayLapPhieuThu = pt.NgayLapPhieuThu,
+                    TongTienThu = pt.TongTienThu,
+                    TrangThaiPhieuThu = pt.TrangThaiPhieuThu,
+                    GhiChuPhieuThu = pt.GhiChuPhieuThu,
+                    IdChuyenDi = pt.IdChuyenDi
                 })
-                .OrderByDescending(x => x.Date)
+                .OrderByDescending(x => x.NgayLapPhieuThu)
                 .ToList();
 
             dataGridRevenue.ItemsSource = filteredList;
         }
+    }
+
+    public class PhieuThuViewModel
+    {
+        public int IdPhieuThu { get; set; }
+        public DateTime NgayLapPhieuThu { get; set; }
+        public decimal? TongTienThu { get; set; }
+        public string TrangThaiPhieuThu { get; set; } = string.Empty;
+        public string? GhiChuPhieuThu { get; set; }
+        public int IdChuyenDi { get; set; }
     }
 }

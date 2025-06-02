@@ -15,7 +15,6 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!--  Header  -->
@@ -50,18 +49,24 @@
             <Button
                 x:Name="btnAdd"
                 Width="100"
-                Margin="5"
-                Content="Thêm Phiếu Chi" />
+                Margin="5,0,20,0"
+                Background="#B3C6E7"
+                Content="Thêm Phiếu Chi"
+                Foreground="#222" />
             <Button
                 x:Name="btnEdit"
                 Width="100"
-                Margin="5"
-                Content="Sửa Phiếu Chi" />
+                Margin="5,0,20,0"
+                Background="#E0E0E0"
+                Content="Sửa Phiếu Chi"
+                Foreground="#222" />
             <Button
                 x:Name="btnDelete"
                 Width="100"
-                Margin="5"
-                Content="Xóa Phiếu Chi" />
+                Margin="5,0,20,0"
+                Background="#E7B3B3"
+                Content="Xóa Phiếu Chi"
+                Foreground="#222" />
         </StackPanel>
 
         <!--  Expenditure List  -->
@@ -69,25 +74,53 @@
             x:Name="dataGridExpenditure"
             Grid.Row="2"
             Margin="10"
+            AlternatingRowBackground="#E8E8E8"
             AutoGenerateColumns="False"
+            Background="#F5F5F5"
             CanUserAddRows="False"
-            IsReadOnly="True">
+            Foreground="#444"
+            IsReadOnly="True"
+            RowBackground="#F0F0F0">
             <DataGrid.Columns>
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding IdExpenditure}"
+                    Binding="{Binding IdPhieuChi}"
                     Header="Mã Phiếu Chi" />
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding Date, StringFormat=d}"
-                    Header="Ngày" />
+                    Binding="{Binding IdChuyenDi}"
+                    Header="Mã Chuyến Đi" />
                 <DataGridTextColumn
                     Width="*"
-                    Binding="{Binding Amount, StringFormat=N0}"
-                    Header="Số Tiền" />
+                    Binding="{Binding NgayLapPhieuChi, StringFormat=d}"
+                    Header="Ngày Lập" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding TongTienChi, StringFormat=N0}"
+                    Header="Tổng Tiền" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding TrangThaiPhieuChi}"
+                    Header="Trạng Thái">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding TrangThaiPhieuChi}" Value="Đã thanh toán">
+                                    <Setter Property="Foreground" Value="Green" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding TrangThaiPhieuChi}" Value="Đã hủy">
+                                    <Setter Property="Foreground" Value="Red" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding TrangThaiPhieuChi}" Value="Chưa thanh toán">
+                                    <Setter Property="Foreground" Value="Orange" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
                 <DataGridTextColumn
                     Width="2*"
-                    Binding="{Binding Description}"
+                    Binding="{Binding GhiChuPhieuChi}"
                     Header="Ghi Chú" />
             </DataGrid.Columns>
         </DataGrid>

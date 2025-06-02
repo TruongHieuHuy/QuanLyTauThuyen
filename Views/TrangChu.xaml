@@ -104,7 +104,7 @@
                 x:Name="welcomePanel"
                 Margin="0,70,0,0"
                 Background="#FAFAFA">
-                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Top">
                     <TextBlock
                         FontSize="28"
                         FontWeight="Bold"
@@ -186,7 +186,7 @@
                                 Header="Cảng Xuất Bến" />
                             <DataGridTextColumn
                                 Width="120"
-                                Binding="{Binding NgayXuatBen, StringFormat={}{0:dd/MM/yyyy}}"
+                                Binding="{Binding NgayXuatBen, StringFormat=\{0:dd/MM/yyyy\}}"
                                 Header="Ngày Xuất Bến" />
                             <DataGridTextColumn
                                 Width="120"
