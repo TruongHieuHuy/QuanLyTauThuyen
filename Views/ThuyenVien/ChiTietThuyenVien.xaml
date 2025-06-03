@@ -6,218 +6,245 @@
     xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ThuyenVien"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Thông tin Thuyền Viên"
-    d:DesignHeight="450"
+    d:DesignHeight="550"
     d:DesignWidth="800"
-    Background="AliceBlue"
+    Background="WhiteSmoke"
     mc:Ignorable="d">
 
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <Window.Resources>
+        <Style x:Key="FormLabelStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,10,0" />
+        </Style>
+        <Style x:Key="FormInputStyle" TargetType="Control">
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style BasedOn="{StaticResource FormInputStyle}" TargetType="TextBox" />
+        <Style BasedOn="{StaticResource FormInputStyle}" TargetType="ComboBox" />
+        <Style BasedOn="{StaticResource FormInputStyle}" TargetType="DatePicker" />
+    </Window.Resources>
 
-        <!--  Header  -->
-        <TextBlock
-            Grid.Row="0"
-            Margin="0,0,0,20"
-            HorizontalAlignment="Center"
-            FontSize="24"
-            FontWeight="Bold"
-            Text="THÔNG TIN THUYỀN VIÊN" />
-
-        <!--  Form Content  -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-
-            <!--  Họ tên  -->
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="0"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="Họ tên:" />
-            <TextBox
-                Name="txtHoTen"
-                Grid.Row="0"
-                Grid.Column="1"
-                Margin="0,0,20,10"
-                Padding="5" />
-
-            <!--  Chức vụ  -->
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="2"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="Chức vụ:" />
-            <ComboBox
-                Name="cboChucVu"
-                Grid.Row="0"
-                Grid.Column="3"
-                Margin="0,0,0,10"
-                Padding="5"
-                DisplayMemberPath="TenChucVu"
-                SelectedValuePath="IdChucVu" />
-
-            <!--  CCCD  -->
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="0"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="CCCD:" />
-            <TextBox
-                Name="txtCCCD"
-                Grid.Row="1"
-                Grid.Column="1"
-                Margin="0,0,20,10"
-                Padding="5" />
-
-            <!--  Ngày sinh  -->
-            <TextBlock
-                Grid.Row="1"
-                Grid.Column="2"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="Ngày sinh:" />
-            <DatePicker
-                Name="dpNgaySinh"
-                Grid.Row="1"
-                Grid.Column="3"
-                Margin="0,0,0,10"
-                Padding="5" />
-
-            <!--  Số điện thoại  -->
-            <TextBlock
-                Grid.Row="2"
-                Grid.Column="0"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="Số điện thoại:" />
-            <TextBox
-                Name="txtSoDienThoai"
-                Grid.Row="2"
-                Grid.Column="1"
-                Margin="0,0,20,10"
-                Padding="5" />
-
-            <!--  Địa chỉ  -->
-            <TextBlock
-                Grid.Row="2"
-                Grid.Column="2"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="Địa chỉ:" />
-            <TextBox
-                Name="txtDiaChi"
-                Grid.Row="2"
-                Grid.Column="3"
-                Margin="0,0,0,10"
-                Padding="5" />
-
-            <!--  Hình ảnh thuyền viên  -->
-            <TextBlock
-                Grid.Row="3"
-                Grid.Column="0"
-                Margin="0,0,10,10"
-                VerticalAlignment="Center"
-                Text="Hình ảnh:" />
-            <StackPanel
-                Grid.Row="3"
-                Grid.Column="1"
-                Margin="0,0,0,10"
-                Orientation="Horizontal">
-                <Image
-                    Name="imgHinhAnhThuyenVien"
-                    Width="80"
-                    Height="100"
-                    Margin="0,0,10,0"
-                    VerticalAlignment="Center"
-                    Stretch="UniformToFill" />
-                <Button
-                    Name="btnChonHinhAnh"
-                    Width="80"
-                    Height="30"
-                    VerticalAlignment="Center"
-                    Content="Chọn ảnh..." />
+    <Border
+        Margin="30"
+        Padding="24"
+        Background="White"
+        BorderBrush="#3498db"
+        BorderThickness="2"
+        CornerRadius="16">
+        <DockPanel LastChildFill="True">
+            <!--  Header  -->
+            <StackPanel Margin="0,0,0,24" DockPanel.Dock="Top">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="#2c3e50"
+                    Text="THÔNG TIN THUYỀN VIÊN" />
+                <Separator
+                    Height="2"
+                    Margin="0,12,0,0"
+                    Background="#3498db" />
             </StackPanel>
 
-            <!--  Ghi chú  -->
-            <TextBlock
-                Grid.Row="4"
-                Grid.Column="0"
-                Margin="0,10,10,10"
-                VerticalAlignment="Top"
-                Text="Ghi chú:" />
-            <TextBox
-                Name="txtGhiChu"
-                Grid.Row="4"
-                Grid.Column="1"
-                Grid.ColumnSpan="3"
-                Height="60"
-                Margin="0,10,0,10"
-                Padding="5"
-                AcceptsReturn="True"
-                TextWrapping="Wrap"
-                VerticalScrollBarVisibility="Auto" />
-        </Grid>
+            <!--  Main Content  -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1.2*" />
+                </Grid.ColumnDefinitions>
 
-        <!--  Buttons  -->
-        <StackPanel
-            Grid.Row="2"
-            Margin="0,20,0,0"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal">
-            <Button
-                Name="btnXemChungChi"
-                Width="140"
-                Height="30"
-                Margin="0,0,10,0"
-                Background="#f39c12"
-                Content="Xem chứng chỉ"
-                Foreground="White"
-                Click="btnXemChungChi_Click" />
-            <Button
-                Name="btnTaoTaiKhoan"
-                Width="100"
-                Height="30"
-                Margin="0,0,10,0"
-                Background="#2ecc71"
-                Click="btnTaoTaiKhoan_Click"
-                Content="Tạo tài khoản"
-                Foreground="White" />
-            <Button
-                Name="btnLuu"
-                Width="100"
-                Height="30"
-                Margin="0,0,10,0"
-                Background="#3498db"
-                Content="Lưu"
-                Foreground="White" />
-            <Button
-                Name="btnHuy"
-                Width="100"
-                Height="30"
-                Click="btnHuy_Click"
-                Content="Hủy" />
-        </StackPanel>
-    </Grid>
+                <!--  Left: Form Fields  -->
+                <ScrollViewer
+                    Grid.Column="0"
+                    Margin="0,0,24,0"
+                    VerticalScrollBarVisibility="Auto">
+                    <Grid VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" /> 
+                            <!--  Labels  -->
+                            <ColumnDefinition Width="*" />   
+                            <!--  Controls  -->
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" /> 
+                            <!--  Ho ten  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  Chuc vu  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  CCCD  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  Ngay sinh  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  So dien thoai  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  Dia chi  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  Ghi chu Label  -->
+                            <RowDefinition Height="Auto" /> 
+                            <!--  Ghi chu TextBox  -->
+                        </Grid.RowDefinitions>
+
+                        <!--  Họ tên  -->
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource FormLabelStyle}"
+                            Text="Họ tên:" />
+                        <TextBox
+                            Name="txtHoTen"
+                            Grid.Row="0"
+                            Grid.Column="1" />
+
+                        <!--  Chức vụ  -->
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource FormLabelStyle}"
+                            Text="Chức vụ:" />
+                        <ComboBox
+                            Name="cboChucVu"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            DisplayMemberPath="TenChucVu"
+                            SelectedValuePath="IdChucVu" />
+
+                        <!--  CCCD  -->
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Style="{StaticResource FormLabelStyle}"
+                            Text="CCCD:" />
+                        <TextBox
+                            Name="txtCCCD"
+                            Grid.Row="2"
+                            Grid.Column="1" />
+
+                        <!--  Ngày sinh  -->
+                        <TextBlock
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Style="{StaticResource FormLabelStyle}"
+                            Text="Ngày sinh:" />
+                        <DatePicker
+                            Name="dpNgaySinh"
+                            Grid.Row="3"
+                            Grid.Column="1" />
+
+                        <!--  Số điện thoại  -->
+                        <TextBlock
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Style="{StaticResource FormLabelStyle}"
+                            Text="Số điện thoại:" />
+                        <TextBox
+                            Name="txtSoDienThoai"
+                            Grid.Row="4"
+                            Grid.Column="1" />
+
+                        <!--  Địa chỉ  -->
+                        <TextBlock
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Style="{StaticResource FormLabelStyle}"
+                            Text="Địa chỉ:" />
+                        <TextBox
+                            Name="txtDiaChi"
+                            Grid.Row="5"
+                            Grid.Column="1" />
+
+                        <!--  Ghi chú Label  -->
+                        <TextBlock
+                            Grid.Row="6"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Margin="0,0,0,4"
+                            FontWeight="SemiBold"
+                            Text="Ghi chú:" />
+                        <!--  Ghi chú TextBox  -->
+                        <TextBox
+                            Name="txtGhiChu"
+                            Grid.Row="7"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Height="80"
+                            Margin="0,0,0,12"
+                            Padding="6"
+                            VerticalContentAlignment="Top"
+                            AcceptsReturn="True"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" />
+                    </Grid>
+                </ScrollViewer>
+
+                <!--  Right: Image and Buttons  -->
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top">
+                    <!--  Hình ảnh thuyền viên  -->
+                    <Border
+                        Margin="0,0,0,12"
+                        Padding="6"
+                        Background="#f8f8f8"
+                        BorderBrush="#bdc3c7"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Image
+                            Name="imgHinhAnhThuyenVien"
+                            Width="120"
+                            Height="150"
+                            Stretch="UniformToFill" />
+                    </Border>
+                    <Button
+                        Name="btnChonHinhAnh"
+                        Width="120"
+                        Height="32"
+                        Margin="0,0,0,24"
+                        Background="#ecf0f1"
+                        Content="Chọn ảnh..."
+                        Foreground="#2c3e50" />
+                    <!--  Action Buttons  -->
+                    <StackPanel HorizontalAlignment="Stretch" Orientation="Vertical">
+                        <Button
+                            Name="btnXemChungChi"
+                            Height="36"
+                            Margin="0,0,0,10"
+                            Background="#f39c12"
+                            Click="BtnXemChungChi_Click"
+                            Content="Xem chứng chỉ"
+                            FontWeight="Bold"
+                            Foreground="White" />
+                        <Button
+                            Name="btnTaoTaiKhoan"
+                            Height="36"
+                            Margin="0,0,0,10"
+                            Background="#2ecc71"
+                            Click="btnTaoTaiKhoan_Click"
+                            Content="Tạo tài khoản"
+                            FontWeight="Bold"
+                            Foreground="White" />
+                        <Button
+                            Name="btnLuu"
+                            Height="36"
+                            Margin="0,0,0,10"
+                            Background="#3498db"
+                            Content="Lưu"
+                            FontWeight="Bold"
+                            Foreground="White" />
+                        <Button
+                            Name="btnHuy"
+                            Height="36"
+                            Background="#e74c3c"
+                            Click="btnHuy_Click"
+                            Content="Hủy"
+                            FontWeight="Bold"
+                            Foreground="White" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+    </Border>
 </Window>

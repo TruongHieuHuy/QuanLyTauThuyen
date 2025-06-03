@@ -6,166 +6,211 @@
     xmlns:local="clr-namespace:QuanLyTauThuyen.Views.ThuyenVien"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="DanhSachChungChi"
-    d:DesignHeight="450"
-    d:DesignWidth="800"
-    Background="AliceBlue"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    Background="#F4F8FB"
     mc:Ignorable="d">
 
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+    <Border
+        Margin="30"
+        Padding="24"
+        Background="White"
+        BorderBrush="#D1E3F6"
+        BorderThickness="1"
+        CornerRadius="12">
+        <DockPanel LastChildFill="True">
+            <!--  Header  -->
+            <StackPanel Margin="0,0,0,18" DockPanel.Dock="Top">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    FontSize="26"
+                    FontWeight="Bold"
+                    Foreground="#2A4D69"
+                    Text="DANH SÁCH CHỨNG CHỈ THUYỀN VIÊN" />
+                <Separator
+                    Height="2"
+                    Margin="0,12,0,0"
+                    Background="#D1E3F6" />
+            </StackPanel>
 
-        <TextBlock
-            Margin="0,0,0,20"
-            HorizontalAlignment="Center"
-            FontSize="22"
-            FontWeight="Bold"
-            Text="DANH SÁCH CHỨNG CHỈ THUYỀN VIÊN" />
-
-        <DataGrid
-            x:Name="dgChungChi"
-            Grid.Row="1"
-            Margin="0,0,0,10"
-            AutoGenerateColumns="False"
-            CanUserAddRows="False"
-            SelectionMode="Single">
-            <DataGrid.Columns>
-                <DataGridTextColumn
-                    Width="60"
-                    Binding="{Binding IdChungChiTV}"
-                    Header="ID" />
-                <DataGridTextColumn
-                    Width="200"
-                    Binding="{Binding TenChungChi}"
-                    Header="Tên chứng chỉ" />
-                <DataGridTextColumn
-                    Width="120"
-                    Binding="{Binding SoChungChi}"
-                    Header="Số chứng chỉ" />
-                <DataGridTextColumn
-                    Width="150"
-                    Binding="{Binding NoiCapChungChi}"
-                    Header="Nơi cấp" />
-                <DataGridTextColumn
-                    Width="100"
-                    Binding="{Binding NgayCapChungChi, StringFormat=dd/MM/yyyy}"
-                    Header="Ngày cấp" />
-                <DataGridTextColumn
-                    Width="100"
-                    Binding="{Binding NgayHetHanChungChi, StringFormat=dd/MM/yyyy}"
-                    Header="Ngày hết hạn" />
-                <DataGridTextColumn
-                    Width="*"
-                    Binding="{Binding GhiChu}"
-                    Header="Ghi chú" />
-            </DataGrid.Columns>
-        </DataGrid>
-
-        <GroupBox
-            Grid.Row="2"
-            Margin="0,10,0,0"
-            Header="Thông tin chứng chỉ">
-            <Grid Margin="10">
+            <!--  Main Content  -->
+            <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1.2*" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Label
-                    Grid.Row="0"
+
+                <!--  DataGrid Section  -->
+                <Border
                     Grid.Column="0"
-                    VerticalAlignment="Center"
-                    Content="Tên chứng chỉ:" />
-                <TextBox
-                    x:Name="txtTenChungChi"
-                    Grid.Row="0"
+                    Margin="0,0,18,0"
+                    Background="#F8FBFF"
+                    BorderBrush="#D1E3F6"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <DataGrid
+                        x:Name="dgChungChi"
+                        Margin="8"
+                        AlternatingRowBackground="#F0F6FA"
+                        AutoGenerateColumns="False"
+                        BorderThickness="0"
+                        CanUserAddRows="False"
+                        ColumnHeaderHeight="36"
+                        FontSize="15"
+                        GridLinesVisibility="None"
+                        HeadersVisibility="Column"
+                        RowBackground="White"
+                        RowHeight="32"
+                        SelectionChanged="DgChungChi_SelectionChanged"
+                        SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Width="50"
+                                Binding="{Binding IdChungChiTV}"
+                                Header="ID" />
+                            <DataGridTextColumn
+                                Width="180"
+                                Binding="{Binding TenChungChi}"
+                                Header="Tên chứng chỉ" />
+                            <DataGridTextColumn
+                                Width="110"
+                                Binding="{Binding SoChungChi}"
+                                Header="Số chứng chỉ" />
+                            <DataGridTextColumn
+                                Width="120"
+                                Binding="{Binding NoiCapChungChi}"
+                                Header="Nơi cấp" />
+                            <DataGridTextColumn
+                                Width="110"
+                                Binding="{Binding NgayCapChungChi, StringFormat=dd/MM/yyyy}"
+                                Header="Ngày cấp" />
+                            <DataGridTextColumn
+                                Width="110"
+                                Binding="{Binding NgayHetHanChungChi, StringFormat=dd/MM/yyyy}"
+                                Header="Ngày hết hạn" />
+                            <DataGridTextColumn
+                                Width="*"
+                                Binding="{Binding GhiChu}"
+                                Header="Ghi chú" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+
+                <!--  Form Section  -->
+                <Border
                     Grid.Column="1"
-                    Margin="5" />
-                <Label
-                    Grid.Row="0"
-                    Grid.Column="2"
-                    VerticalAlignment="Center"
-                    Content="Số chứng chỉ:" />
-                <TextBox
-                    x:Name="txtSoChungChi"
-                    Grid.Row="0"
-                    Grid.Column="3"
-                    Margin="5" />
-                <Label
-                    Grid.Row="1"
-                    Grid.Column="0"
-                    VerticalAlignment="Center"
-                    Content="Nơi cấp:" />
-                <TextBox
-                    x:Name="txtNoiCapChungChi"
-                    Grid.Row="1"
-                    Grid.Column="1"
-                    Margin="5" />
-                <Label
-                    Grid.Row="1"
-                    Grid.Column="2"
-                    VerticalAlignment="Center"
-                    Content="Ngày cấp:" />
-                <DatePicker
-                    x:Name="dpNgayCapChungChi"
-                    Grid.Row="1"
-                    Grid.Column="3"
-                    Margin="5" />
-                <Label
-                    Grid.Row="2"
-                    Grid.Column="0"
-                    VerticalAlignment="Center"
-                    Content="Ngày hết hạn:" />
-                <DatePicker
-                    x:Name="dpNgayHetHanChungChi"
-                    Grid.Row="2"
-                    Grid.Column="1"
-                    Margin="5" />
-                <Label
-                    Grid.Row="2"
-                    Grid.Column="2"
-                    VerticalAlignment="Center"
-                    Content="Ghi chú:" />
-                <TextBox
-                    x:Name="txtGhiChu"
-                    Grid.Row="2"
-                    Grid.Column="3"
-                    Margin="5" />
-                <Label
-                    Grid.Row="3"
-                    Grid.Column="0"
-                    VerticalAlignment="Center"
-                    Content="Ảnh scan:" />
-                <StackPanel
-                    Grid.Row="3"
-                    Grid.Column="1"
-                    Orientation="Horizontal">
-                    <TextBox
-                        x:Name="txtHinhAnhScan"
-                        Width="250"
-                        Margin="0,0,5,0" />
-                    <Button
-                        x:Name="btnChonAnhScan"
-                        Width="60"
-                        Margin="0,0,5,0"
-                        Content="Chọn..." />
-                    <Image
-                        x:Name="imgPreviewScan"
-                        Width="60"
-                        Height="40"
-                        Stretch="Uniform" />
-                </StackPanel>
+                    Padding="18"
+                    Background="#F8FBFF"
+                    BorderBrush="#D1E3F6"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,12"
+                            FontSize="18"
+                            FontWeight="SemiBold"
+                            Foreground="#2A4D69"
+                            Text="Thông tin chứng chỉ" />
+                        <UniformGrid
+                            Margin="0,0,0,8"
+                            HorizontalAlignment="Stretch"
+                            Columns="2"
+                            Rows="4">
+                            <StackPanel Margin="0,0,8,8">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Tên chứng chỉ:" />
+                                <TextBox x:Name="txtTenChungChi" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Số chứng chỉ:" />
+                                <TextBox x:Name="txtSoChungChi" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,8,8">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Nơi cấp:" />
+                                <TextBox x:Name="txtNoiCapChungChi" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Ngày cấp:" />
+                                <DatePicker x:Name="dpNgayCapChungChi" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,8,8">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Ngày hết hạn:" />
+                                <DatePicker x:Name="dpNgayHetHanChungChi" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Ghi chú:" />
+                                <TextBox x:Name="txtGhiChu" Margin="0,4,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.ColumnSpan="2" Margin="0,0,8,0">
+                                <TextBlock
+                                    FontSize="13"
+                                    FontWeight="Bold"
+                                    Text="Ảnh scan:" />
+                                <StackPanel Margin="0,4,0,0" Orientation="Horizontal">
+                                    <TextBox
+                                        x:Name="txtHinhAnhScan"
+                                        Width="180"
+                                        Margin="0,0,5,0" />
+                                    <Button
+                                        x:Name="btnChonAnhScan"
+                                        Width="70"
+                                        Margin="0,0,5,0"
+                                        Content="Chọn..." />
+                                    <Border
+                                        BorderBrush="#D1E3F6"
+                                        BorderThickness="1"
+                                        CornerRadius="4">
+                                        <Image
+                                            x:Name="imgPreviewScan"
+                                            Width="60"
+                                            Height="40"
+                                            Stretch="Uniform" />
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </UniformGrid>
+                        <!--  Action Buttons (optional)  -->
+                        <StackPanel
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <Button
+                                x:Name="btnLuu"
+                                Width="80"
+                                Margin="0,0,8,0"
+                                Background="#2A4D69"
+                                Content="Lưu"
+                                Foreground="White" />
+                            <Button
+                                x:Name="btnXoa"
+                                Width="80"
+                                Background="#E94F37"
+                                Content="Xóa"
+                                Foreground="White" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
             </Grid>
-        </GroupBox>
-    </Grid>
+        </DockPanel>
+    </Border>
 </Page>

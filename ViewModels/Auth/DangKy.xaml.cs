@@ -21,6 +21,8 @@ namespace QuanLyTauThuyen.View
     {
         private readonly ContextTauCaDb _dbContext;
         private static List<VaiTro> _cachedRoles;
+        private readonly ThuyenVien? _thuyenVien;
+        private readonly int _nguoiQuanLyId;
 
         public DangKy()
         {
@@ -60,6 +62,29 @@ namespace QuanLyTauThuyen.View
                 backButton.Click -= BtnBack_Click;
                 backButton.Click += BtnBack_Click;
             }
+        }
+
+        public DangKy(ThuyenVien thuyenVien, int nguoiQuanLyId)
+        {
+            InitializeComponent();
+            _dbContext = App.DbContext;
+            _thuyenVien = thuyenVien;
+            _nguoiQuanLyId = nguoiQuanLyId;
+            // Chỉ lấy vai trò thuyền viên
+            var thuyenVienRole = _dbContext.VaiTros.FirstOrDefault(v => v.TenVaiTro.ToLower().Contains("thuyền viên"));
+            if (thuyenVienRole != null)
+            {
+                comboBoxRoles.ItemsSource = new List<VaiTro> { thuyenVienRole };
+                comboBoxRoles.SelectedItem = thuyenVienRole;
+                comboBoxRoles.IsEnabled = false;
+            }
+            else
+            {
+                comboBoxRoles.ItemsSource = new List<VaiTro>();
+                MessageBox.Show("Không tìm thấy vai trò thuyền viên trong hệ thống!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            // Đổi tiêu đề hoặc label nếu muốn
+            this.Title = "Đăng ký tài khoản thuyền viên";
         }
 
         private void LoadRoles()
@@ -149,10 +174,15 @@ namespace QuanLyTauThuyen.View
                 _dbContext.VaiTroNguoiDungs.Add(userRole);
                 _dbContext.SaveChanges();
 
-                MessageBox.Show("Đăng ký tài khoản thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Gán IdNguoiDung_ThuyenVien cho thuyền viên
+                if (_thuyenVien != null)
+                {
+                    _thuyenVien.IdNguoiDung_ThuyenVien = newUser.IdNguoiDung;
+                    _dbContext.ThuyenViens.Update(_thuyenVien);
+                    _dbContext.SaveChanges();
+                }
 
-                Login loginWindow = new Login();
-                loginWindow.Show();
+                MessageBox.Show("Đăng ký tài khoản thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.Close();
             }
             catch (Exception ex)

@@ -23,6 +23,7 @@ namespace QuanLyTauThuyen.Views.ConTau
     public partial class DanhSachGiayPhep : Window
     {
         private readonly int _idTau;
+        private readonly int? _idThuyenVien;
         private readonly ContextTauCaDb _dbContext;
         private readonly List<string> _requiredLicenses = new()
         {
@@ -41,6 +42,14 @@ namespace QuanLyTauThuyen.Views.ConTau
             UpdateLicenseChecklist();
         }
 
+        public DanhSachGiayPhep(int? idThuyenVien)
+        {
+            InitializeComponent();
+            _idThuyenVien = idThuyenVien;
+            _dbContext = App.DbContext ?? new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
+            LoadGiayPhepForThuyenVien();
+        }
+
         private void UpdateLicenseChecklist()
         {
             var licenses = _dbContext.GiayPheps.Where(gp => gp.IdTau == _idTau).ToList();
@@ -52,6 +61,16 @@ namespace QuanLyTauThuyen.Views.ConTau
             txtCheck_AnToanKyThuat.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("an toàn kỹ thuật", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
             // 4. Giấy chứng nhận vệ sinh an toàn thực phẩm
             txtCheck_VeSinhATTP.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("vệ sinh an toàn thực phẩm", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
+        }
+
+        private void LoadGiayPhepForThuyenVien()
+        {
+            if (_idThuyenVien.HasValue)
+            {
+                var licenses = _dbContext.GiayPheps.Where(gp => gp.IdTau == _idThuyenVien.Value).ToList();
+                lvGiayPhep.ItemsSource = licenses;
+                // Update checklist if needed
+            }
         }
 
         private void btnThem_Click(object sender, RoutedEventArgs e)

@@ -41,7 +41,8 @@
                     x:Name="cmbChuyenDiFilter"
                     Width="120"
                     DisplayMemberPath="MaHienThi"
-                    SelectedValuePath="IdChuyenDi" />
+                    SelectedValuePath="IdChuyenDi"
+                    SelectionChanged="cmbChuyenDiFilter_SelectionChanged" />
                 <TextBlock
                     Margin="10,0,0,0"
                     VerticalAlignment="Center"
@@ -51,14 +52,18 @@
                     x:Name="cmbTau"
                     Width="120"
                     DisplayMemberPath="TenTau"
-                    SelectedValuePath="IdTau" />
+                    SelectedValuePath="IdTau"
+                    SelectionChanged="cmbTau_SelectionChanged" />
             </StackPanel>
             <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
                 <TextBlock
                     VerticalAlignment="Center"
                     FontWeight="SemiBold"
                     Text="Trạng thái:" />
-                <ComboBox x:Name="cmbTrangThai" Width="110">
+                <ComboBox
+                    x:Name="cmbTrangThai"
+                    Width="110"
+                    SelectionChanged="cmbTrangThai_SelectionChanged">
                     <ComboBoxItem Content="Tất cả" />
                     <ComboBoxItem Content="Đã hoàn thành" />
                     <ComboBoxItem Content="Đang thực hiện" />
@@ -131,7 +136,7 @@
                             DockPanel.Dock="Right"
                             Orientation="Horizontal">
                             <Border
-                                Margin="0,0,0,0"
+                                Margin="50,0,0,0"
                                 Padding="8,2"
                                 Background="#E8F5E9"
                                 CornerRadius="10">

@@ -10,6 +10,7 @@ using QuanLyTauThuyen.Views.ChuyenDi;
 using QuanLyTauThuyen.Views.Nha;
 using QuanLyTauThuyen.Views.PhieuThu;
 using QuanLyTauThuyen.Views.ThongKe;
+using QuanLyTauThuyen.Views.NhatKyKhaiThac;
 
 namespace QuanLyTauThuyen
 {
@@ -191,6 +192,39 @@ namespace QuanLyTauThuyen
 
             MessageBox.Show("Chức năng trung tâm trợ giúp đang được phát triển.",
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // Handle "Thêm chuyến đi" button click
+        private void BtnThemChuyenDi_Click(object sender, RoutedEventArgs e)
+        {
+            var addTripWindow = new QuanLyTauThuyen.Views.ChiTietChuyenDi();
+            addTripWindow.Owner = this;
+            addTripWindow.ShowDialog();
+        }
+
+        // Handle "Thêm phiếu thu" button click
+        private void BtnThemPhieuThu_Click(object sender, RoutedEventArgs e)
+        {
+            var addPhieuThuWindow = new QuanLyTauThuyen.Views.PhieuThu.ChiTietPhieuThu();
+            addPhieuThuWindow.Owner = this;
+            addPhieuThuWindow.ShowDialog();
+        }
+
+        // Handle "Thêm phiếu chi" button click
+        private void BtnThemPhieuChi_Click(object sender, RoutedEventArgs e)
+        {
+            var addPhieuChiWindow = new QuanLyTauThuyen.Views.ChiTietPhieuChi();
+            addPhieuChiWindow.Owner = this;
+            addPhieuChiWindow.ShowDialog();
+        }
+
+        // Handle "Thêm nhật ký khai thác" button click
+        private void BtnThemNhatKyKhaiThac_Click(object sender, RoutedEventArgs e)
+        {
+            // For demo, open without arguments. In real use, should pass a ChuyenDi object.
+            var addNhatKyWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(new QuanLyTauThuyen.Models.ChuyenDi());
+            addNhatKyWindow.Owner = this;
+            addNhatKyWindow.ShowDialog();
         }
     }
 }

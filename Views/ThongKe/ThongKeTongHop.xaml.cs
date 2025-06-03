@@ -14,17 +14,20 @@ namespace QuanLyTauThuyen.Views.ThongKe
         private readonly ContextTauCaDb _context;
         private List<QuanLyTauThuyen.Models.ChuyenDi> _allTrips;
         private List<QuanLyTauThuyen.Models.ChuyenDi> _filteredTrips;
-
         public ThongKeTongHop()
         {
             InitializeComponent();
             _context = App.DbContext ?? new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
             LoadFilters();
             LoadTripList();
+            LoadChuyenDiFilter();
             btnLoc.Click += BtnLoc_Click;
             btnLamMoi.Click += BtnLamMoi_Click;
             btnDong.Click += (s, e) => Window.GetWindow(this)?.Close();
             dgThongKe.SelectionChanged += dgThongKe_SelectionChanged;
+            cmbChuyenDiFilter.SelectionChanged += cmbChuyenDiFilter_SelectionChanged;
+            cmbTrangThai.SelectionChanged += cmbTrangThai_SelectionChanged;
+            cmbTau.SelectionChanged += cmbTau_SelectionChanged;
         }
 
         private void LoadFilters()
@@ -33,6 +36,16 @@ namespace QuanLyTauThuyen.Views.ThongKe
             cmbTau.ItemsSource = tauList;
             cmbTau.DisplayMemberPath = "SoDangKy";
             cmbTau.SelectedValuePath = "IdTau";
+        }
+
+        private void LoadChuyenDiFilter()
+        {
+            var chuyenDiList = _context.ChuyenDis
+                .Select(cd => new { IdChuyenDi = cd.IdChuyenDi, MaHienThi = $"CD-{cd.IdChuyenDi:D4}" })
+                .ToList();
+            cmbChuyenDiFilter.ItemsSource = chuyenDiList;
+            cmbChuyenDiFilter.DisplayMemberPath = "MaHienThi";
+            cmbChuyenDiFilter.SelectedValuePath = "IdChuyenDi";
         }
 
         private void LoadTripList()
@@ -54,17 +67,19 @@ namespace QuanLyTauThuyen.Views.ThongKe
         private void ApplyTripFilter()
         {
             int? idTau = cmbTau.SelectedValue as int?;
+            int? idChuyenDi = cmbChuyenDiFilter.SelectedValue as int?;
             string trangThai = (cmbTrangThai.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Tất cả";
             _filteredTrips = _allTrips
                 .Where(trip =>
                     (idTau == null || trip.IdTau == idTau) &&
+                    (idChuyenDi == null || trip.IdChuyenDi == idChuyenDi) &&
                     (trangThai == "Tất cả" || trip.TrangThaiChuyenDi == trangThai)
                 )
                 .ToList();
             dgThongKe.ItemsSource = _filteredTrips.Select(trip => new
             {
                 MaHienThi = $"CD-{trip.IdChuyenDi:D4}",
-                TenTau = trip.ConTau?.SoDangKy, // Use SoDangKy as display name
+                TenTau = trip.ConTau?.SoDangKy,
                 TenThuyenTruong = trip.ThuyenTruong?.HoTenThuyenVien,
                 NgayXuatBen = trip.NgayXuatBen,
                 NgayCapBen = trip.NgayCapBen,
@@ -85,6 +100,7 @@ namespace QuanLyTauThuyen.Views.ThongKe
         {
             cmbTau.SelectedIndex = -1;
             cmbTrangThai.SelectedIndex = 0;
+            cmbChuyenDiFilter.SelectedIndex = -1;
             LoadTripList();
         }
 
@@ -103,6 +119,21 @@ namespace QuanLyTauThuyen.Views.ThongKe
                     }
                 }
             }
+        }
+
+        private void cmbChuyenDiFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ApplyTripFilter();
+        }
+
+        private void cmbTrangThai_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ApplyTripFilter();
+        }
+
+        private void cmbTau_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ApplyTripFilter();
         }
 
         private void ShowTripDetail(QuanLyTauThuyen.Models.ChuyenDi trip)
@@ -133,8 +164,8 @@ namespace QuanLyTauThuyen.Views.ThongKe
                 {
                     TenThuySan = g.Key,
                     SanLuong = g.Sum(x => x.SoLuongUocTinh),
-                    DonGiaTrungBinh = 0m, // No DonGia in ChiTietNhatKyKhaiThac
-                    ThanhTien = 0m // No DonGia in ChiTietNhatKyKhaiThac
+                    DonGiaTrungBinh = 0m, 
+                    ThanhTien = 0m 
                 }).ToList();
             txtTongSanLuong.Text = $"{thuySanList.Sum(x => x.SanLuong):N0} kg";
             txtSoLoaiThuySan.Text = $"{thuySanList.Count} loài";

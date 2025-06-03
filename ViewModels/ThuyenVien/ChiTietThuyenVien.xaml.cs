@@ -256,7 +256,13 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
 
         private void btnTaoTaiKhoan_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Tạo tài khoản cho thuyền viên.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            if (_thuyenVien == null)
+            {
+                MessageBox.Show("Vui lòng lưu thuyền viên trước khi tạo tài khoản.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var dangKyWindow = new QuanLyTauThuyen.View.DangKy(_thuyenVien, _currentUserId);
+            dangKyWindow.ShowDialog();
         }
 
         private void btnHuy_Click(object sender, RoutedEventArgs e)
@@ -265,7 +271,7 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             this.Close();
         }
 
-        private void btnXemChungChi_Click(object sender, RoutedEventArgs e)
+        private void BtnXemChungChi_Click(object sender, RoutedEventArgs e)
         {
             if (_thuyenVien == null)
             {
@@ -273,20 +279,21 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                 return;
             }
 
-            var chungChis = _contextdb.Entry(_thuyenVien)
-                .Collection(tv => tv.ChungChis)
-                .Query()
+            // Ensure latest data is loaded from DB
+            var chungChis = _contextdb.ChungChis
+                .Where(cc => cc.IdThuyenVien == _thuyenVien.IdThuyenVien)
                 .ToList();
 
             var chungChiPage = new DanhSachChungChi(_thuyenVien.IdThuyenVien);
             var window = new Window
             {
-                Title = "Danh sách chứng chỉ",
+                Title = "Danh sách chứng chỉ thuyền viên",
                 Content = chungChiPage,
                 Owner = this,
-                Width = 800,
+                Width = 900,
                 Height = 600,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4F8FB"))
             };
             window.ShowDialog();
         }

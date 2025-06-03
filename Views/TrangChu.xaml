@@ -122,7 +122,8 @@
                             Content="➕ Thêm chuyến đi"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White" />
+                            Foreground="White"
+                            Click="BtnThemChuyenDi_Click" />
                         <Button
                             x:Name="btnThemPhieuThu"
                             Width="160"
@@ -132,7 +133,8 @@
                             Content="➕ Thêm phiếu thu"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White" />
+                            Foreground="White"
+                            Click="BtnThemPhieuThu_Click" />
                         <Button
                             x:Name="btnThemPhieuChi"
                             Width="160"
@@ -142,7 +144,8 @@
                             Content="➕ Thêm phiếu chi"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White" />
+                            Foreground="White"
+                            Click="BtnThemPhieuChi_Click" />
                         <Button
                             x:Name="btnThemNhatKyKhaiThac"
                             Width="180"
@@ -151,7 +154,8 @@
                             Content="➕ Thêm nhật ký khai thác"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White" />
+                            Foreground="White"
+                            Click="BtnThemNhatKyKhaiThac_Click" />
                     </StackPanel>
 
                     <!--  Danh sách chuyến đi đang hoạt động  -->
