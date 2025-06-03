@@ -17,12 +17,12 @@ using System.Security.Cryptography;
 
 namespace QuanLyTauThuyen.View
 {
-    public partial class register : Window
+    public partial class DangKy : Window
     {
         private readonly ContextTauCaDb _dbContext;
         private static List<VaiTro> _cachedRoles;
 
-        public register()
+        public DangKy()
         {
             InitializeComponent();
             _dbContext = App.DbContext;
@@ -89,6 +89,7 @@ namespace QuanLyTauThuyen.View
             {
                 string username = txtUsername.Text.Trim();
                 string fullName = txtFullName.Text.Trim();
+                string email = txtEmail.Text.Trim();
                 string password = txtPassword.Password;
                 string confirmPassword = txtConfirmPassword.Password;
 
@@ -124,9 +125,7 @@ namespace QuanLyTauThuyen.View
                     MessageBox.Show("Mật khẩu phải dài hơn 6 ký tự và chứa cả chữ và số!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-                
 
-                // Hash password
                 string hashedPassword = HashPassword(password);
 
                 var newUser = new NguoiDung
@@ -134,6 +133,8 @@ namespace QuanLyTauThuyen.View
                     TaiKhoan = username,
                     MatKhau = hashedPassword,
                     HoTen = fullName,
+                    Email = string.IsNullOrWhiteSpace(email) ? null : email,
+                    NgayTao = DateTime.Now
                 };
 
                 _dbContext.NguoiDungs.Add(newUser);
@@ -156,7 +157,8 @@ namespace QuanLyTauThuyen.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi đăng ký: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                var errorMsg = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                MessageBox.Show($"Lỗi đăng ký: {errorMsg}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
         

@@ -9,6 +9,7 @@ using QuanLyTauThuyen.Views;
 using QuanLyTauThuyen.Views.ChuyenDi;
 using QuanLyTauThuyen.Views.Nha;
 using QuanLyTauThuyen.Views.PhieuThu;
+using QuanLyTauThuyen.Views.ThongKe;
 
 namespace QuanLyTauThuyen
 {
@@ -24,7 +25,6 @@ namespace QuanLyTauThuyen
             var roles = App.Current.Properties["CurrentUserRoles"] as List<string>;
             if (roles != null)
             {
-                // Hide all by default
                 btnQuanLyTau.Visibility = Visibility.Collapsed;
                 btnQuanLyThuyenVien.Visibility = Visibility.Collapsed;
                 btnQuanLyChuyenDi.Visibility = Visibility.Collapsed;
@@ -33,7 +33,7 @@ namespace QuanLyTauThuyen
                 btnSystemSettings.Visibility = Visibility.Collapsed;
 
 
-                if (roles.Contains("Admin"))
+                if (roles.Contains("Người Quản Lý") || roles.Contains("Admin"))
                 {
                     btnQuanLyTau.Visibility = Visibility.Visible;
                     btnQuanLyThuyenVien.Visibility = Visibility.Visible;
@@ -44,26 +44,11 @@ namespace QuanLyTauThuyen
 
                 }
 
-
-                else if (roles.Contains("Người Quản Lý"))
-                {
-                    // Quản Lý: show all management functions except system settings
-                    btnQuanLyTau.Visibility = Visibility.Visible;
-                    btnQuanLyThuyenVien.Visibility = Visibility.Visible;
-                    btnQuanLyChuyenDi.Visibility = Visibility.Visible;
-                    btnThongKe.Visibility = Visibility.Visible;
-                    btnViTri.Visibility = Visibility.Visible;
-                    // btnSystemSettings remains hidden
-
-                }
                 else if (roles.Contains("Thuyền viên"))
                 {
                     btnQuanLyChuyenDi.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     btnThongKe.Visibility = Visibility.Collapsed;
-                    // Other buttons remain hidden
-
-                    // Show only relevant quick access buttons
                 }
             }
         }
@@ -143,7 +128,7 @@ namespace QuanLyTauThuyen
 
         private void btnThongKe_click(object sender, RoutedEventArgs e)
         {
-            NavigateToPage(new DanhSachThongKe(), "Thống Kê & Báo Cáo");
+            NavigateToPage(new ThongKeTongHop(), "Thống Kê & Báo Cáo");
         }
 
         private void BtnViTri_Click(object sender, RoutedEventArgs e)

@@ -356,8 +356,8 @@ namespace QuanLyTauThuyen.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("IdGiayPhep"));
 
-                    b.Property<string>("HinhAnh")
-                        .HasColumnType("varchar(max)");
+                    b.Property<byte[]>("HinhAnh")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<int>("IdTau")
                         .HasColumnType("int");
@@ -467,6 +467,9 @@ namespace QuanLyTauThuyen.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
+
+                    b.Property<DateTime>("NgayTao")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("SDT")
                         .HasMaxLength(11)

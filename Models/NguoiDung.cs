@@ -32,6 +32,9 @@ namespace QuanLyTauThuyen.Models
         [Required]
         public bool TrangThai { get; set; } = true;
 
+        [Required]
+        public DateTime NgayTao { get; set; } = DateTime.Now;
+
         // Navigation Properties
         public virtual ICollection<VaiTroNguoiDung> VaiTroNguoiDungs { get; set; } = new List<VaiTroNguoiDung>();
         public virtual ICollection<ThuyenVien> ThuyenViens { get; set; } = new List<ThuyenVien>();

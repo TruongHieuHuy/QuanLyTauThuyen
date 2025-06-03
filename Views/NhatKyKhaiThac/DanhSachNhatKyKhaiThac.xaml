@@ -7,6 +7,7 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -18,34 +19,56 @@
                    HorizontalAlignment="Center"
                    Margin="0,0,0,20"/>
 
-        <DataGrid Grid.Row="1"
+        <!-- Chọn chuyến đi -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock Grid.Column="0" 
+                       Text="Chọn chuyến đi:" 
+                       VerticalAlignment="Center"
+                       FontWeight="SemiBold"
+                       Margin="0,0,15,0"/>
+            
+            <ComboBox Grid.Column="1" 
+                      x:Name="cbChuyenDi" 
+                      DisplayMemberPath="SoChuyenDiTrongNam" 
+                      SelectedValuePath="IdChuyenDi"
+                      SelectionChanged="cbChuyenDi_SelectionChanged"
+                      Padding="5,3"/>
+        </Grid>
+
+        <DataGrid Grid.Row="2"
                   x:Name="dgNhatKyKhaiThac"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   SelectionMode="Single"
                   Margin="0,0,0,10"
+                  SelectionChanged="dgNhatKyKhaiThac_SelectionChanged"
                   VerticalScrollBarVisibility="Auto">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Mã Nhật Ký" Binding="{Binding MaNhatKy}" Width="100"/>
-                <DataGridTextColumn Header="Chuyến Đi" Binding="{Binding ChuyenDi}" Width="100"/>
-                <DataGridTextColumn Header="Mã Số Tàu" Binding="{Binding MaSoTau}" Width="120"/>
-                <DataGridTextColumn Header="Người Ghi" Binding="{Binding NguoiGhi}" Width="120"/>
-                <DataGridTextColumn Header="Thời Gian Bắt Đầu" Binding="{Binding ThoiGianBatDau, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
-                <DataGridTextColumn Header="Thời Gian Kết Thúc" Binding="{Binding ThoiGianKetThuc, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
-                <DataGridTextColumn Header="Vị Trí Khai Thác" Binding="{Binding ViTriKhaiThac}" Width="150"/>
+                <DataGridTextColumn Header="Mã Nhật Ký" Binding="{Binding IdNhatKyKhaiThac}" Width="100"/>
+                <DataGridTextColumn Header="Chuyến Đi" Binding="{Binding ChuyenDi.SoChuyenDiTrongNam}" Width="100"/>
+                <DataGridTextColumn Header="Mã Số Tàu" Binding="{Binding MaSoTauGhiNhan}" Width="120"/>
+                <DataGridTextColumn Header="Người Ghi" Binding="{Binding NguoiGhiNhatKy.HoTen}" Width="120"/>
+                <DataGridTextColumn Header="Thời Gian Bắt Đầu" Binding="{Binding ThoiGianBatDauKT, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
+                <DataGridTextColumn Header="Thời Gian Kết Thúc" Binding="{Binding ThoiGianKetThucKT, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
+                <DataGridTextColumn Header="Vị Trí Khai Thác" Binding="{Binding MoTaViTriKhaiThac}" Width="150"/>
                 <DataGridTextColumn Header="Ngư Cụ" Binding="{Binding NguCu}" Width="120"/>
-                <DataGridTextColumn Header="Thời Tiết" Binding="{Binding ThoiTiet}" Width="120"/>
+                <DataGridTextColumn Header="Thời Tiết" Binding="{Binding DieuKienThoiTiet}" Width="120"/>
                 <DataGridTextColumn Header="Ghi Chú" Binding="{Binding GhiChu}" Width="200"/>
             </DataGrid.Columns>
         </DataGrid>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <Button x:Name="btnThemNhatKy" Content="Thêm nhật ký khai thác" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnSuaNhatKy" Content="Sửa" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnXoaNhatKy" Content="Xóa" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnXemChiTiet" Content="Xem Chi Tiết" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnInNhatKy" Content="In Nhật Ký" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnDong" Content="Đóng" Padding="15,5"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button x:Name="btnThemNhatKy" Content="Thêm nhật ký khai thác" Margin="0,0,10,0" Padding="15,5" Click="btnThemNhatKy_Click"/>
+            <Button x:Name="btnSuaNhatKy" Content="Sửa" Margin="0,0,10,0" Padding="15,5" Click="btnSuaNhatKy_Click" IsEnabled="False"/>
+            <Button x:Name="btnXoaNhatKy" Content="Xóa" Margin="0,0,10,0" Padding="15,5" Click="btnXoaNhatKy_Click" IsEnabled="False"/>
+            <Button x:Name="btnXemChiTiet" Content="Xem Chi Tiết" Margin="0,0,10,0" Padding="15,5" Click="btnXemChiTiet_Click" IsEnabled="False"/>
+            <Button x:Name="btnInNhatKy" Content="In Nhật Ký" Margin="0,0,10,0" Padding="15,5" Click="btnInNhatKy_Click" IsEnabled="False"/>
+            <Button x:Name="btnDong" Content="Đóng" Padding="15,5" Click="btnDong_Click"/>
         </StackPanel>
     </Grid>
 </Page>

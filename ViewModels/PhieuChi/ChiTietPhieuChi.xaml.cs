@@ -15,7 +15,7 @@ namespace QuanLyTauThuyen.Views
         private int? _idPhieuChi;
         public ObservableCollection<ChiTietPhieuChiViewModel> ChiTietList { get; set; } = new();
         public ObservableCollection<SanPham> SanPhamList { get; set; } = new();
-        public ObservableCollection<ChuyenDi> ChuyenDiList { get; set; } = new();
+        public ObservableCollection<QuanLyTauThuyen.Models.ChuyenDi> ChuyenDiList { get; set; } = new();
 
         // Constructor for creating a new expenditure
         public ChiTietPhieuChi()
@@ -64,7 +64,7 @@ namespace QuanLyTauThuyen.Views
                         cmbTrangThai.SelectedIndex = 2;
                         break;
                     default:
-                        cmbTrangThai.SelectedIndex = 0; // "Chưa thanh toán"
+                        cmbTrangThai.SelectedIndex = 0; 
                         break;
                 }
 
@@ -81,8 +81,8 @@ namespace QuanLyTauThuyen.Views
                         ChiTietList.Add(new ChiTietPhieuChiViewModel
                         {
                             SanPham = sanPham,
-                            SoLuong = chiTiet.SoLuong,
-                            DonGia = chiTiet.DonGia,
+                            SoLuong = chiTiet.SoLuongMua ?? 1,
+                            DonGia = chiTiet.DonGiaMua,
                             ThanhTienChi = chiTiet.ThanhTienChi,
                             GhiChuChiTietChi = chiTiet.GhiChuChiTietChi
                         });
@@ -101,7 +101,7 @@ namespace QuanLyTauThuyen.Views
 
         private void LoadChuyenDiList()
         {
-            var trips = _context.ChuyenDis.ToList();
+            var trips = _context.Set<QuanLyTauThuyen.Models.ChuyenDi>().ToList();
             ChuyenDiList.Clear();
             foreach (var cd in trips)
                 ChuyenDiList.Add(cd);
@@ -174,7 +174,7 @@ namespace QuanLyTauThuyen.Views
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            if (cmbChuyenDi.SelectedItem is not ChuyenDi selectedChuyenDi)
+            if (cmbChuyenDi.SelectedItem is not QuanLyTauThuyen.Models.ChuyenDi selectedChuyenDi)
             {
                 MessageBox.Show("Vui lòng chọn chuyến đi.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
@@ -185,90 +185,100 @@ namespace QuanLyTauThuyen.Views
                 return;
             }
 
-            string trangThaiPhieuChi;
-            switch (cmbTrangThai.SelectedIndex)
+            string trangThaiPhieuChi = cmbTrangThai.SelectedIndex switch
             {
-                case 1:
-                    trangThaiPhieuChi = "Đã thanh toán";
-                    break;
-                case 2:
-                    trangThaiPhieuChi = "Đã hủy";
-                    break;
-                default:
-                    trangThaiPhieuChi = "Chưa thanh toán";
-                    break;
-            }
+                1 => "Đã thanh toán",
+                2 => "Đã hủy",
+                _ => "Chưa thanh toán"
+            };
 
-            if (_idPhieuChi.HasValue)
+            try
             {
-                var phieuChi = _context.PhieuChis.FirstOrDefault(pc => pc.IdPhieuChi == _idPhieuChi.Value);
-                if (phieuChi == null)
+                if (_idPhieuChi.HasValue)
                 {
-                    MessageBox.Show("Không tìm thấy phiếu chi để cập nhật.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
-                }
-                phieuChi.IdChuyenDi = selectedChuyenDi.IdChuyenDi;
-                phieuChi.NgayLapPhieuChi = dpNgayLap.SelectedDate ?? DateTime.Now;
-                phieuChi.TongTienChi = ChiTietList.Sum(x => x.ThanhTienChi ?? 0);
-                phieuChi.GhiChuPhieuChi = txtGhiChu.Text;
-                phieuChi.TrangThaiPhieuChi = trangThaiPhieuChi;
-
-                // Remove old details
-                var oldDetails = _context.Set<Models.ChiTietPhieuChi>().Where(ct => ct.IdPhieuChi == phieuChi.IdPhieuChi).ToList();
-                _context.Set<Models.ChiTietPhieuChi>().RemoveRange(oldDetails);
-
-                foreach (var ct in ChiTietList)
-                {
-                    var chiTiet = new Models.ChiTietPhieuChi
+                    var phieuChi = _context.PhieuChis.FirstOrDefault(pc => pc.IdPhieuChi == _idPhieuChi.Value);
+                    if (phieuChi == null)
                     {
-                        IdPhieuChi = phieuChi.IdPhieuChi,
-                        IdSanPham = ct.SanPham.IdSanPham,
-                        SoLuong = ct.SoLuong,
-                        DonGia = ct.DonGia,
-                        ThanhTienChi = ct.ThanhTienChi,
-                        GhiChuChiTietChi = ct.GhiChuChiTietChi
-                    };
-                    _context.Add(chiTiet);
-                }
-                _context.SaveChanges();
-                MessageBox.Show("Cập nhật phiếu chi thành công.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            else
-            {
-                var phieuChi = new Models.PhieuChi
-                {
-                    IdChuyenDi = selectedChuyenDi.IdChuyenDi,
-                    NgayLapPhieuChi = dpNgayLap.SelectedDate ?? DateTime.Now,
-                    TongTienChi = ChiTietList.Sum(x => x.ThanhTienChi ?? 0),
-                    TrangThaiPhieuChi = trangThaiPhieuChi,
-                    GhiChuPhieuChi = txtGhiChu.Text
-                };
-                _context.PhieuChis.Add(phieuChi);
-                _context.SaveChanges();
+                        MessageBox.Show("Không tìm thấy phiếu chi để cập nhật.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    phieuChi.IdChuyenDi = selectedChuyenDi.IdChuyenDi;
+                    phieuChi.NgayLapPhieuChi = dpNgayLap.SelectedDate ?? DateTime.Now;
+                    phieuChi.TongTienChi = ChiTietList.Sum(x => x.ThanhTienChi ?? 0);
+                    phieuChi.GhiChuPhieuChi = txtGhiChu.Text;
+                    phieuChi.TrangThaiPhieuChi = trangThaiPhieuChi;
 
-                foreach (var ct in ChiTietList)
-                {
-                    var chiTiet = new Models.ChiTietPhieuChi
+                    // Remove old details
+                    var oldDetails = _context.Set<Models.ChiTietPhieuChi>().Where(ct => ct.IdPhieuChi == phieuChi.IdPhieuChi).ToList();
+                    _context.Set<Models.ChiTietPhieuChi>().RemoveRange(oldDetails);
+
+                    foreach (var ct in ChiTietList)
                     {
-                        IdPhieuChi = phieuChi.IdPhieuChi,
-                        IdSanPham = ct.SanPham.IdSanPham,
-                        SoLuong = ct.SoLuong,
-                        DonGia = ct.DonGia,
-                        ThanhTienChi = ct.ThanhTienChi,
-                        GhiChuChiTietChi = ct.GhiChuChiTietChi
-                    };
-                    _context.Add(chiTiet);
+                        var chiTiet = new Models.ChiTietPhieuChi
+                        {
+                            IdPhieuChi = phieuChi.IdPhieuChi,
+                            IdSanPham = ct.SanPham.IdSanPham,
+                            TenHangMucChi = ct.SanPham.TenSanPham,
+                            SoLuongMua = ct.SoLuong,
+                            DonGiaMua = ct.DonGia,
+                            ThanhTienChi = ct.ThanhTienChi,
+                            GhiChuChiTietChi = ct.GhiChuChiTietChi
+                        };
+                        _context.Add(chiTiet);
+                    }
+                    _context.SaveChanges();
+                    MessageBox.Show("Cập nhật phiếu chi thành công.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
-                _context.SaveChanges();
-                MessageBox.Show("Lưu phiếu chi thành công.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                else
+                {
+                    var phieuChi = new Models.PhieuChi
+                    {
+                        IdChuyenDi = selectedChuyenDi.IdChuyenDi,
+                        NgayLapPhieuChi = dpNgayLap.SelectedDate ?? DateTime.Now,
+                        TongTienChi = ChiTietList.Sum(x => x.ThanhTienChi ?? 0),
+                        TrangThaiPhieuChi = trangThaiPhieuChi,
+                        GhiChuPhieuChi = txtGhiChu.Text
+                    };
+                    _context.PhieuChis.Add(phieuChi);
+                    _context.SaveChanges();
+
+                    foreach (var ct in ChiTietList)
+                    {
+                        var chiTiet = new Models.ChiTietPhieuChi
+                        {
+                            IdPhieuChi = phieuChi.IdPhieuChi,
+                            IdSanPham = ct.SanPham.IdSanPham,
+                            TenHangMucChi = ct.SanPham.TenSanPham,
+                            SoLuongMua = ct.SoLuong,
+                            DonGiaMua = ct.DonGia,
+                            ThanhTienChi = ct.ThanhTienChi,
+                            GhiChuChiTietChi = ct.GhiChuChiTietChi
+                        };
+                        _context.Add(chiTiet);
+                    }
+                    _context.SaveChanges();
+                    MessageBox.Show("Lưu phiếu chi thành công.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+
+                // Only set DialogResult if the window is shown as a dialog
+                if (this.IsLoaded && this.IsVisible && this.Owner != null)
+                {
+                    this.DialogResult = true;
+                }
+                this.Close();
             }
-            this.DialogResult = true;
-            this.Close();
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi lưu phiếu chi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
-            this.DialogResult = false;
+            if (this.IsLoaded && this.IsVisible && this.Owner != null)
+            {
+                this.DialogResult = false;
+            }
             this.Close();
         }
 

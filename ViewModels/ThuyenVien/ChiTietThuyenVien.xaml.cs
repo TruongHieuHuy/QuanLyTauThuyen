@@ -54,10 +54,8 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
 
             // Load ChucVu list trước khi xử lý dữ liệu
             LoadChucVuList();
-
             if (_idthuyenVien.HasValue && _idthuyenVien.Value > 0)
             {
-                // Chế độ sửa
                 _thuyenVien = _contextdb.ThuyenViens.FirstOrDefault(x => x.IdThuyenVien == _idthuyenVien.Value && x.IdNguoiDung_ThuyenVien == _currentUserId);
                 if (_thuyenVien != null)
                 {
@@ -66,9 +64,7 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             }
             else
             {
-                // Chế độ thêm mới
                 ClearForm();
-                // Chọn chức vụ mặc định nếu có
                 if (cboChucVu.Items.Count > 0)
                 {
                     cboChucVu.SelectedIndex = 0;
@@ -153,7 +149,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             var diaChi = txtDiaChi.Text.Trim();
             var ghiChu = txtGhiChu.Text.Trim();
 
-            // Validation
             if (string.IsNullOrEmpty(hoTen))
             {
                 MessageBox.Show("Họ tên thuyền viên không được để trống.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -187,7 +182,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                     return;
                 }
 
-                // Kiểm tra CCCD trùng lặp
                 var existingThuyenVien = _contextdb.ThuyenViens.FirstOrDefault(tv => tv.CCCD == cccd);
                 if (existingThuyenVien != null && existingThuyenVien.IdThuyenVien != _idthuyenVien)
                 {
@@ -201,7 +195,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             {
                 if (_idthuyenVien.HasValue && _idthuyenVien.Value > 0)
                 {
-                    // Cập nhật thuyền viên hiện có
                     if (_thuyenVien != null)
                     {
                         _thuyenVien.HoTenThuyenVien = hoTen;
@@ -219,7 +212,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                 }
                 else
                 {
-                    // Thêm thuyền viên mới
                     var thuyenVien = new QuanLyTauThuyen.Models.ThuyenVien
                     {
                         HoTenThuyenVien = hoTen,
@@ -281,19 +273,11 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                 return;
             }
 
-            // Ensure ChungChis is loaded (if using lazy loading, you may need to include it)
             var chungChis = _contextdb.Entry(_thuyenVien)
                 .Collection(tv => tv.ChungChis)
                 .Query()
                 .ToList();
 
-            if (chungChis.Count == 0)
-            {
-                MessageBox.Show("Thuyền viên này chưa có chứng chỉ nào.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
-            }
-
-            // DanhSachChungChi is a Page, so show it in a new Window
             var chungChiPage = new DanhSachChungChi(_thuyenVien.IdThuyenVien);
             var window = new Window
             {

@@ -1,0 +1,159 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using Microsoft.EntityFrameworkCore;
+using QuanLyTauThuyen.Data;
+using QuanLyTauThuyen.Models;
+
+namespace QuanLyTauThuyen.Views.ThongKe
+{
+    public partial class ThongKeTongHop : Page
+    {
+        private readonly ContextTauCaDb _context;
+        private List<QuanLyTauThuyen.Models.ChuyenDi> _allTrips;
+        private List<QuanLyTauThuyen.Models.ChuyenDi> _filteredTrips;
+
+        public ThongKeTongHop()
+        {
+            InitializeComponent();
+            _context = App.DbContext ?? new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
+            LoadFilters();
+            LoadTripList();
+            btnLoc.Click += BtnLoc_Click;
+            btnLamMoi.Click += BtnLamMoi_Click;
+            btnDong.Click += (s, e) => Window.GetWindow(this)?.Close();
+            dgThongKe.SelectionChanged += dgThongKe_SelectionChanged;
+        }
+
+        private void LoadFilters()
+        {
+            var tauList = _context.ConTaus.ToList();
+            cmbTau.ItemsSource = tauList;
+            cmbTau.DisplayMemberPath = "SoDangKy";
+            cmbTau.SelectedValuePath = "IdTau";
+        }
+
+        private void LoadTripList()
+        {
+            _allTrips = _context.ChuyenDis
+                .Include(cd => cd.ConTau)
+                .Include(cd => cd.ThuyenTruong)
+                .Include(cd => cd.PhieuThus)
+                .Include(cd => cd.PhieuChis)
+                .Include(cd => cd.NhatKyKhaiThacs)
+                    .ThenInclude(nk => nk.ChiTietNhatKyKhaiThacs)
+                .Include(cd => cd.ChiTietChuyenDis)
+                    .ThenInclude(ct => ct.ThuyenVien)
+                        .ThenInclude(tv => tv.ChucVu)
+                .ToList();
+            ApplyTripFilter();
+        }
+
+        private void ApplyTripFilter()
+        {
+            int? idTau = cmbTau.SelectedValue as int?;
+            string trangThai = (cmbTrangThai.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Tất cả";
+            _filteredTrips = _allTrips
+                .Where(trip =>
+                    (idTau == null || trip.IdTau == idTau) &&
+                    (trangThai == "Tất cả" || trip.TrangThaiChuyenDi == trangThai)
+                )
+                .ToList();
+            dgThongKe.ItemsSource = _filteredTrips.Select(trip => new
+            {
+                MaHienThi = $"CD-{trip.IdChuyenDi:D4}",
+                TenTau = trip.ConTau?.SoDangKy, // Use SoDangKy as display name
+                TenThuyenTruong = trip.ThuyenTruong?.HoTenThuyenVien,
+                NgayXuatBen = trip.NgayXuatBen,
+                NgayCapBen = trip.NgayCapBen,
+                TongThu = trip.PhieuThus.Sum(pt => pt.TongTienThu),
+                TongChi = trip.PhieuChis.Sum(pc => pc.TongTienChi),
+                LoiNhuan = trip.PhieuThus.Sum(pt => pt.TongTienThu) - trip.PhieuChis.Sum(pc => pc.TongTienChi),
+                TrangThai = trip.TrangThaiChuyenDi,
+                TripObj = trip
+            }).ToList();
+        }
+
+        private void BtnLoc_Click(object sender, RoutedEventArgs e)
+        {
+            ApplyTripFilter();
+        }
+
+        private void BtnLamMoi_Click(object sender, RoutedEventArgs e)
+        {
+            cmbTau.SelectedIndex = -1;
+            cmbTrangThai.SelectedIndex = 0;
+            LoadTripList();
+        }
+
+        private void dgThongKe_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var row = dgThongKe.SelectedItem;
+            if (row != null)
+            {
+                var tripProp = row.GetType().GetProperty("TripObj");
+                if (tripProp != null)
+                {
+                    var trip = tripProp.GetValue(row) as QuanLyTauThuyen.Models.ChuyenDi;
+                    if (trip != null)
+                    {
+                        ShowTripDetail(trip);
+                    }
+                }
+            }
+        }
+
+        private void ShowTripDetail(QuanLyTauThuyen.Models.ChuyenDi trip)
+        {
+            // Header
+            txtTrangThai.Text = trip.TrangThaiChuyenDi;
+            txtTrangThai2.Text = trip.TrangThaiChuyenDi;
+            txtMaChuyenDi.Text = $"CD-{trip.IdChuyenDi:D4}";
+            txtTenTau.Text = trip.ConTau?.SoDangKy ?? "";
+            txtNgayXuatBen.Text = trip.NgayXuatBen?.ToString("dd/MM/yyyy") ?? "";
+            txtNgayCapBen.Text = trip.NgayCapBen?.ToString("dd/MM/yyyy") ?? "";
+            txtThuyenTruong.Text = trip.ThuyenTruong?.HoTenThuyenVien ?? "";
+            // Summary
+            var tongThu = trip.PhieuThus.Sum(pt => pt.TongTienThu);
+            var tongChi = trip.PhieuChis.Sum(pc => pc.TongTienChi);
+            var loiNhuan = tongThu - tongChi;
+            txtTongThu.Text = $"{tongThu:N0} VNĐ";
+            txtSoPhieuThu.Text = $"{trip.PhieuThus.Count} phiếu";
+            txtTongChi.Text = $"{tongChi:N0} VNĐ";
+            txtSoPhieuChi.Text = $"{trip.PhieuChis.Count} phiếu";
+            txtLoiNhuan.Text = $"{loiNhuan:N0} VNĐ";
+            txtPhanTramLoiNhuan.Text = tongThu > 0 ? $"{(loiNhuan * 100 / tongThu):N0}%" : "0%";
+            // Thủy sản khai thác
+            var thuySanList = trip.NhatKyKhaiThacs
+                .SelectMany(nk => nk.ChiTietNhatKyKhaiThacs)
+                .GroupBy(ct => ct.ThuySan?.TenThuySan)
+                .Select(g => new
+                {
+                    TenThuySan = g.Key,
+                    SanLuong = g.Sum(x => x.SoLuongUocTinh),
+                    DonGiaTrungBinh = 0m, // No DonGia in ChiTietNhatKyKhaiThac
+                    ThanhTien = 0m // No DonGia in ChiTietNhatKyKhaiThac
+                }).ToList();
+            txtTongSanLuong.Text = $"{thuySanList.Sum(x => x.SanLuong):N0} kg";
+            txtSoLoaiThuySan.Text = $"{thuySanList.Count} loài";
+            dgThuySan.ItemsSource = thuySanList;
+            // Phiếu thu
+            dgPhieuThu.ItemsSource = trip.PhieuThus.ToList();
+            // Phiếu chi
+            dgPhieuChi.ItemsSource = trip.PhieuChis.ToList();
+            // Thuyền viên
+            var thuyenVienList = trip.ChiTietChuyenDis
+                .Select(ct => new
+                {
+                    HoTenThuyenVien = ct.ThuyenVien?.HoTenThuyenVien,
+                    TenChucVu = ct.ThuyenVien?.ChucVu?.TenChucVu,
+                    VaiTroTrongChuyen = ct.VaiTroTrongChuyen,
+                    CCCD = ct.ThuyenVien?.CCCD,
+                    SDT = ct.ThuyenVien?.SDT
+                }).ToList();
+            dgThuyenVien.ItemsSource = thuyenVienList;
+        }
+    }
+}

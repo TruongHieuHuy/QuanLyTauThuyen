@@ -1,5 +1,4 @@
 Sửa ngay: 
-	
 1. Quản lý tàu & Giấy phép:
 	Quản lý giấy phép:
 - Nên có danh sách cần và đủ & Hỗ trợ mô tả các giấy phép.
@@ -10,7 +9,6 @@ Sửa ngay:
 - Nên thêm thuyền viên kĩ hơn thông qua hợp đồng lao động.
 - Chưa thể tạo tài khoản cho thuyền viên thông qua quản lý thuyền viên
 	Chứng chỉ
-
 
 
 Không cần làm ngay:

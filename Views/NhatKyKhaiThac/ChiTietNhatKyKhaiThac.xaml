@@ -1,47 +1,140 @@
 ﻿<Window x:Class="QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Danh Sách Nhật Ký Khai Thác Thủy Sản" Height="650" Width="1100"
+        Title="Tạo Nhật Ký Khai Thác" Height="800" Width="900"
         WindowStartupLocation="CenterScreen">
-    <Grid Margin="20">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <ScrollViewer>
+        <StackPanel Margin="20">
+            <TextBlock x:Name="txtTitle" Text="TẠO NHẬT KÝ KHAI THÁC" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <GroupBox Header="Thông Tin Nhật Ký Khai Thác" Padding="10" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <!-- IdChuyenDi -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Chuyến đi:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cbChuyenDi" DisplayMemberPath="SoChuyenDiTrongNam" SelectedValuePath="IdChuyenDi" Margin="0,0,20,5"/>
+                    <!-- MaSoTauGhiNhan -->
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Mã số tàu ghi nhận:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtMaSoTauGhiNhan" Margin="0,0,0,5"/>
+                    <!-- ThoiGianBatDauKT -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Thời gian bắt đầu:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <DatePicker Grid.Row="1" Grid.Column="1" x:Name="dpThoiGianBatDauKT" Margin="0,0,20,5"/>
+                    <!-- ThoiGianKetThucKT -->
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Thời gian kết thúc:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <DatePicker Grid.Row="1" Grid.Column="3" x:Name="dpThoiGianKetThucKT" Margin="0,0,0,5"/>
+                    <!-- KinhDo -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Kinh độ:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtKinhDo" Margin="0,0,20,5"/>
+                    <!-- ViDo -->
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="Vĩ độ:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="2" Grid.Column="3" x:Name="txtViDo" Margin="0,0,0,5"/>
+                    <!-- MoTaViTriKhaiThac -->
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Mô tả vị trí khai thác:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" x:Name="txtMoTaViTriKhaiThac" Margin="0,0,0,5" TextWrapping="Wrap"/>
+                    <!-- NguCu -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Ngư cụ:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="4" Grid.Column="1" x:Name="txtNguCu" Margin="0,0,20,5"/>
+                    <!-- SoLuongNguCuSuDung -->
+                    <TextBlock Grid.Row="4" Grid.Column="2" Text="Số lượng ngư cụ:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="4" Grid.Column="3" x:Name="txtSoLuongNguCuSuDung" Margin="0,0,0,5"/>
+                    <!-- DoSauNguCu -->
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Độ sâu ngư cụ:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="5" Grid.Column="1" x:Name="txtDoSauNguCu" Margin="0,0,20,5"/>
+                    <!-- DoDaiNguCu -->
+                    <TextBlock Grid.Row="5" Grid.Column="2" Text="Độ dài ngư cụ:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="5" Grid.Column="3" x:Name="txtDoDaiNguCu" Margin="0,0,0,5"/>
+                    <!-- DieuKienThoiTiet -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Điều kiện thời tiết:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" x:Name="txtDieuKienThoiTiet" Margin="0,0,0,5" TextWrapping="Wrap"/>
+                    <!-- GhiChu -->
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Ghi chú:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="3" x:Name="txtGhiChu" Margin="0,0,0,5" TextWrapping="Wrap"/>
+                    <!-- IdNguoiGhiNhatKy -->
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Người ghi nhật ký:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <ComboBox Grid.Row="8" Grid.Column="1" x:Name="cbNguoiGhiNhatKy" DisplayMemberPath="HoTen" SelectedValuePath="IdNguoiDung" Margin="0,0,20,5"/>
+                    <!-- NgayGioGhiNhatKy -->
+                    <TextBlock Grid.Row="8" Grid.Column="2" Text="Ngày giờ ghi nhật ký:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <DatePicker Grid.Row="8" Grid.Column="3" x:Name="dpNgayGioGhiNhatKy" Margin="0,0,0,5"/>
+                </Grid>
+            </GroupBox>
 
-        <TextBlock Grid.Row="0"
-                   Text="DANH SÁCH NHẬT KÝ KHAI THÁC THỦY SẢN"
-                   FontSize="22"
-                   FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   Margin="0,0,0,20"/>
+            <GroupBox Header="Chi Tiết Nhật Ký Khai Thác" Padding="10" Margin="0,0,0,15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <!-- IdThuySan -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Loài thủy sản:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cbThuySan" DisplayMemberPath="TenThuySan" SelectedValuePath="IdThuySan" Margin="0,0,20,5"/>
+                    <!-- SoLuongUocTinh -->
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Số lượng ước tính (KG):" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtSoLuongUocTinh" Margin="0,0,0,5"/>
+                    <!-- GhiChuChiTietSanLuong -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Ghi chú chi tiết sản lượng:" VerticalAlignment="Center" Margin="0,0,10,5"/>
+                    <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" x:Name="txtGhiChuChiTietSanLuong" Margin="0,0,0,5" TextWrapping="Wrap"/>
+                </Grid>
+            </GroupBox>
 
-        <DataGrid Grid.Row="1"
-                  x:Name="dgNhatKyKhaiThac"
-                  AutoGenerateColumns="False"
-                  IsReadOnly="True"
-                  SelectionMode="Single"
-                  Margin="0,0,0,10"
-                  VerticalScrollBarVisibility="Auto">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Mã Nhật Ký" Binding="{Binding MaNhatKy}" Width="100"/>
-                <DataGridTextColumn Header="Chuyến Đi" Binding="{Binding ChuyenDi}" Width="100"/>
-                <DataGridTextColumn Header="Mã Số Tàu" Binding="{Binding MaSoTau}" Width="120"/>
-                <DataGridTextColumn Header="Người Ghi" Binding="{Binding NguoiGhi}" Width="120"/>
-                <DataGridTextColumn Header="Thời Gian Bắt Đầu" Binding="{Binding ThoiGianBatDau, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
-                <DataGridTextColumn Header="Thời Gian Kết Thúc" Binding="{Binding ThoiGianKetThuc, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
-                <DataGridTextColumn Header="Vị Trí Khai Thác" Binding="{Binding ViTriKhaiThac}" Width="150"/>
-                <DataGridTextColumn Header="Ngư Cụ" Binding="{Binding NguCu}" Width="120"/>
-                <DataGridTextColumn Header="Thời Tiết" Binding="{Binding ThoiTiet}" Width="120"/>
-                <DataGridTextColumn Header="Ghi Chú" Binding="{Binding GhiChu}" Width="200"/>
-            </DataGrid.Columns>
-        </DataGrid>
+            <!-- DataGrid for Mẻ Khai Thác -->
+            <GroupBox Header="Danh Sách Mẻ Khai Thác" Padding="10" Margin="0,0,0,15">
+                <Grid>
+                    <DataGrid x:Name="dgNhatKyKhaiThac" 
+                              AutoGenerateColumns="False" 
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              MaxHeight="200"
+                              SelectionChanged="dgMeKhaiThac_SelectionChanged"
+                              Margin="0,10,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Mẻ Thứ" Binding="{Binding MeThu}" Width="70"/>
+                            <DataGridTextColumn Header="Thời Điểm Thả" Binding="{Binding ThoiDiemTha, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
+                            <DataGridTextColumn Header="Vị Trí Thả" Binding="{Binding ViTriThaDisplay}" Width="150"/>
+                            <DataGridTextColumn Header="Thời Điểm Thu" Binding="{Binding ThoiDiemThu, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
+                            <DataGridTextColumn Header="Vị Trí Thu" Binding="{Binding ViTriThuDisplay}" Width="150"/>
+                            <DataGridTextColumn Header="Tổng Sản Lượng (KG)" Binding="{Binding TongSanLuong}" Width="130"/>
+                            <DataGridTemplateColumn Header="Chi Tiết" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Chi Tiết" Click="btnChiTietMe_Click" Tag="{Binding MeThu}" Padding="5,2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </GroupBox>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <Button x:Name="btnXemChiTiet" Content="Xem Chi Tiết" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnInNhatKy" Content="In Nhật Ký" Margin="0,0,10,0" Padding="15,5"/>
-            <Button x:Name="btnDong" Content="Đóng" Padding="15,5"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button x:Name="btnLuu" Content="Lưu" Padding="15,5" Margin="0,0,10,0"/>
+                <Button x:Name="btnDong" Content="Đóng" Padding="15,5"/>
+            </StackPanel>
         </StackPanel>
-    </Grid>
+    </ScrollViewer>
 </Window>

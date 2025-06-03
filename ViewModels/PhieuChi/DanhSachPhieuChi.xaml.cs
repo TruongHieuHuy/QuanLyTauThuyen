@@ -32,7 +32,7 @@ namespace QuanLyTauThuyen.Views
                     TongTienChi = pc.TongTienChi,
                     TrangThaiPhieuChi = pc.TrangThaiPhieuChi,
                     GhiChuPhieuChi = pc.GhiChuPhieuChi,
-                    IdChuyenDi = pc.IdChuyenDi
+                    IdChuyenDi = pc.IdChuyenDi ?? 0 
                 })
                 .ToList();
             dataGridExpenditure.ItemsSource = list;
@@ -52,6 +52,16 @@ namespace QuanLyTauThuyen.Views
             detailWindow.Owner = this;
             if (detailWindow.ShowDialog() == true)
             {
+                var newPhieuChi = new PhieuChi
+                {
+                    NgayLapPhieuChi = DateTime.Now,
+                    LyDoChi = "Nhập lý do chi", 
+                    TongTienChi = 100000, // must be set
+                    TrangThaiPhieuChi = "Đã chi", 
+                };
+                _context.PhieuChis.Add(newPhieuChi);
+                _context.SaveChanges();
+
                 LoadExpenditureList();
             }
         }
@@ -169,7 +179,7 @@ namespace QuanLyTauThuyen.Views
                     TongTienChi = pc.TongTienChi,
                     TrangThaiPhieuChi = pc.TrangThaiPhieuChi,
                     GhiChuPhieuChi = pc.GhiChuPhieuChi,
-                    IdChuyenDi = pc.IdChuyenDi
+                    IdChuyenDi = pc.IdChuyenDi ?? 0
                 })
                 .OrderByDescending(x => x.NgayLapPhieuChi)
                 .ToList();

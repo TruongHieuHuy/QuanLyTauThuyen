@@ -7,7 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Chi tiết phiếu chi"
     Width="900"
-    Height="650"
+    Height="700"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
     <Grid Margin="15">
@@ -66,6 +66,14 @@
                         FontWeight="SemiBold"
                         Text="Ngày lập:" />
                     <DatePicker x:Name="dpNgayLap" Height="30" />
+                    <TextBlock
+                        Margin="0,10,0,5"
+                        FontWeight="SemiBold"
+                        Text="Lý do chi:" />
+                    <TextBox
+                        x:Name="txtLyDoChi"
+                        Height="30"
+                        TextWrapping="Wrap" />
                 </StackPanel>
 
                 <!--  Right Column  -->

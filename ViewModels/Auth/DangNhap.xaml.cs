@@ -19,9 +19,6 @@ using System.Security;
 
 namespace QuanLyTauThuyen.View
 {
-    /// <summary>
-    /// Interaction logic for Login.xaml
-    /// </summary>
     public partial class Login : Window
     {
         private readonly ContextTauCaDb _dbContext;
@@ -125,7 +122,7 @@ namespace QuanLyTauThuyen.View
 
         private void BtnRegister_Click(object sender, RoutedEventArgs e)
         {
-            register registerWindow = new register();
+            DangKy registerWindow = new DangKy();
             registerWindow.Show();
             this.Close();
         }
