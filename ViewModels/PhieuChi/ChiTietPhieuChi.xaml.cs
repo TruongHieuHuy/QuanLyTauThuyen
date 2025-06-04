@@ -134,7 +134,6 @@ namespace QuanLyTauThuyen.Views
                 return;
             }
 
-            // Prevent duplicate SanPham in the list
             var existing = ChiTietList.FirstOrDefault(x => x.SanPham.IdSanPham == selectedSanPham.IdSanPham);
             if (existing != null)
             {
@@ -185,12 +184,19 @@ namespace QuanLyTauThuyen.Views
                 return;
             }
 
-            string trangThaiPhieuChi = cmbTrangThai.SelectedIndex switch
+            string trangThaiPhieuChi;
+            switch (cmbTrangThai.SelectedIndex)
             {
-                1 => "Đã thanh toán",
-                2 => "Đã hủy",
-                _ => "Chưa thanh toán"
-            };
+                case 1:
+                    trangThaiPhieuChi = "Đã thanh toán";
+                    break;
+                case 2:
+                    trangThaiPhieuChi = "Đã hủy";
+                    break;
+                default:
+                    trangThaiPhieuChi = "Chưa thanh toán";
+                    break;
+            }
 
             try
             {
@@ -259,17 +265,21 @@ namespace QuanLyTauThuyen.Views
                     _context.SaveChanges();
                     MessageBox.Show("Lưu phiếu chi thành công.", "Thành công", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
-
-                // Only set DialogResult if the window is shown as a dialog
-                if (this.IsLoaded && this.IsVisible && this.Owner != null)
-                {
-                    this.DialogResult = true;
-                }
+                this.DialogResult = true;
                 this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi khi lưu phiếu chi: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                string errorMsg = ex.Message;
+                if (ex.InnerException != null)
+                {
+                    errorMsg += "\n" + ex.InnerException.Message;
+                    if (ex.InnerException.InnerException != null)
+                    {
+                        errorMsg += "\n" + ex.InnerException.InnerException.Message;
+                    }
+                }
+                MessageBox.Show($"Lỗi khi lưu phiếu chi: {errorMsg}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

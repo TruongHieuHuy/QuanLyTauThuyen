@@ -119,43 +119,43 @@
                             Height="48"
                             Margin="0,0,10,0"
                             Background="#1976D2"
+                            Click="BtnThemChuyenDi_Click"
                             Content="➕ Thêm chuyến đi"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White"
-                            Click="BtnThemChuyenDi_Click" />
+                            Foreground="White" />
                         <Button
                             x:Name="btnThemPhieuThu"
                             Width="160"
                             Height="48"
                             Margin="0,0,10,0"
                             Background="#388E3C"
+                            Click="BtnThemPhieuThu_Click"
                             Content="➕ Thêm phiếu thu"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White"
-                            Click="BtnThemPhieuThu_Click" />
+                            Foreground="White" />
                         <Button
                             x:Name="btnThemPhieuChi"
                             Width="160"
                             Height="48"
                             Margin="0,0,10,0"
                             Background="#F57C00"
+                            Click="BtnThemPhieuChi_Click"
                             Content="➕ Thêm phiếu chi"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White"
-                            Click="BtnThemPhieuChi_Click" />
+                            Foreground="White" />
                         <Button
                             x:Name="btnThemNhatKyKhaiThac"
                             Width="180"
                             Height="48"
                             Background="#7B1FA2"
+                            Click="BtnThemNhatKyKhaiThac_Click"
                             Content="➕ Thêm nhật ký khai thác"
                             FontSize="15"
                             FontWeight="SemiBold"
-                            Foreground="White"
-                            Click="BtnThemNhatKyKhaiThac_Click" />
+                            Foreground="White" />
                     </StackPanel>
 
                     <!--  Danh sách chuyến đi đang hoạt động  -->
@@ -275,6 +275,25 @@
                     </Button>
 
                     <Button
+                        x:Name="btnQuanLyThuyenVien"
+                        Margin="0,5,0,5"
+                        Padding="10,8"
+                        HorizontalContentAlignment="Left"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="BtnManageCrewmembers_Click"
+                        Foreground="White"
+                        Style="{StaticResource {x:Type Button}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Margin="0,0,10,0"
+                                FontSize="16"
+                                Text="👨‍✈️" />
+                            <TextBlock FontSize="14" Text="Quản Lý Thuyền Viên" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button
                         x:Name="btnQuanLyChuyenDi"
                         Margin="0,5,0,5"
                         Padding="10,8"
@@ -293,24 +312,7 @@
                         </StackPanel>
                     </Button>
 
-                    <Button
-                        x:Name="btnQuanLyThuyenVien"
-                        Margin="0,5,0,5"
-                        Padding="10,8"
-                        HorizontalContentAlignment="Left"
-                        Background="Transparent"
-                        BorderThickness="0"
-                        Click="BtnManageCrewmembers_Click"
-                        Foreground="White"
-                        Style="{StaticResource {x:Type Button}}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Margin="0,0,10,0"
-                                FontSize="16"
-                                Text="👨‍✈️" />
-                            <TextBlock FontSize="14" Text="Quản Lý Thuyền Viên" />
-                        </StackPanel>
-                    </Button>
+
 
                     <!--  Danh mục và đối tác  -->
                     <Button

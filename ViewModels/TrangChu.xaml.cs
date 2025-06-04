@@ -48,6 +48,7 @@ namespace QuanLyTauThuyen
                 else if (roles.Contains("Thuyền viên"))
                 {
                     btnQuanLyChuyenDi.Visibility = Visibility.Visible;
+                    btnQuanLyChuyenDi.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     btnThongKe.Visibility = Visibility.Collapsed;
                 }
@@ -221,7 +222,6 @@ namespace QuanLyTauThuyen
         // Handle "Thêm nhật ký khai thác" button click
         private void BtnThemNhatKyKhaiThac_Click(object sender, RoutedEventArgs e)
         {
-            // For demo, open without arguments. In real use, should pass a ChuyenDi object.
             var addNhatKyWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(new QuanLyTauThuyen.Models.ChuyenDi());
             addNhatKyWindow.Owner = this;
             addNhatKyWindow.ShowDialog();

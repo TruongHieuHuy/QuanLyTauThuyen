@@ -66,14 +66,6 @@
                         FontWeight="SemiBold"
                         Text="Ngày lập:" />
                     <DatePicker x:Name="dpNgayLap" Height="30" />
-                    <TextBlock
-                        Margin="0,10,0,5"
-                        FontWeight="SemiBold"
-                        Text="Lý do chi:" />
-                    <TextBox
-                        x:Name="txtLyDoChi"
-                        Height="30"
-                        TextWrapping="Wrap" />
                 </StackPanel>
 
                 <!--  Right Column  -->
@@ -211,6 +203,10 @@
                             Width="100"
                             Binding="{Binding DonGia, StringFormat=N0}"
                             Header="Đơn giá" />
+                        <DataGridTextColumn
+                            Width="80"
+                            Binding="{Binding SanPham.DonViTinhSP}"
+                            Header="Đơn vị tính" />
                         <DataGridTextColumn
                             Width="150"
                             Binding="{Binding ThanhTienChi, StringFormat=N0}"

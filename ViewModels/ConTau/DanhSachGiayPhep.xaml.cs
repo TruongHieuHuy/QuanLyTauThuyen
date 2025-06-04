@@ -1,17 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using QuanLyTauThuyen.Models;
 using QuanLyTauThuyen.Data;
 
@@ -23,133 +15,194 @@ namespace QuanLyTauThuyen.Views.ConTau
     public partial class DanhSachGiayPhep : Window
     {
         private readonly int _idTau;
-        private readonly int? _idThuyenVien;
         private readonly ContextTauCaDb _dbContext;
-        private readonly List<string> _requiredLicenses = new()
-        {
-            "Giấy chứng nhận đăng ký tàu cá",
-            "Giấy phép khai thác thủy sản",
-            "Giấy phép khai thác", // allow both for flexibility
-            "Giấy chứng nhận an toàn kỹ thuật tàu cá",
-            "Giấy chứng nhận vệ sinh an toàn thực phẩm"
-        };
+        private GiayPhep? _selectedGiayPhep;
+        private byte[]? _hinhAnhBytes;
 
         public DanhSachGiayPhep(int idTau)
         {
             InitializeComponent();
             _idTau = idTau;
             _dbContext = new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
+            LoadGiayPhepList();
             UpdateLicenseChecklist();
+            lvGiayPhep.SelectionChanged += lvGiayPhep_SelectionChanged;
+            btnThemSua.Click += btnThemSua_Click;
+            btnXoa.Click += btnXoa_Click;
+            btnDongChiTiet.Click += btnDongChiTiet_Click;
+            btnChonHinhAnh.Click += btnChonHinhAnh_Click;
         }
 
-        public DanhSachGiayPhep(int? idThuyenVien)
+        private void LoadGiayPhepList()
         {
-            InitializeComponent();
-            _idThuyenVien = idThuyenVien;
-            _dbContext = App.DbContext ?? new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
-            LoadGiayPhepForThuyenVien();
+            var licenses = _dbContext.GiayPheps.Where(gp => gp.IdTau == _idTau).ToList();
+            lvGiayPhep.ItemsSource = licenses;
         }
 
         private void UpdateLicenseChecklist()
         {
             var licenses = _dbContext.GiayPheps.Where(gp => gp.IdTau == _idTau).ToList();
-            // 1. Giấy chứng nhận đăng ký tàu cá
             txtCheck_DangKyTauCa.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("đăng ký tàu cá", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
-            // 2. Giấy phép khai thác thủy sản (or Giấy phép khai thác)
             txtCheck_KhaiThac.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("khai thác", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
-            // 3. Giấy chứng nhận an toàn kỹ thuật tàu cá
             txtCheck_AnToanKyThuat.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("an toàn kỹ thuật", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
-            // 4. Giấy chứng nhận vệ sinh an toàn thực phẩm
             txtCheck_VeSinhATTP.Text = licenses.Any(gp => gp.TenGiayPhep.Trim().Contains("vệ sinh an toàn thực phẩm", StringComparison.OrdinalIgnoreCase)) ? "✔" : "✘";
         }
 
-        private void LoadGiayPhepForThuyenVien()
+        private void lvGiayPhep_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_idThuyenVien.HasValue)
+            _selectedGiayPhep = lvGiayPhep.SelectedItem as GiayPhep;
+            if (_selectedGiayPhep != null)
             {
-                var licenses = _dbContext.GiayPheps.Where(gp => gp.IdTau == _idThuyenVien.Value).ToList();
-                lvGiayPhep.ItemsSource = licenses;
-                // Update checklist if needed
+                txtTenGiayPhep.Text = _selectedGiayPhep.TenGiayPhep;
+                txtSoGiayPhep.Text = _selectedGiayPhep.SoGiayPhep;
+                txtNoiCap.Text = _selectedGiayPhep.NoiCap;
+                dpNgayCap.SelectedDate = _selectedGiayPhep.NgayCap;
+                dpNgayHetHan.SelectedDate = _selectedGiayPhep.NgayHetHan;
+                txtMoTaGiayPhep.Text = _selectedGiayPhep.MoTaGiayPhep;
+                _hinhAnhBytes = _selectedGiayPhep.HinhAnh;
+                txtHinhAnh.Text = "";
+                imgPreview.Source = null;
+                if (_hinhAnhBytes != null && _hinhAnhBytes.Length > 0)
+                {
+                    using var ms = new System.IO.MemoryStream(_hinhAnhBytes);
+                    var img = new BitmapImage();
+                    img.BeginInit();
+                    img.CacheOption = BitmapCacheOption.OnLoad;
+                    img.StreamSource = ms;
+                    img.EndInit();
+                    img.Freeze();
+                    imgPreview.Source = img;
+                }
+            }
+            else
+            {
+                ClearDetailForm();
             }
         }
 
-        private void btnThem_Click(object sender, RoutedEventArgs e)
+        private void btnThemSua_Click(object sender, RoutedEventArgs e)
         {
-            // Mở cửa sổ thêm giấy phép
-            var addGiayPhepWindow = new ChiTietGiayPhep();
-            addGiayPhepWindow.ShowDialog();
+            if (string.IsNullOrWhiteSpace(txtTenGiayPhep.Text) ||
+                string.IsNullOrWhiteSpace(txtSoGiayPhep.Text) ||
+                !dpNgayCap.SelectedDate.HasValue)
+            {
+                MessageBox.Show("Vui lòng nhập đầy đủ thông tin bắt buộc.", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (dpNgayHetHan.SelectedDate.HasValue && dpNgayHetHan.SelectedDate < dpNgayCap.SelectedDate)
+            {
+                MessageBox.Show("Ngày hết hạn không thể trước ngày cấp.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            if (_hinhAnhBytes == null || _hinhAnhBytes.Length == 0)
+            {
+                MessageBox.Show("Vui lòng chọn hình ảnh cho giấy phép.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            GiayPhep gp;
+            if (_selectedGiayPhep != null)
+            {
+                gp = _dbContext.GiayPheps.First(x => x.IdGiayPhep == _selectedGiayPhep.IdGiayPhep);
+            }
+            else
+            {
+                gp = new GiayPhep();
+                gp.IdTau = _idTau;
+                _dbContext.GiayPheps.Add(gp);
+            }
+            gp.TenGiayPhep = txtTenGiayPhep.Text.Trim();
+            gp.SoGiayPhep = txtSoGiayPhep.Text.Trim();
+            gp.NoiCap = txtNoiCap.Text.Trim();
+            gp.NgayCap = dpNgayCap.SelectedDate.Value;
+            gp.NgayHetHan = dpNgayHetHan.SelectedDate;
+            gp.MoTaGiayPhep = txtMoTaGiayPhep.Text.Trim();
+            gp.HinhAnh = _hinhAnhBytes;
+
+            try
+            {
+                _dbContext.SaveChanges();
+                MessageBox.Show("Lưu giấy phép thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                LoadGiayPhepList();
+                UpdateLicenseChecklist();
+                ClearDetailForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi lưu giấy phép: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void btnXoa_Click(object sender, RoutedEventArgs e)
         {
-            // Xóa giấy phép đã chọn
-            var selectedGiayPhep = (sender as Button)?.DataContext;
-            if (selectedGiayPhep != null)
+            if (_selectedGiayPhep == null)
             {
-                // Xóa giấy phép từ danh sách
-                // ...
+                MessageBox.Show("Vui lòng chọn giấy phép để xóa.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var result = MessageBox.Show("Bạn có chắc chắn muốn xóa giấy phép này?", "Xác nhận", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    _dbContext.GiayPheps.Remove(_selectedGiayPhep);
+                    _dbContext.SaveChanges();
+                    MessageBox.Show("Xóa giấy phép thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                    LoadGiayPhepList();
+                    UpdateLicenseChecklist();
+                    ClearDetailForm();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi xóa giấy phép: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
 
-        private void btnCapNhat_Click(object sender, RoutedEventArgs e)
+        private void btnChonHinhAnh_Click(object sender, RoutedEventArgs e)
         {
-            // Cập nhật giấy phép đã chọn
-            var selectedGiayPhep = (sender as Button)?.DataContext;
-            if (selectedGiayPhep != null)
+            var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp" };
+            if (dlg.ShowDialog() == true)
             {
-                // Mở cửa sổ cập nhật giấy phép
-                var updateGiayPhepWindow = new ChiTietGiayPhep();
-                updateGiayPhepWindow.ShowDialog();
+                txtHinhAnh.Text = dlg.FileName;
+                try
+                {
+                    _hinhAnhBytes = System.IO.File.ReadAllBytes(dlg.FileName);
+                    var image = new BitmapImage();
+                    using (var stream = new System.IO.FileStream(dlg.FileName, System.IO.FileMode.Open, System.IO.FileAccess.Read))
+                    {
+                        image.BeginInit();
+                        image.CacheOption = BitmapCacheOption.OnLoad;
+                        image.StreamSource = stream;
+                        image.EndInit();
+                        image.Freeze();
+                    }
+                    imgPreview.Source = image;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Không thể tải hình ảnh: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
 
-        //lvGiayPhep_SelectionChanged
-        private void lvGiayPhep_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void btnDongChiTiet_Click(object sender, RoutedEventArgs e)
         {
-            // Xử lý khi chọn giấy phép trong danh sách
-            var selectedGiayPhep = lvGiayPhep.SelectedItem;
-            if (selectedGiayPhep != null)
-            {
-                // Hiển thị thông tin giấy phép đã chọn
-                // ...
-            }
-        }
-
-        //btnLamMoi_Click
-        private void btnLamMoi_Click(object sender, RoutedEventArgs e)
-        {
-            // Làm mới danh sách giấy phép
-            // ...
-        }
-
-        //btnSua_Click
-        private void btnSua_Click(object sender, RoutedEventArgs e)
-        {
-            // Cập nhật thông tin giấy phép đã chọn
-            var selectedGiayPhep = lvGiayPhep.SelectedItem;
-            if (selectedGiayPhep != null)
-            {
-                // Mở cửa sổ cập nhật giấy phép
-                var updateGiayPhepWindow = new ChiTietGiayPhep();
-                updateGiayPhepWindow.ShowDialog();
-            }
-
-        }
-
-        //btnThoat_Click
-        private void btnThoat_Click(object sender, RoutedEventArgs e)
-        {
-            // Đóng cửa sổ danh sách giấy phép
             this.Close();
         }
 
-        //btnLicense_Click
-        private void btnLicense_Click(object sender, RoutedEventArgs e)
+        private void ClearDetailForm()
         {
-            // Mở cửa sổ giấy phép
-            var licenseWindow = new Window();
-            licenseWindow.ShowDialog();
+            txtTenGiayPhep.Text = "";
+            txtSoGiayPhep.Text = "";
+            txtNoiCap.Text = "";
+            dpNgayCap.SelectedDate = null;
+            dpNgayHetHan.SelectedDate = null;
+            txtMoTaGiayPhep.Text = "";
+            txtHinhAnh.Text = "";
+            imgPreview.Source = null;
+            _selectedGiayPhep = null;
+            _hinhAnhBytes = null;
         }
-
     }
 }

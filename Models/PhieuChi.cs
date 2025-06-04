@@ -11,12 +11,9 @@ namespace QuanLyTauThuyen.Models
         [Key]
         public int IdPhieuChi { get; set; }
 
-        // --- Khóa ngoại liên kết đến Chuyến đi ---
         public int? IdChuyenDi { get; set; }
         [ForeignKey(nameof(IdChuyenDi))]
         public virtual ChuyenDi? ChuyenDi { get; set; }
-
-        // --- Khóa ngoại liên kết đến Nhà cung cấp ---
         public int? IdNCC { get; set; }
         [ForeignKey(nameof(IdNCC))]
         public virtual NhaCungCap? NhaCungCap { get; set; }
@@ -24,12 +21,9 @@ namespace QuanLyTauThuyen.Models
         [Required]
         public DateTime NgayLapPhieuChi { get; set; } = DateTime.Now;
 
-        [Required]
-        [Column(TypeName = "nvarchar(255)")]
-        public string LyDoChi { get; set; } = null!;
 
         [MaxLength(50)]
-        public string? SoHoaDonChi { get; set; } // Unique if not null
+        public string? SoHoaDonChi { get; set; } 
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]
@@ -46,8 +40,6 @@ namespace QuanLyTauThuyen.Models
         public string? GhiChuPhieuChi { get; set; }
 
         // --- Navigation Properties ---
-
-        // Mối quan hệ 1:N - Phiếu chi này có nhiều Chi tiết phiếu chi
         public virtual ICollection<ChiTietPhieuChi> ChiTietPhieuChis { get; set; } = new List<ChiTietPhieuChi>();
     }
 }

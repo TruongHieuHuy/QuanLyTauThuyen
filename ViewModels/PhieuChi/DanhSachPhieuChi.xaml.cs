@@ -55,7 +55,6 @@ namespace QuanLyTauThuyen.Views
                 var newPhieuChi = new PhieuChi
                 {
                     NgayLapPhieuChi = DateTime.Now,
-                    LyDoChi = "Nhập lý do chi", 
                     TongTienChi = 100000, // must be set
                     TrangThaiPhieuChi = "Đã chi", 
                 };
