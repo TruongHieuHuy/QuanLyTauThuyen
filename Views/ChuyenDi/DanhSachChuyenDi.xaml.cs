@@ -202,11 +202,11 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                     }
                     else
                     {
-                        // Open DanhSachNhatKyKhaiThac as a new window and pass the selected trip
+                        // Open DanhSachNhatKyKhaiThac as a new window and pass the selected trip Id
                         var logWindow = new Window
                         {
                             Title = "Nhật Ký Khai Thác",
-                            Content = new DanhSachNhatKyKhaiThac { DataContext = selectedTrip },
+                            Content = new DanhSachNhatKyKhaiThac(selectedTrip.IdChuyenDi),
                             Width = 1000,
                             Height = 700,
                             WindowStartupLocation = WindowStartupLocation.CenterScreen,

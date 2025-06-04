@@ -20,8 +20,8 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
         private readonly Models.ChuyenDi? _chuyenDi;
         private readonly bool _isReadOnly;
         private QuanLyTauThuyen.Models.NhatKyKhaiThac? _nhatKyKhaiThac;
-        private ObservableCollection<MeKhaiThacViewModel> _meKhaiThacList = new();
         private ObservableCollection<ThuySan> _thuySanList = new();
+        private ObservableCollection<QuanLyTauThuyen.Models.ChiTietNhatKyKhaiThac> _chiTietList = new();
 
         // Constructor for creating a new logbook from a specific trip
         public ChiTietNhatKyKhaiThac(Models.ChuyenDi chuyenDi)
@@ -36,6 +36,7 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
             Title = "Tạo Nhật Ký Khai Thác";
             LoadDataForNewLogbook();
             SetupEventHandlers();
+            btnLuuChiTiet.Click += btnLuuChiTiet_Click;
         }
 
         // Constructor for editing an existing logbook
@@ -55,6 +56,8 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
             {
                 SetReadOnlyMode();
             }
+
+            btnLuuChiTiet.Click += btnLuuChiTiet_Click;
         }
 
         private void LoadDataForNewLogbook()
@@ -88,6 +91,9 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                 SelectComboBoxItemById(cbNguoiGhiNhatKy, App.CurrentUserId);
 
                 DataContext = _nhatKyKhaiThac;
+
+                _chiTietList.Clear();
+                dgNhatKyKhaiThac.ItemsSource = _chiTietList;
             }
             catch (Exception ex)
             {
@@ -139,16 +145,23 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                 SelectComboBoxItemById(cbNguoiGhiNhatKy, _nhatKyKhaiThac.IdNguoiGhiNhatKy ?? App.CurrentUserId);
 
                 // Load detail data (chi tiết nhật ký)
+                _chiTietList.Clear();
                 if (_nhatKyKhaiThac.ChiTietNhatKyKhaiThacs != null && _nhatKyKhaiThac.ChiTietNhatKyKhaiThacs.Count > 0)
                 {
-                    var firstDetail = _nhatKyKhaiThac.ChiTietNhatKyKhaiThacs.FirstOrDefault();
-                    if (firstDetail != null)
+                    foreach (var ct in _nhatKyKhaiThac.ChiTietNhatKyKhaiThacs)
                     {
-                        SelectComboBoxItemById(cbThuySan, firstDetail.IdThuySan);
-                        txtSoLuongUocTinh.Text = firstDetail.SoLuongUocTinh.ToString();
-                        txtGhiChuChiTietSanLuong.Text = firstDetail.GhiChuChiTietSanLuong;
+                        _chiTietList.Add(new QuanLyTauThuyen.Models.ChiTietNhatKyKhaiThac
+                        {
+                            IdChiTietNhatKyKT = ct.IdChiTietNhatKyKT,
+                            IdNhatKyKhaiThac = ct.IdNhatKyKhaiThac,
+                            IdThuySan = ct.IdThuySan,
+                            ThuySan = ct.ThuySan,
+                            SoLuongUocTinh = ct.SoLuongUocTinh,
+                            GhiChuChiTietSanLuong = ct.GhiChuChiTietSanLuong
+                        });
                     }
                 }
+                dgNhatKyKhaiThac.ItemsSource = _chiTietList;
 
                 DataContext = _nhatKyKhaiThac;
 
@@ -249,86 +262,78 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
         {
             btnLuu.Click += btnLuu_Click;
             btnDong.Click += btnDong_Click;
+            cbChuyenDi.SelectionChanged += cbChuyenDi_SelectionChanged;
+        }
+
+        // Auto-fill 
+        private void cbChuyenDi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            var selectedChuyenDi = cbChuyenDi.SelectedItem as Models.ChuyenDi;
+            if (selectedChuyenDi != null)
+            {
+                txtMaSoTauGhiNhan.Text = selectedChuyenDi.ConTau?.SoDangKy ?? "N/A";
+            }
+            else
+            {
+                txtMaSoTauGhiNhan.Text = string.Empty;
+            }
         }
 
         private void LoadMockData()
         {
-            _meKhaiThacList.Clear();
-            
-            _meKhaiThacList.Add(new MeKhaiThacViewModel
-            {
-                MeThu = 1,
-                ThoiDiemTha = DateTime.Now.AddHours(-5),
-                ViDoTha = "10°23'45\"N",
-                KinhDoTha = "105°46'12\"E",
-                ThoiDiemThu = DateTime.Now.AddHours(-3),
-                ViDoThu = "10°25'30\"N",
-                KinhDoThu = "105°48'24\"E",
-                TongSanLuong = 350,
-                SanLuongLoai = new List<SanLuongViewModel>
-                {
-                    new SanLuongViewModel { TenLoai = "Cá Ngừ", SoLuong = 120, GhiChu = "Thương phẩm" },
-                    new SanLuongViewModel { TenLoai = "Cá Thu", SoLuong = 80, GhiChu = "" },
-                    new SanLuongViewModel { TenLoai = "Cá Hồng", SoLuong = 150, GhiChu = "" }
-                }
-            });
+            // Mock data loading logic removed as _meKhaiThacList is no longer used.
+        }
 
-            _meKhaiThacList.Add(new MeKhaiThacViewModel
+        private void btnLuuChiTiet_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedThuySan = cbThuySan.SelectedItem as ThuySan;
+            if (selectedThuySan == null)
             {
-                MeThu = 2,
-                ThoiDiemTha = DateTime.Now.AddHours(-2),
-                ViDoTha = "10°26'15\"N",
-                KinhDoTha = "105°49'30\"E",
-                ThoiDiemThu = DateTime.Now.AddHours(-1),
-                ViDoThu = "10°27'42\"N",
-                KinhDoThu = "105°51'18\"E",
-                TongSanLuong = 280,
-                SanLuongLoai = new List<SanLuongViewModel>
-                {
-                    new SanLuongViewModel { TenLoai = "Cá Ngừ", SoLuong = 90, GhiChu = "Thương phẩm" },
-                    new SanLuongViewModel { TenLoai = "Cá Mú", SoLuong = 70, GhiChu = "Loại 1" },
-                    new SanLuongViewModel { TenLoai = "Cá Chỉ Vàng", SoLuong = 120, GhiChu = "" }
-                }
+                MessageBox.Show("Vui lòng chọn loài thủy sản.", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (!decimal.TryParse(txtSoLuongUocTinh.Text, out decimal soLuongUocTinh) || soLuongUocTinh <= 0)
+            {
+                MessageBox.Show("Vui lòng nhập số lượng ước tính hợp lệ.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            // Kiểm tra trùng loại thủy sản
+            if (_chiTietList.Any(x => x.IdThuySan == selectedThuySan.IdThuySan))
+            {
+                MessageBox.Show("Loài thủy sản này đã được thêm.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            _chiTietList.Add(new QuanLyTauThuyen.Models.ChiTietNhatKyKhaiThac
+            {
+                IdThuySan = selectedThuySan.IdThuySan,
+                ThuySan = selectedThuySan,
+                SoLuongUocTinh = soLuongUocTinh,
+                GhiChuChiTietSanLuong = txtGhiChuChiTietSanLuong.Text
             });
-            
-            // Set up the data binding for the DataGrid
-            dgNhatKyKhaiThac.ItemsSource = _meKhaiThacList;
+            dgNhatKyKhaiThac.Items.Refresh();
+            cbThuySan.SelectedIndex = -1;
+            txtSoLuongUocTinh.Text = string.Empty;
+            txtGhiChuChiTietSanLuong.Text = string.Empty;
         }
 
         private void btnLuu_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                // Validate form
                 if (!ValidateForm())
                 {
                     return;
                 }
-
-                // Get selected values
                 var selectedChuyenDi = cbChuyenDi.SelectedItem as Models.ChuyenDi;
                 var selectedNguoiDung = cbNguoiGhiNhatKy.SelectedItem as NguoiDung;
-                var selectedThuySan = cbThuySan.SelectedItem as ThuySan;
-
                 if (selectedChuyenDi == null)
                 {
                     MessageBox.Show("Vui lòng chọn chuyến đi.", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
-
-                // Parse form values
                 int soLuongNguCu = 0;
                 int.TryParse(txtSoLuongNguCuSuDung.Text, out soLuongNguCu);
-
-                decimal soLuongUocTinh = 0;
-                if (!decimal.TryParse(txtSoLuongUocTinh.Text, out soLuongUocTinh) && selectedThuySan != null)
-                {
-                    MessageBox.Show("Vui lòng nhập số lượng ước tính hợp lệ.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-
-                // Create or update NhatKyKhaiThac
-                if (_idNhatKyKhaiThac.HasValue) // Update existing
+                if (_idNhatKyKhaiThac.HasValue)
                 {
                     if (_nhatKyKhaiThac != null)
                     {
@@ -347,11 +352,10 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                         _nhatKyKhaiThac.GhiChu = txtGhiChu.Text;
                         _nhatKyKhaiThac.IdNguoiGhiNhatKy = selectedNguoiDung?.IdNguoiDung;
                         _nhatKyKhaiThac.NgayGioGhiNhatKy = dpNgayGioGhiNhatKy.SelectedDate ?? DateTime.Now;
-
                         _context.Update(_nhatKyKhaiThac);
                     }
                 }
-                else // Create new
+                else
                 {
                     _nhatKyKhaiThac = new QuanLyTauThuyen.Models.NhatKyKhaiThac
                     {
@@ -371,58 +375,24 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                         IdNguoiGhiNhatKy = selectedNguoiDung?.IdNguoiDung,
                         NgayGioGhiNhatKy = dpNgayGioGhiNhatKy.SelectedDate ?? DateTime.Now
                     };
-
                     _context.Add(_nhatKyKhaiThac);
-                    _context.SaveChanges(); // Save to get the ID
+                    _context.SaveChanges();
                 }
-
-                // Add or update ChiTietNhatKyKhaiThac
-                if (selectedThuySan != null && soLuongUocTinh > 0)
+                // Xóa chi tiết cũ nếu sửa
+                if (_idNhatKyKhaiThac.HasValue)
                 {
-                    if (_idNhatKyKhaiThac.HasValue)
-                    {
-                        // Check if a detail for this ThuySan already exists
-                        var existingDetail = _context.ChiTietNhatKyKhaiThacs
-                            .FirstOrDefault(ct => ct.IdNhatKyKhaiThac == _nhatKyKhaiThac.IdNhatKyKhaiThac && 
-                                                ct.IdThuySan == selectedThuySan.IdThuySan);
-
-                        if (existingDetail != null)
-                        {
-                            // Update existing detail
-                            existingDetail.SoLuongUocTinh = soLuongUocTinh;
-                            existingDetail.GhiChuChiTietSanLuong = txtGhiChuChiTietSanLuong.Text;
-                            _context.Update(existingDetail);
-                        }
-                        else
-                        {
-                            // Add new detail
-                            var newDetail = new Models.ChiTietNhatKyKhaiThac
-                            {
-                                IdNhatKyKhaiThac = _nhatKyKhaiThac.IdNhatKyKhaiThac,
-                                IdThuySan = selectedThuySan.IdThuySan,
-                                SoLuongUocTinh = soLuongUocTinh,
-                                GhiChuChiTietSanLuong = txtGhiChuChiTietSanLuong.Text
-                            };
-                            _context.Add(newDetail);
-                        }
-                    }
-                    else
-                    {
-                        // Add new detail for a new logbook
-                        var newDetail = new Models.ChiTietNhatKyKhaiThac
-                        {
-                            IdNhatKyKhaiThac = _nhatKyKhaiThac.IdNhatKyKhaiThac,
-                            IdThuySan = selectedThuySan.IdThuySan,
-                            SoLuongUocTinh = soLuongUocTinh,
-                            GhiChuChiTietSanLuong = txtGhiChuChiTietSanLuong.Text
-                        };
-                        _context.Add(newDetail);
-                    }
+                    var oldDetails = _context.ChiTietNhatKyKhaiThacs.Where(x => x.IdNhatKyKhaiThac == _nhatKyKhaiThac.IdNhatKyKhaiThac).ToList();
+                    if (oldDetails.Any())
+                        _context.ChiTietNhatKyKhaiThacs.RemoveRange(oldDetails);
                 }
-
-                // Save changes
+                // Lưu danh sách chi tiết mới
+                foreach (var ct in _chiTietList)
+                {
+                    ct.IdNhatKyKhaiThac = _nhatKyKhaiThac.IdNhatKyKhaiThac;
+                    ct.ThuySan = null; // Tránh lỗi EF tracking
+                    _context.ChiTietNhatKyKhaiThacs.Add(ct);
+                }
                 _context.SaveChanges();
-
                 MessageBox.Show("Đã lưu nhật ký khai thác thành công.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.Close();
             }
@@ -464,6 +434,12 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
                 return false;
             }
 
+            if (_chiTietList.Count == 0)
+            {
+                MessageBox.Show("Vui lòng thêm ít nhất một loại thủy sản.", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
+            }
+
             return true;
         }
 
@@ -471,59 +447,5 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
         {
             this.Close();
         }
-
-        private void SetupDataBindings()
-        {
-            if (_nhatKyKhaiThac != null)
-            {
-                DataContext = _nhatKyKhaiThac;
-            }
-        }
-
-        private void dgMeKhaiThac_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            // Handle selection if needed
-        }
-
-        private void btnChiTietMe_Click(object sender, RoutedEventArgs e)
-        {
-            // Handle click if needed
-        }
-    }
-
-    // View model cho mẻ khai thác
-    public class MeKhaiThacViewModel
-    {
-        public int MeThu { get; set; }
-        public DateTime ThoiDiemTha { get; set; }
-        public string ViDoTha { get; set; } = string.Empty;
-        public string KinhDoTha { get; set; } = string.Empty;
-        public DateTime ThoiDiemThu { get; set; }
-        public string ViDoThu { get; set; } = string.Empty;
-        public string KinhDoThu { get; set; } = string.Empty;
-        public decimal TongSanLuong { get; set; }
-        public List<SanLuongViewModel> SanLuongLoai { get; set; } = new List<SanLuongViewModel>();
-
-        public string ViTriThaDisplay => $"{ViDoTha}, {KinhDoTha}";
-        public string ViTriThuDisplay => $"{ViDoThu}, {KinhDoThu}";
-        public string SanLuongLoaiDisplay
-        {
-            get
-            {
-                if (SanLuongLoai == null || SanLuongLoai.Count == 0)
-                    return "Không có thông tin";
-
-                var details = SanLuongLoai.Select(sl => $"{sl.TenLoai}: {sl.SoLuong} KG");
-                return string.Join(", ", details);
-            }
-        }
-    }
-
-    // View model cho sản lượng từng loài
-    public class SanLuongViewModel
-    {
-        public string TenLoai { get; set; } = string.Empty;
-        public decimal SoLuong { get; set; }
-        public string GhiChu { get; set; } = string.Empty;
     }
 }

@@ -99,33 +99,24 @@
                     <!-- GhiChuChiTietSanLuong -->
                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Ghi chú chi tiết sản lượng:" VerticalAlignment="Center" Margin="0,0,10,5"/>
                     <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" x:Name="txtGhiChuChiTietSanLuong" Margin="0,0,0,5" TextWrapping="Wrap"/>
+                    <!-- Button Lưu -->
+                    <Button Grid.Row="2" Grid.Column="3" x:Name="btnLuuChiTiet" Content="Thêm loại thủy sản" Padding="15,5" HorizontalAlignment="Right" Margin="0,10,0,0"/>
                 </Grid>
             </GroupBox>
 
-            <!-- DataGrid for Mẻ Khai Thác -->
-            <GroupBox Header="Danh Sách Mẻ Khai Thác" Padding="10" Margin="0,0,0,15">
+            <!-- DataGrid for ChiTietNhatKyKhaiThac -->
+            <GroupBox Header="Danh Sách Loại Thủy Sản Đã Thêm" Padding="10" Margin="0,0,0,15" Height="175">
                 <Grid>
                     <DataGrid x:Name="dgNhatKyKhaiThac" 
                               AutoGenerateColumns="False" 
                               IsReadOnly="True"
                               SelectionMode="Single"
                               MaxHeight="200"
-                              SelectionChanged="dgMeKhaiThac_SelectionChanged"
                               Margin="0,10,0,0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Mẻ Thứ" Binding="{Binding MeThu}" Width="70"/>
-                            <DataGridTextColumn Header="Thời Điểm Thả" Binding="{Binding ThoiDiemTha, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
-                            <DataGridTextColumn Header="Vị Trí Thả" Binding="{Binding ViTriThaDisplay}" Width="150"/>
-                            <DataGridTextColumn Header="Thời Điểm Thu" Binding="{Binding ThoiDiemThu, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
-                            <DataGridTextColumn Header="Vị Trí Thu" Binding="{Binding ViTriThuDisplay}" Width="150"/>
-                            <DataGridTextColumn Header="Tổng Sản Lượng (KG)" Binding="{Binding TongSanLuong}" Width="130"/>
-                            <DataGridTemplateColumn Header="Chi Tiết" Width="80">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button Content="Chi Tiết" Click="btnChiTietMe_Click" Tag="{Binding MeThu}" Padding="5,2"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Loài Thủy Sản" Binding="{Binding ThuySan.TenThuySan}" Width="200"/>
+                            <DataGridTextColumn Header="Số Lượng Ước Tính (KG)" Binding="{Binding SoLuongUocTinh}" Width="150"/>
+                            <DataGridTextColumn Header="Ghi Chú" Binding="{Binding GhiChuChiTietSanLuong}" Width="200"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

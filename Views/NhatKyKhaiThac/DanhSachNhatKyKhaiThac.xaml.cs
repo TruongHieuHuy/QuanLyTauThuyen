@@ -24,8 +24,18 @@ namespace QuanLyTauThuyen.Views
             InitializeComponent();
             _dbContext = App.DbContext ?? throw new InvalidOperationException("Không thể kết nối đến cơ sở dữ liệu");
             
+            cbChuyenDi.SelectionChanged += cbChuyenDi_SelectionChanged;
             LoadCurrentUser();
             LoadChuyenDiList();
+        }
+
+        public DanhSachNhatKyKhaiThac(int? idChuyenDi = null)
+        {
+            InitializeComponent();
+            _dbContext = App.DbContext ?? throw new InvalidOperationException("Không thể kết nối đến cơ sở dữ liệu");
+            cbChuyenDi.SelectionChanged += cbChuyenDi_SelectionChanged;
+            LoadCurrentUser();
+            LoadChuyenDiList(idChuyenDi);
         }
 
         private void LoadCurrentUser()
@@ -40,11 +50,10 @@ namespace QuanLyTauThuyen.Views
             }
         }
 
-        private void LoadChuyenDiList()
+        private void LoadChuyenDiList(int? idChuyenDi = null)
         {
             try
             {
-                // Load only trips associated with the current user
                 var chuyenDiList = _dbContext.ChuyenDis
                     .Include(c => c.ConTau)
                     .Where(c => c.ConTau != null && c.ConTau.IdNguoiDung == App.CurrentUserId)
@@ -52,17 +61,23 @@ namespace QuanLyTauThuyen.Views
                     .ToList();
 
                 cbChuyenDi.ItemsSource = chuyenDiList;
-                cbChuyenDi.DisplayMemberPath = "SoChuyenDiTrongNam";
+                cbChuyenDi.DisplayMemberPath = "IdChuyenDi";
                 cbChuyenDi.SelectedValuePath = "IdChuyenDi";
                 
-                // Select the first trip if available
                 if (chuyenDiList.Count > 0)
                 {
-                    cbChuyenDi.SelectedIndex = 0;
+                    if (idChuyenDi.HasValue && chuyenDiList.Any(c => c.IdChuyenDi == idChuyenDi.Value))
+                    {
+                        cbChuyenDi.SelectedValue = idChuyenDi.Value;
+                    }
+                    else
+                    {
+                        cbChuyenDi.SelectedIndex = 0;
+                    }
+                    cbChuyenDi_SelectionChanged(cbChuyenDi, null);
                 }
                 else
                 {
-                    // No trips available
                     MessageBox.Show("Không có chuyến đi nào để hiển thị. Vui lòng tạo chuyến đi trước.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }

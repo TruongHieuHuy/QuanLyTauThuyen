@@ -34,7 +34,7 @@
             
             <ComboBox Grid.Column="1" 
                       x:Name="cbChuyenDi" 
-                      DisplayMemberPath="SoChuyenDiTrongNam" 
+                      DisplayMemberPath="IdChuyenDi" 
                       SelectedValuePath="IdChuyenDi"
                       SelectionChanged="cbChuyenDi_SelectionChanged"
                       Padding="5,3"/>
