@@ -1,4 +1,5 @@
 ﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -128,8 +129,6 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
                 {
                     try
                     {
-                        // Check if trip has related records - check only for PhieuThu and PhieuChi 
-                        // as NhatKyKhaiThac seems to be missing from the DB context
                         bool hasRelatedRecords = _dbContext.PhieuThus.Any(pt => pt.IdChuyenDi == selectedTrip.IdChuyenDi) ||
                                                 _dbContext.PhieuChis.Any(pc => pc.IdChuyenDi == selectedTrip.IdChuyenDi);
                         
@@ -173,48 +172,18 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             {
                 try
                 {
-                    // Check if the trip status allows adding a fishing log
-                    if (selectedTrip.TrangThaiChuyenDi != "Đang đi" && selectedTrip.TrangThaiChuyenDi != "Đã hoàn thành")
+                    // Mở danh sách nhật ký khai thác cho chuyến đi này (có thể có nhiều nhật ký)
+                    var logWindow = new Window
                     {
-                        MessageBox.Show("Chỉ có thể thêm nhật ký khai thác cho chuyến đi đang diễn ra hoặc đã hoàn thành.",
-                            "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                        return;
-                    }
-
-                    // Check if there's already a fishing log for this trip
-                    var existingLog = _dbContext.Set<Models.NhatKyKhaiThac>()
-                        .Where(nk => nk.IdChuyenDi == selectedTrip.IdChuyenDi)
-                        .FirstOrDefault();
-
-                    if (existingLog != null)
-                    {
-                        var result = MessageBox.Show(
-                            "Đã tồn tại nhật ký khai thác cho chuyến đi này. Bạn có muốn xem chi tiết không?",
-                            "Thông báo", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-                        if (result == MessageBoxResult.Yes)
-                        {
-                            // ChiTietNhatKyKhaiThac is a Window, so open it directly
-                            var logDetailWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(existingLog.IdNhatKyKhaiThac);
-                            logDetailWindow.Owner = Window.GetWindow(this);
-                            logDetailWindow.ShowDialog();
-                        }
-                    }
-                    else
-                    {
-                        // Open DanhSachNhatKyKhaiThac as a new window and pass the selected trip Id
-                        var logWindow = new Window
-                        {
-                            Title = "Nhật Ký Khai Thác",
-                            Content = new DanhSachNhatKyKhaiThac(selectedTrip.IdChuyenDi),
-                            Width = 1000,
-                            Height = 700,
-                            WindowStartupLocation = WindowStartupLocation.CenterScreen,
-                            Owner = Window.GetWindow(this)
-                        };
-                        logWindow.ShowDialog();
-                        LoadUserTrips();
-                    }
+                        Title = "Nhật Ký Khai Thác",
+                        Content = new QuanLyTauThuyen.Views.DanhSachNhatKyKhaiThac(selectedTrip.IdChuyenDi),
+                        Width = 1000,
+                        Height = 700,
+                        WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                        Owner = Window.GetWindow(this)
+                    };
+                    logWindow.ShowDialog();
+                    LoadUserTrips();
                 }
                 catch (Exception ex)
                 {
@@ -223,7 +192,7 @@ namespace QuanLyTauThuyen.Views.ChuyenDi
             }
             else
             {
-                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi thêm nhật ký khai thác.",
+                MessageBox.Show("Vui lòng chọn một chuyến đi trước khi xem nhật ký khai thác.",
                     "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }

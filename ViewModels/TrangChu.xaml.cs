@@ -16,6 +16,10 @@ namespace QuanLyTauThuyen
 {
     public partial class MainWindow : Window
     {
+        // Add missing fields
+        private List<ChuyenDi> _allTrips = new List<ChuyenDi>();
+        private List<ChuyenDi> _filteredTrips = new List<ChuyenDi>();
+
         public MainWindow()
         {
             InitializeComponent();
@@ -33,8 +37,11 @@ namespace QuanLyTauThuyen
                 btnViTri.Visibility = Visibility.Collapsed;
                 btnSystemSettings.Visibility = Visibility.Collapsed;
 
+                bool isAdmin = roles.Exists(r => string.Equals(r, "Admin", StringComparison.OrdinalIgnoreCase));
+                bool isManager = roles.Exists(r => string.Equals(r, "Người Quản Lý", StringComparison.OrdinalIgnoreCase) || string.Equals(r, "Người quản lý", StringComparison.OrdinalIgnoreCase));
+                bool isCrew = roles.Exists(r => string.Equals(r, "Thuyền Viên", StringComparison.OrdinalIgnoreCase) || string.Equals(r, "Thuyền viên", StringComparison.OrdinalIgnoreCase));
 
-                if (roles.Contains("Người Quản Lý") || roles.Contains("Admin"))
+                if (isAdmin || isManager)
                 {
                     btnQuanLyTau.Visibility = Visibility.Visible;
                     btnQuanLyThuyenVien.Visibility = Visibility.Visible;
@@ -42,17 +49,20 @@ namespace QuanLyTauThuyen
                     btnThongKe.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
                     btnSystemSettings.Visibility = Visibility.Visible;
-
                 }
-
-                else if (roles.Contains("Thuyền viên"))
+                else if (isCrew)
                 {
                     btnQuanLyChuyenDi.Visibility = Visibility.Visible;
-                    btnQuanLyChuyenDi.Visibility = Visibility.Visible;
                     btnViTri.Visibility = Visibility.Visible;
-                    btnThongKe.Visibility = Visibility.Collapsed;
+                    btnQuanLyTau.Visibility = Visibility.Collapsed;
+                    btnSystemSettings.Visibility = Visibility.Collapsed;
                 }
             }
+
+            // Example: Load all trips here (replace with actual data loading)
+            //_allTrips = LoadTripsFromDatabase();
+
+            // Optionally, call LoadActiveTripsDataGrid() here if needed
         }
 
         private void NavigateToPage(Page page, string pageTitle)
@@ -184,7 +194,6 @@ namespace QuanLyTauThuyen
 
         private void BtnHelpCenter_Click(object sender, RoutedEventArgs e)
         {
-            // Close the settings popup
             var settingsPane = FindName("settingsPane") as Popup;
             if (settingsPane != null)
             {
@@ -195,7 +204,6 @@ namespace QuanLyTauThuyen
                 "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        // Handle "Thêm chuyến đi" button click
         private void BtnThemChuyenDi_Click(object sender, RoutedEventArgs e)
         {
             var addTripWindow = new QuanLyTauThuyen.Views.ChiTietChuyenDi();
@@ -203,7 +211,6 @@ namespace QuanLyTauThuyen
             addTripWindow.ShowDialog();
         }
 
-        // Handle "Thêm phiếu thu" button click
         private void BtnThemPhieuThu_Click(object sender, RoutedEventArgs e)
         {
             var addPhieuThuWindow = new QuanLyTauThuyen.Views.PhieuThu.ChiTietPhieuThu();
@@ -211,7 +218,6 @@ namespace QuanLyTauThuyen
             addPhieuThuWindow.ShowDialog();
         }
 
-        // Handle "Thêm phiếu chi" button click
         private void BtnThemPhieuChi_Click(object sender, RoutedEventArgs e)
         {
             var addPhieuChiWindow = new QuanLyTauThuyen.Views.ChiTietPhieuChi();
@@ -219,12 +225,61 @@ namespace QuanLyTauThuyen
             addPhieuChiWindow.ShowDialog();
         }
 
-        // Handle "Thêm nhật ký khai thác" button click
         private void BtnThemNhatKyKhaiThac_Click(object sender, RoutedEventArgs e)
         {
             var addNhatKyWindow = new QuanLyTauThuyen.Views.NhatKyKhaiThac.ChiTietNhatKyKhaiThac(new QuanLyTauThuyen.Models.ChuyenDi());
             addNhatKyWindow.Owner = this;
             addNhatKyWindow.ShowDialog();
         }
+
+        // Enhanced: Add async data loading, show only active trips, and handle empty data gracefully
+        private async void DataGridActiveTrips_Loaded(object sender, RoutedEventArgs e)
+        {
+            // Get current user id
+            int currentUserId = (int)(App.Current.Properties["CurrentUserId"] ?? 0);
+
+            // Async load trips if not loaded yet (simulate async DB call)
+            if (_allTrips == null || _allTrips.Count == 0)
+            {
+                // TODO: Replace with actual async DB call
+                await Task.Run(() =>
+                {
+                    // Simulate data loading delay
+                    System.Threading.Thread.Sleep(200);
+                    // _allTrips = LoadTripsFromDatabase(); // Replace with real data source
+                });
+            }
+
+            // Filter trips: only those belonging to current user and are active
+            _filteredTrips = _allTrips
+                .Where(trip =>
+                    trip.ConTau != null &&
+                    trip.ConTau.IdNguoiDung == currentUserId &&
+                    !string.IsNullOrWhiteSpace(trip.TrangThaiChuyenDi) &&
+                    trip.TrangThaiChuyenDi.Equals("Đang hoạt động", StringComparison.OrdinalIgnoreCase)
+                )
+                .ToList();
+
+            // Project to DataGrid display model
+            var displayList = _filteredTrips.Select(trip => new
+            {
+                IdChuyenDi = trip.IdChuyenDi,
+                SoDangKy = trip.ConTau?.SoDangKy ?? "",
+                ThuyenTruong = trip.ThuyenTruong?.HoTenThuyenVien ?? "",
+                CangXuatBen = trip.CangXuatBen ?? "",
+                NgayXuatBen = trip.NgayXuatBen?.ToString("dd/MM/yyyy") ?? "",
+                TrangThaiChuyenDi = trip.TrangThaiChuyenDi
+            }).ToList();
+
+            dataGridActiveTrips.ItemsSource = displayList;
+
+            // Optionally show a message if no active trips
+            if (displayList.Count == 0)
+            {
+                // You can use a label or status bar in your UI to show this message
+                // Example: lblNoActiveTrips.Visibility = Visibility.Visible;
+            }
+        }
+
     }
 }

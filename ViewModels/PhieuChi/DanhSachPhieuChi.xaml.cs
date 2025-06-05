@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLyTauThuyen.Data;
+using QuanLyTauThuyen.Models;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using QuanLyTauThuyen.Data;
-using QuanLyTauThuyen.Models;
 
 namespace QuanLyTauThuyen.Views
 {
@@ -24,7 +25,10 @@ namespace QuanLyTauThuyen.Views
         private void LoadExpenditureList()
         {
             var list = _context.PhieuChis
-                .OrderByDescending(pc => pc.NgayLapPhieuChi)
+      .Include(pc => pc.ChuyenDi)
+      .ThenInclude(cd => cd.ConTau)
+      .Where(pc => pc.ChuyenDi != null && pc.ChuyenDi.ConTau != null && pc.ChuyenDi.ConTau.IdNguoiDung == App.CurrentUserId)
+      .OrderByDescending(pc => pc.NgayLapPhieuChi)
                 .Select(pc => new PhieuChiViewModel
                 {
                     IdPhieuChi = pc.IdPhieuChi,
@@ -40,7 +44,10 @@ namespace QuanLyTauThuyen.Views
 
         private void LoadTripList()
         {
-            var trips = _context.ChuyenDis.ToList();
+            var trips = _context.ChuyenDis
+      .Include(cd => cd.ConTau)
+      .Where(cd => cd.ConTau != null && cd.ConTau.IdNguoiDung == App.CurrentUserId)
+      .ToList();
             cmbTrip.ItemsSource = trips;
             cmbTrip.DisplayMemberPath = "IdChuyenDi";
             cmbTrip.SelectedValuePath = "IdChuyenDi";
@@ -157,7 +164,11 @@ namespace QuanLyTauThuyen.Views
 
         private void ApplyFilters()
         {
-            var query = _context.PhieuChis.AsQueryable();
+            var query = _context.PhieuChis
+      .Include(pc => pc.ChuyenDi)
+      .ThenInclude(cd => cd.ConTau)
+      .Where(pc => pc.ChuyenDi != null && pc.ChuyenDi.ConTau != null && pc.ChuyenDi.ConTau.IdNguoiDung == App.CurrentUserId)
+      .AsQueryable();
 
             if (cmbTrip.SelectedItem is Models.ChuyenDi selectedTrip)
             {

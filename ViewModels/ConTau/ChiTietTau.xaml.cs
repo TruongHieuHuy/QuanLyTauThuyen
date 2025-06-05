@@ -79,7 +79,6 @@ namespace QuanLyTauThuyen.Views.ConTau
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            // Validate required fields
             if (string.IsNullOrWhiteSpace(txtSoDangKy.Text) ||
                 string.IsNullOrWhiteSpace(txtType.Text) ||
                 string.IsNullOrWhiteSpace(txtCapacity.Text) ||
@@ -88,14 +87,28 @@ namespace QuanLyTauThuyen.Views.ConTau
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin bắt buộc!", "Thiếu thông tin", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
+
+            int? namDong = int.TryParse(txtYear.Text, out var parsedNamDong) ? parsedNamDong : null;
+            DateTime? ngayDangKiem = dpNgayDangKiem.SelectedDate;
+            DateTime? ngayHetHan = dpNgayHetHan.SelectedDate;
+
+            if (namDong.HasValue && ngayDangKiem.HasValue && ngayHetHan.HasValue)
+            {
+                if (!(namDong.Value <= ngayDangKiem.Value.Year && ngayDangKiem.Value < ngayHetHan.Value))
+                {
+                    MessageBox.Show("Năm đóng tàu phải nhỏ hơn hoặc bằng năm đăng kiểm và ngày đăng kiểm phải nhỏ hơn ngày hết hạn.", "Lỗi dữ liệu", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+            }
+
             Boat.SoDangKy = txtSoDangKy.Text.Trim();
             Boat.TenChuTau = txtOwnerId.Text.Trim();
             Boat.Nghe = txtType.Text.Trim();
             Boat.CongSuatMay = txtCapacity.Text.Trim();
             Boat.ChieuDai = decimal.TryParse(txtLength.Text, out var chieuDai) ? chieuDai : null;
-            Boat.NamDong = int.TryParse(txtYear.Text, out var namDong) ? namDong : null;
-            Boat.NgayDangKiem = dpNgayDangKiem.SelectedDate;
-            Boat.NgayHetHanDangKiem = dpNgayHetHan.SelectedDate;
+            Boat.NamDong = namDong;
+            Boat.NgayDangKiem = ngayDangKiem;
+            Boat.NgayHetHanDangKiem = ngayHetHan;
             Boat.HinhAnhTau = selectedImageBytes;
             Boat.TrangThaiTau = (cbStatus.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content?.ToString() ?? "Đang hoạt động";
             Boat.VungHoatDong = txtArea.Text.Trim();

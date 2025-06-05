@@ -38,7 +38,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             _idthuyenVien = IdThuyenVien;
             _isReadOnly = isReadOnly;
 
-            // Đảm bảo App.CurrentUserId đã được gán từ đăng nhập
             if (_currentUserId != App.CurrentUserId)
             {
                 _currentUserId = App.CurrentUserId;
@@ -52,7 +51,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                 return;
             }
 
-            // Load ChucVu list trước khi xử lý dữ liệu
             LoadChucVuList();
             if (_idthuyenVien.HasValue && _idthuyenVien.Value > 0)
             {
@@ -144,11 +142,12 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
             var hoTen = txtHoTen.Text.Trim();
             var chucVu = cboChucVu.SelectedItem as ChucVu;
             var cccd = txtCCCD.Text.Trim();
-            DateTime? ngaySinh = dpNgaySinh.SelectedDate;
+            var ngaySinh = dpNgaySinh.SelectedDate;
             var sdt = txtSoDienThoai.Text.Trim();
             var diaChi = txtDiaChi.Text.Trim();
             var ghiChu = txtGhiChu.Text.Trim();
 
+            // Validate required fields
             if (string.IsNullOrEmpty(hoTen))
             {
                 MessageBox.Show("Họ tên thuyền viên không được để trống.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -167,12 +166,27 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                 dpNgaySinh.Focus();
                 return;
             }
+
+            // Validate age
+            var today = DateTime.Today;
+            var age = today.Year - ngaySinh.Value.Year;
+            if (ngaySinh.Value.Date > today.AddYears(-age)) age--;
+            if (age < 18)
+            {
+                MessageBox.Show("Thuyền viên phải từ 18 tuổi trở lên.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                dpNgaySinh.Focus();
+                return;
+            }
+
+            // Validate phone
             if (!string.IsNullOrEmpty(sdt) && !Regex.IsMatch(sdt, @"^\d{9,11}$"))
             {
                 MessageBox.Show("Số điện thoại không hợp lệ (chỉ nhập 9-11 số).", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
                 txtSoDienThoai.Focus();
                 return;
             }
+
+            // Validate CCCD
             if (!string.IsNullOrEmpty(cccd))
             {
                 if (!Regex.IsMatch(cccd, @"^\d{9,12}$"))
@@ -193,25 +207,23 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
 
             try
             {
-                if (_idthuyenVien.HasValue && _idthuyenVien.Value > 0)
+                if (_idthuyenVien.HasValue && _idthuyenVien.Value > 0 && _thuyenVien != null)
                 {
-                    if (_thuyenVien != null)
-                    {
-                        _thuyenVien.HoTenThuyenVien = hoTen;
-                        _thuyenVien.IdChucVu = chucVu.IdChucVu;
-                        _thuyenVien.CCCD = cccd;
-                        _thuyenVien.NgaySinh = ngaySinh;
-                        _thuyenVien.SDT = sdt;
-                        _thuyenVien.DiaChi = diaChi;
-                        _thuyenVien.GhiChuThuyenVien = ghiChu;
-                        _thuyenVien.HinhAnhThuyenVien = _hinhAnhThuyenVien;
-                        _contextdb.ThuyenViens.Update(_thuyenVien);
-
-                        MessageBox.Show("Cập nhật thuyền viên thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                    }
+                    // Update
+                    _thuyenVien.HoTenThuyenVien = hoTen;
+                    _thuyenVien.IdChucVu = chucVu.IdChucVu;
+                    _thuyenVien.CCCD = cccd;
+                    _thuyenVien.NgaySinh = ngaySinh;
+                    _thuyenVien.SDT = sdt;
+                    _thuyenVien.DiaChi = diaChi;
+                    _thuyenVien.GhiChuThuyenVien = ghiChu;
+                    _thuyenVien.HinhAnhThuyenVien = _hinhAnhThuyenVien;
+                    _contextdb.ThuyenViens.Update(_thuyenVien);
+                    MessageBox.Show("Cập nhật thuyền viên thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
+                    // Add new
                     var thuyenVien = new QuanLyTauThuyen.Models.ThuyenVien
                     {
                         HoTenThuyenVien = hoTen,
@@ -224,7 +236,6 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                         IdNguoiDung_ThuyenVien = App.CurrentUserId,
                         HinhAnhThuyenVien = _hinhAnhThuyenVien
                     };
-
                     _contextdb.ThuyenViens.Add(thuyenVien);
                     MessageBox.Show("Thêm thuyền viên thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 }

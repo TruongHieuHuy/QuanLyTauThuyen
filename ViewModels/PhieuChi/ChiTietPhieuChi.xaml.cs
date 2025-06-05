@@ -1,4 +1,5 @@
-﻿using QuanLyTauThuyen.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLyTauThuyen.Data;
 using QuanLyTauThuyen.Models;
 using System;
 using System.Collections.ObjectModel;
@@ -17,7 +18,6 @@ namespace QuanLyTauThuyen.Views
         public ObservableCollection<SanPham> SanPhamList { get; set; } = new();
         public ObservableCollection<QuanLyTauThuyen.Models.ChuyenDi> ChuyenDiList { get; set; } = new();
 
-        // Constructor for creating a new expenditure
         public ChiTietPhieuChi()
         {
             InitializeComponent();
@@ -54,7 +54,6 @@ namespace QuanLyTauThuyen.Views
                 dpNgayLap.SelectedDate = phieuChi.NgayLapPhieuChi;
                 txtGhiChu.Text = phieuChi.GhiChuPhieuChi;
 
-                // Set status
                 switch (phieuChi.TrangThaiPhieuChi)
                 {
                     case "Đã thanh toán":
@@ -68,7 +67,6 @@ namespace QuanLyTauThuyen.Views
                         break;
                 }
 
-                // Load detail items
                 var chiTietList = _context.Set<Models.ChiTietPhieuChi>()
                     .Where(ct => ct.IdPhieuChi == idPhieuChi)
                     .ToList();
@@ -101,10 +99,21 @@ namespace QuanLyTauThuyen.Views
 
         private void LoadChuyenDiList()
         {
-            var trips = _context.Set<QuanLyTauThuyen.Models.ChuyenDi>().ToList();
+            // Get current user id
+            int currentUserId = App.CurrentUserId;
+
+            // Query trips belonging to the current user
+            var userTrips = _context.ChuyenDis
+                .Include(c => c.ConTau)
+                .Include(c => c.ThuyenTruong)
+                .Where(c => c.ConTau != null && c.ConTau.IdNguoiDung == currentUserId)
+                .OrderByDescending(c => c.NgayXuatBen)
+                .ToList();
+
             ChuyenDiList.Clear();
-            foreach (var cd in trips)
+            foreach (var cd in userTrips)
                 ChuyenDiList.Add(cd);
+
             cmbChuyenDi.ItemsSource = ChuyenDiList;
             cmbChuyenDi.DisplayMemberPath = "IdChuyenDi";
             cmbChuyenDi.SelectedValuePath = "IdChuyenDi";

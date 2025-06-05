@@ -9,9 +9,6 @@ using QuanLyTauThuyen.Data;
 
 namespace QuanLyTauThuyen.Views
 {
-    /// <summary>
-    /// Interaction logic for ChiTietChuyenDi.xaml
-    /// </summary>
     public partial class ChiTietChuyenDi : Window
     {
         private readonly ContextTauCaDb _dbContext;
@@ -21,7 +18,6 @@ namespace QuanLyTauThuyen.Views
         private QuanLyTauThuyen.Models.ChuyenDi _trip;
         private bool _isEditMode;
         private int _currentUserId;
-
         public ChiTietChuyenDi()
         {
             InitializeComponent();
@@ -180,7 +176,6 @@ namespace QuanLyTauThuyen.Views
 
             _crewMembers.Add(newCrewDetail);
             
-            // If this is the captain, update trip's captain ID
             if (cboRole.Text == "Thuyền trưởng")
             {
                 _trip.IdThuyenTruong = selectedCrew.IdThuyenVien;
@@ -380,8 +375,6 @@ namespace QuanLyTauThuyen.Views
                             // Add new trip
                             _dbContext.ChuyenDis.Add(_trip);
                             _dbContext.SaveChanges();
-
-                            // Add crew details with the newly created trip ID
                             foreach (var crewDetail in _crewMembers)
                             {
                                 crewDetail.IdChuyenDi = _trip.IdChuyenDi;

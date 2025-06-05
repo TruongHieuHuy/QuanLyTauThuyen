@@ -19,16 +19,6 @@ namespace QuanLyTauThuyen.Views
         private Models.ChuyenDi? _selectedChuyenDi;
         private ObservableCollection<QuanLyTauThuyen.Models.NhatKyKhaiThac> _nhatKyList = new();
 
-        public DanhSachNhatKyKhaiThac()
-        {
-            InitializeComponent();
-            _dbContext = App.DbContext ?? throw new InvalidOperationException("Không thể kết nối đến cơ sở dữ liệu");
-            
-            cbChuyenDi.SelectionChanged += cbChuyenDi_SelectionChanged;
-            LoadCurrentUser();
-            LoadChuyenDiList();
-        }
-
         public DanhSachNhatKyKhaiThac(int? idChuyenDi = null)
         {
             InitializeComponent();
@@ -92,15 +82,16 @@ namespace QuanLyTauThuyen.Views
             try
             {
                 _nhatKyList.Clear();
-                
+
                 var nhatKyList = _dbContext.Set<QuanLyTauThuyen.Models.NhatKyKhaiThac>()
-                    .Include(nk => nk.ChuyenDi)
-                    .Include(nk => nk.NguoiGhiNhatKy)
-                    .Include(nk => nk.ChiTietNhatKyKhaiThacs)
-                    .ThenInclude(ct => ct.ThuySan)
-                    .Where(nk => nk.IdChuyenDi == idChuyenDi)
-                    .OrderByDescending(nk => nk.NgayGioGhiNhatKy)
-                    .ToList();
+              .Include(nk => nk.ChuyenDi)
+              .ThenInclude(cd => cd.ConTau)
+              .Include(nk => nk.NguoiGhiNhatKy)
+              .Include(nk => nk.ChiTietNhatKyKhaiThacs)
+              .ThenInclude(ct => ct.ThuySan)
+              .Where(nk => nk.IdChuyenDi == idChuyenDi && nk.ChuyenDi != null && nk.ChuyenDi.ConTau != null && nk.ChuyenDi.ConTau.IdNguoiDung == App.CurrentUserId)
+              .OrderByDescending(nk => nk.NgayGioGhiNhatKy)
+              .ToList();
 
                 foreach (var nhatKy in nhatKyList)
                 {
@@ -109,7 +100,6 @@ namespace QuanLyTauThuyen.Views
 
                 dgNhatKyKhaiThac.ItemsSource = _nhatKyList;
                 
-                // Enable/disable buttons based on available data
                 btnThemNhatKy.IsEnabled = true;
                 btnSuaNhatKy.IsEnabled = false;
                 btnXoaNhatKy.IsEnabled = false;
@@ -161,18 +151,8 @@ namespace QuanLyTauThuyen.Views
                     return;
                 }
 
-                // Check trip status
-                if (_selectedChuyenDi.TrangThaiChuyenDi != "Đang đi" && _selectedChuyenDi.TrangThaiChuyenDi != "Đã hoàn thành")
-                {
-                    MessageBox.Show("Chỉ có thể thêm nhật ký khai thác cho các chuyến đi đang diễn ra hoặc đã hoàn thành.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                    return;
-                }
-
-                // Open the detail window for creating a new fishing log
                 var detailWindow = new NhatKyKhaiThac.ChiTietNhatKyKhaiThac(_selectedChuyenDi);
                 detailWindow.ShowDialog();
-
-                // Reload data after window is closed
                 if (_selectedChuyenDi != null)
                 {
                     LoadNhatKyList(_selectedChuyenDi.IdChuyenDi);
@@ -190,11 +170,9 @@ namespace QuanLyTauThuyen.Views
             {
                 if (dgNhatKyKhaiThac.SelectedItem is QuanLyTauThuyen.Models.NhatKyKhaiThac selectedNhatKy)
                 {
-                    // Open the detail window for editing the selected fishing log
                     var detailWindow = new NhatKyKhaiThac.ChiTietNhatKyKhaiThac(selectedNhatKy.IdNhatKyKhaiThac);
                     detailWindow.ShowDialog();
 
-                    // Reload data after window is closed
                     if (_selectedChuyenDi != null)
                     {
                         LoadNhatKyList(_selectedChuyenDi.IdChuyenDi);

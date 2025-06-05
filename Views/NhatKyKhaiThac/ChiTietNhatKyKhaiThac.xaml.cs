@@ -22,6 +22,7 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
         private QuanLyTauThuyen.Models.NhatKyKhaiThac? _nhatKyKhaiThac;
         private ObservableCollection<ThuySan> _thuySanList = new();
         private ObservableCollection<QuanLyTauThuyen.Models.ChiTietNhatKyKhaiThac> _chiTietList = new();
+        public readonly ContextTauCaDb _dbContext = new ContextTauCaDb(new Microsoft.EntityFrameworkCore.DbContextOptions<ContextTauCaDb>());
 
         // Constructor for creating a new logbook from a specific trip
         public ChiTietNhatKyKhaiThac(Models.ChuyenDi chuyenDi)
@@ -165,7 +166,6 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
 
                 DataContext = _nhatKyKhaiThac;
 
-                // Load mock data for mẻ khai thác (to be replaced with real data in future)
                 LoadMockData();
             }
             catch (Exception ex)
@@ -176,13 +176,15 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
 
         private void LoadChuyenDiList()
         {
-            var chuyenDiList = _context.ChuyenDis
-                .Where(cd => cd.TrangThaiChuyenDi == "Đang đi" || cd.TrangThaiChuyenDi == "Đã hoàn thành")
-                .OrderByDescending(cd => cd.NgayXuatBen)
-                .ToList();
+            var chuyenDiList = _dbContext.ChuyenDis
+                    .Include(c => c.ConTau)
+                    .Where(c => c.ConTau != null && c.ConTau.IdNguoiDung == App.CurrentUserId)
+                    .OrderByDescending(c => c.NgayXuatBen)
+                    .ToList();
+
 
             cbChuyenDi.ItemsSource = chuyenDiList;
-            cbChuyenDi.DisplayMemberPath = "SoChuyenDiTrongNam";
+            cbChuyenDi.DisplayMemberPath = "IdChuyenDi";
             cbChuyenDi.SelectedValuePath = "IdChuyenDi";
         }
 
@@ -202,7 +204,7 @@ namespace QuanLyTauThuyen.Views.NhatKyKhaiThac
         {
             _thuySanList.Clear();
             var thuySanList = _context.Set<ThuySan>().ToList();
-            
+
             foreach (var thuySan in thuySanList)
             {
                 _thuySanList.Add(thuySan);

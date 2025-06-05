@@ -146,5 +146,12 @@ namespace QuanLyTauThuyen.Views
             };
             _searchTimer.Start();
         }
+        private void btnHopDongLaoDong_Click(object sender, RoutedEventArgs e)
+        {
+            var hopDongWindow = new QuanLyTauThuyen.ViewModels.ThuyenVien.HopDongLaoDong();
+            hopDongWindow.Owner = Window.GetWindow(this);
+            hopDongWindow.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+            hopDongWindow.ShowDialog();
+        }
     }
 }

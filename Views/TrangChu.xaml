@@ -170,7 +170,8 @@
                         AutoGenerateColumns="False"
                         CanUserAddRows="False"
                         IsReadOnly="True"
-                        ItemsSource="{Binding ActiveTrips}">
+                        ItemsSource="{Binding ActiveTrips}"
+                        Loaded="DataGridActiveTrips_Loaded">
                         <DataGrid.Columns>
                             <DataGridTextColumn
                                 Width="60"

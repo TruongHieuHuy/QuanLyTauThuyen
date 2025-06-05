@@ -40,9 +40,14 @@ namespace QuanLyTauThuyen.Views.ThongKe
 
         private void LoadChuyenDiFilter()
         {
+            int currentUserId = App.CurrentUserId;
             var chuyenDiList = _context.ChuyenDis
+                .Include(cd => cd.ConTau)
+                .Where(cd => cd.ConTau != null && cd.ConTau.IdNguoiDung == currentUserId)
+                .OrderByDescending(cd => cd.NgayXuatBen)
                 .Select(cd => new { IdChuyenDi = cd.IdChuyenDi, MaHienThi = $"CD-{cd.IdChuyenDi:D4}" })
                 .ToList();
+
             cmbChuyenDiFilter.ItemsSource = chuyenDiList;
             cmbChuyenDiFilter.DisplayMemberPath = "MaHienThi";
             cmbChuyenDiFilter.SelectedValuePath = "IdChuyenDi";
@@ -66,11 +71,13 @@ namespace QuanLyTauThuyen.Views.ThongKe
 
         private void ApplyTripFilter()
         {
+            int currentUserId = App.CurrentUserId;
             int? idTau = cmbTau.SelectedValue as int?;
             int? idChuyenDi = cmbChuyenDiFilter.SelectedValue as int?;
             string trangThai = (cmbTrangThai.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Tất cả";
             _filteredTrips = _allTrips
                 .Where(trip =>
+                    (trip.ConTau != null && trip.ConTau.IdNguoiDung == currentUserId) &&
                     (idTau == null || trip.IdTau == idTau) &&
                     (idChuyenDi == null || trip.IdChuyenDi == idChuyenDi) &&
                     (trangThai == "Tất cả" || trip.TrangThaiChuyenDi == trangThai)
@@ -185,6 +192,18 @@ namespace QuanLyTauThuyen.Views.ThongKe
                     SDT = ct.ThuyenVien?.SDT
                 }).ToList();
             dgThuyenVien.ItemsSource = thuyenVienList;
+        }
+
+        // Xuất PDF
+        private void BtnXuatPDF_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Chức năng xuất PDF chưa được triển khai.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // In Báo Cáo
+        private void BtnInBaoCao_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Chức năng in báo cáo chưa được triển khai.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

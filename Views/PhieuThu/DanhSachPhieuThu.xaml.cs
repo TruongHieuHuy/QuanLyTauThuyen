@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using QuanLyTauThuyen.Data;
+using QuanLyTauThuyen.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using QuanLyTauThuyen.Data;
-using QuanLyTauThuyen.Models;
 
 namespace QuanLyTauThuyen.Views.PhieuThu
 {
@@ -25,7 +26,10 @@ namespace QuanLyTauThuyen.Views.PhieuThu
         private void LoadRevenueList()
         {
             var list = _context.PhieuThus
-                .OrderByDescending(pt => pt.NgayLapPhieuThu)
+            .Include(pt => pt.ChuyenDi)
+            .ThenInclude(cd => cd.ConTau)
+            .Where(pt => pt.ChuyenDi != null && pt.ChuyenDi.ConTau != null && pt.ChuyenDi.ConTau.IdNguoiDung == App.CurrentUserId)
+            .OrderByDescending(pt => pt.NgayLapPhieuThu)
                 .Select(pt => new PhieuThuViewModel
                 {
                     IdPhieuThu = pt.IdPhieuThu,
@@ -39,9 +43,12 @@ namespace QuanLyTauThuyen.Views.PhieuThu
             dataGridRevenue.ItemsSource = list;
         }
 
+
         private void LoadTripList()
         {
-            var trips = _context.ChuyenDis.ToList();
+            var trips = _context.ChuyenDis.Include(cd => cd.ConTau)
+              .Where(cd => cd.ConTau != null && cd.ConTau.IdNguoiDung == App.CurrentUserId)
+              .ToList();
             cmbTrip.ItemsSource = trips;
             cmbTrip.DisplayMemberPath = "IdChuyenDi";
             cmbTrip.SelectedValuePath = "IdChuyenDi";
@@ -155,7 +162,11 @@ namespace QuanLyTauThuyen.Views.PhieuThu
 
         private void ApplyFilters()
         {
-            var query = _context.PhieuThus.AsQueryable();
+            var query = _context.PhieuThus
+      .Include(pt => pt.ChuyenDi)
+      .ThenInclude(cd => cd.ConTau)
+      .Where(pt => pt.ChuyenDi != null && pt.ChuyenDi.ConTau != null && pt.ChuyenDi.ConTau.IdNguoiDung == App.CurrentUserId)
+      .AsQueryable();
 
             // Filter by trip
             if (cmbTrip.SelectedItem is Models.ChuyenDi selectedTrip)

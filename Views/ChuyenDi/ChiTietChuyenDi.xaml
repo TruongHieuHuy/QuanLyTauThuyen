@@ -98,7 +98,18 @@
                     Grid.Row="0"
                     Grid.Column="1"
                     Margin="0,5"
-                    Orientation="Horizontal" />
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Width="120"
+                        VerticalAlignment="Center"
+                        Text="Trạng Thái:" />
+                    <ComboBox x:Name="cboStatus" Width="200">
+                        <ComboBoxItem Content="Đang chuẩn bị" />
+                        <ComboBoxItem Content="Đang thực hiện" />
+                        <ComboBoxItem Content="Hoàn thành" />
+                        <ComboBoxItem Content="Hủy" />
+                    </ComboBox>
+                </StackPanel>
 
                 <StackPanel
                     Grid.Row="1"
