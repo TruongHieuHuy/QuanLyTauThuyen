@@ -12,9 +12,6 @@
     <Folder Include="Helpers\" />
     <Folder Include="Images\" />
     <Folder Include="Services\" />
-    <Folder Include="ViewModels\NhatKyKhaiThac\" />
-    <Folder Include="ViewModels\Nha\" />
-    <Folder Include="ViewModels\PhieuThu\" />
     <Folder Include="ViewModels\System\" />
     <Folder Include="Views\System\" />
   </ItemGroup>

@@ -99,10 +99,8 @@ namespace QuanLyTauThuyen.Views
 
         private void LoadChuyenDiList()
         {
-            // Get current user id
             int currentUserId = App.CurrentUserId;
 
-            // Query trips belonging to the current user
             var userTrips = _context.ChuyenDis
                 .Include(c => c.ConTau)
                 .Include(c => c.ThuyenTruong)

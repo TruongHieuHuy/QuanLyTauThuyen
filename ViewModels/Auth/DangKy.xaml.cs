@@ -183,6 +183,9 @@ namespace QuanLyTauThuyen.View
                 }
 
                 MessageBox.Show("Đăng ký tài khoản thành công!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Open login window and close registration window
+                Login loginWindow = new Login();
+                loginWindow.Show();
                 this.Close();
             }
             catch (Exception ex)

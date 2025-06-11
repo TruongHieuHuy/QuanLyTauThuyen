@@ -267,13 +267,23 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
 
         private void btnTaoTaiKhoan_Click(object sender, RoutedEventArgs e)
         {
-            if (_thuyenVien == null)
+            if (_thuyenVien == null || _thuyenVien.IdThuyenVien == 0)
             {
                 MessageBox.Show("Vui lòng lưu thuyền viên trước khi tạo tài khoản.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-            var dangKyWindow = new QuanLyTauThuyen.View.DangKy(_thuyenVien, _currentUserId);
+
+            var thuyenVienMoiNhat = _contextdb.ThuyenViens.FirstOrDefault(tv => tv.IdThuyenVien == _thuyenVien.IdThuyenVien);
+            if (thuyenVienMoiNhat == null)
+            {
+                MessageBox.Show("Không tìm thấy thuyền viên trong hệ thống.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            var dangKyWindow = new QuanLyTauThuyen.View.DangKy(thuyenVienMoiNhat, _currentUserId);
             dangKyWindow.ShowDialog();
+
+            _thuyenVien = _contextdb.ThuyenViens.FirstOrDefault(tv => tv.IdThuyenVien == thuyenVienMoiNhat.IdThuyenVien);
         }
 
         private void btnHuy_Click(object sender, RoutedEventArgs e)
@@ -289,8 +299,7 @@ namespace QuanLyTauThuyen.Views.ThuyenVien
                 MessageBox.Show("Vui lòng lưu thuyền viên trước khi xem chứng chỉ.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
-
-            // Ensure latest data is loaded from DB
+            
             var chungChis = _contextdb.ChungChis
                 .Where(cc => cc.IdThuyenVien == _thuyenVien.IdThuyenVien)
                 .ToList();
